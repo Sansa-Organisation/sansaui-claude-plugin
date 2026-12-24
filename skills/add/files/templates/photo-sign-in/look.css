@@ -1,0 +1,67 @@
+/* Sign in, with art: its own colors (the Lavender Fields palette) and type, light and dark, on this page only.
+   To use your project's colors and type instead, delete this file and its import in index.tsx. */
+:where(.t-photo-sign-in) {
+  --sui-palette: lavender-fields;
+  --sui-gray-0: light-dark(oklch(100% 0 0), oklch(12.5% 0 0));
+  --sui-gray-1: light-dark(oklch(99.3% 0.0038 300), oklch(15.5% 0.01 300));
+  --sui-gray-2: light-dark(oklch(97.8% 0.0077 300), oklch(18.5% 0.014 300));
+  --sui-gray-3: light-dark(oklch(95.8% 0.0094 300), oklch(21.5% 0.017 300));
+  --sui-gray-4: light-dark(oklch(93.8% 0.0105 300), oklch(24.5% 0.019 300));
+  --sui-gray-5: light-dark(oklch(91.5% 0.011 300), oklch(27.5% 0.02 300));
+  --sui-gray-6: light-dark(oklch(88.5% 0.011 300), oklch(31% 0.02 300));
+  --sui-gray-7: light-dark(oklch(84.5% 0.011 300), oklch(36% 0.02 300));
+  --sui-gray-8: light-dark(oklch(77.5% 0.0105 300), oklch(44% 0.019 300));
+  --sui-gray-9: light-dark(oklch(66% 0.0094 300), oklch(52% 0.017 300));
+  --sui-gray-10: light-dark(oklch(53% 0.0088 300), oklch(64% 0.016 300));
+  --sui-gray-11: light-dark(oklch(47% 0.0077 300), oklch(78% 0.014 300));
+  --sui-gray-12: light-dark(oklch(22% 0.0061 300), oklch(95.5% 0.011 300));
+  --sui-accent-1: light-dark(oklch(99% 0.004 290.43), oklch(17% 0.0107 290.43));
+  --sui-accent-2: light-dark(oklch(97.5% 0.0093 290.43), oklch(20% 0.016 290.43));
+  --sui-accent-3: light-dark(oklch(95% 0.0213 290.43), oklch(25% 0.0334 290.43));
+  --sui-accent-4: light-dark(oklch(92.5% 0.0347 290.43), oklch(29% 0.0467 290.43));
+  --sui-accent-5: light-dark(oklch(89.5% 0.048 290.43), oklch(33% 0.056 290.43));
+  --sui-accent-6: light-dark(oklch(86% 0.0614 290.43), oklch(37.5% 0.0667 290.43));
+  --sui-accent-7: light-dark(oklch(81% 0.0801 290.43), oklch(43% 0.0827 290.43));
+  --sui-accent-8: light-dark(oklch(74% 0.1041 290.43), oklch(50% 0.1067 290.43));
+  --sui-accent-9: light-dark(oklch(56% 0.1334 290.43), oklch(57.4% 0.1334 290.43));
+  --sui-accent-10: light-dark(oklch(51.5% 0.1334 290.43), oklch(53.9% 0.1334 290.43));
+  --sui-accent-11: light-dark(oklch(47% 0.1134 290.43), oklch(80% 0.0934 290.43));
+  --sui-accent-12: light-dark(oklch(29% 0.06 290.43), oklch(94.5% 0.0282 290.43));
+  --sui-canvas: light-dark(oklch(99.3% 0.0038 300), oklch(15.5% 0.01 300));
+  --sui-canvas-subtle: light-dark(oklch(97.8% 0.0077 300), oklch(18.5% 0.014 300));
+  --sui-surface: light-dark(oklch(99.3% 0.0038 300), oklch(15.5% 0.01 300));
+  --sui-surface-raised: light-dark(oklch(100% 0 0), oklch(18.5% 0.014 300));
+  --sui-surface-sunken: light-dark(oklch(97.8% 0.0077 300), oklch(12.5% 0 0));
+  --sui-control: light-dark(oklch(97.8% 0.0077 300), oklch(18.5% 0.014 300));
+  --sui-control-hover: light-dark(oklch(95.8% 0.0094 300), oklch(21.5% 0.017 300));
+  --sui-control-active: light-dark(oklch(93.8% 0.0105 300), oklch(24.5% 0.019 300));
+  --sui-scrim: light-dark(oklch(22% 0.0061 300 / 0.32), oklch(0% 0 0 / 0.62));
+  --sui-fg: light-dark(oklch(22% 0.0061 300), oklch(95.5% 0.011 300));
+  --sui-fg-muted: light-dark(oklch(47% 0.0077 300), oklch(78% 0.014 300));
+  --sui-fg-subtle: light-dark(oklch(53% 0.0088 300), oklch(64% 0.016 300));
+  --sui-fg-disabled: light-dark(oklch(66% 0.0094 300), oklch(52% 0.017 300));
+  --sui-fg-inverse: light-dark(oklch(100% 0 0), oklch(15.5% 0.01 300));
+  --sui-border-subtle: light-dark(oklch(91.5% 0.011 300), oklch(27.5% 0.02 300));
+  --sui-border: light-dark(oklch(88.5% 0.011 300), oklch(31% 0.02 300));
+  --sui-border-strong: light-dark(oklch(77.5% 0.0105 300), oklch(44% 0.019 300));
+  --sui-accent: light-dark(oklch(56% 0.1334 290.43), oklch(57.4% 0.1334 290.43));
+  --sui-accent-hover: light-dark(oklch(51.5% 0.1334 290.43), oklch(53.9% 0.1334 290.43));
+  --sui-accent-fg: oklch(100% 0 0);
+  --sui-accent-subtle: light-dark(oklch(95% 0.0213 290.43), oklch(25% 0.0334 290.43));
+  --sui-accent-subtle-hover: light-dark(oklch(92.5% 0.0347 290.43), oklch(29% 0.0467 290.43));
+  --sui-accent-border: light-dark(oklch(81% 0.0801 290.43), oklch(43% 0.0827 290.43));
+  --sui-accent-text: light-dark(oklch(47% 0.1134 290.43), oklch(80% 0.0934 290.43));
+  --sui-accent-control: light-dark(oklch(56% 0.1334 290.43), oklch(57.4% 0.1334 290.43));
+  --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-focus: light-dark(oklch(47% 0.1134 290.43), oklch(80% 0.0934 290.43));
+  --sui-selection: light-dark(oklch(89.5% 0.048 290.43), oklch(33% 0.056 290.43));
+  --sui-ai-user: light-dark(oklch(95% 0.0213 290.43), oklch(25% 0.0334 290.43));
+}
+/* An influence names its fonts itself, so it has to be told, whichever stylesheet comes last. */
+.t-photo-sign-in[data-influence] {
+  --sui-font-display: "Hedvig Letters Serif", ui-serif, Georgia, serif;
+  --sui-text-display-lg-family: "Hedvig Letters Serif", ui-serif, Georgia, serif;
+  --sui-text-display-md-family: "Hedvig Letters Serif", ui-serif, Georgia, serif;
+  --sui-text-display-sm-family: "Hedvig Letters Serif", ui-serif, Georgia, serif;
+  --sui-base-title-family: "Hedvig Letters Serif", ui-serif, Georgia, serif;
+}

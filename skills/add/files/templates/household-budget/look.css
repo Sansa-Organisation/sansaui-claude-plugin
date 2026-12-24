@@ -1,0 +1,76 @@
+/* Household budget: its own colors (the Matcha palette) and type, light and dark, on this page only.
+   To use your project's colors and type instead, delete this file and its import in index.tsx. */
+:where(.t-household-budget) {
+  --sui-palette: matcha;
+  --sui-gray-0: light-dark(oklch(100% 0 0), oklch(12.5% 0 0));
+  --sui-gray-1: light-dark(oklch(99.3% 0.0055 115), oklch(15.5% 0.01 115));
+  --sui-gray-2: light-dark(oklch(97.8% 0.0077 115), oklch(18.5% 0.014 115));
+  --sui-gray-3: light-dark(oklch(95.8% 0.0094 115), oklch(21.5% 0.017 115));
+  --sui-gray-4: light-dark(oklch(93.8% 0.0105 115), oklch(24.5% 0.019 115));
+  --sui-gray-5: light-dark(oklch(91.5% 0.011 115), oklch(27.5% 0.02 115));
+  --sui-gray-6: light-dark(oklch(88.5% 0.011 115), oklch(31% 0.02 115));
+  --sui-gray-7: light-dark(oklch(84.5% 0.011 115), oklch(36% 0.02 115));
+  --sui-gray-8: light-dark(oklch(77.5% 0.0105 115), oklch(44% 0.019 115));
+  --sui-gray-9: light-dark(oklch(66% 0.0094 115), oklch(52% 0.017 115));
+  --sui-gray-10: light-dark(oklch(53% 0.0088 115), oklch(64% 0.016 115));
+  --sui-gray-11: light-dark(oklch(47% 0.0077 115), oklch(78% 0.014 115));
+  --sui-gray-12: light-dark(oklch(22% 0.0061 115), oklch(95.5% 0.011 115));
+  --sui-accent-1: light-dark(oklch(99% 0.0041 126.32), oklch(17% 0.011 126.32));
+  --sui-accent-2: light-dark(oklch(97.5% 0.0096 126.32), oklch(20% 0.0165 126.32));
+  --sui-accent-3: light-dark(oklch(95% 0.022 126.32), oklch(25% 0.0343 126.32));
+  --sui-accent-4: light-dark(oklch(92.5% 0.0357 126.32), oklch(29% 0.0481 126.32));
+  --sui-accent-5: light-dark(oklch(89.5% 0.0495 126.32), oklch(33% 0.0577 126.32));
+  --sui-accent-6: light-dark(oklch(86% 0.0632 126.32), oklch(37.5% 0.0687 126.32));
+  --sui-accent-7: light-dark(oklch(81% 0.0824 126.32), oklch(43% 0.0852 126.32));
+  --sui-accent-8: light-dark(oklch(74% 0.1072 126.32), oklch(50% 0.1099 126.32));
+  --sui-accent-9: light-dark(oklch(55% 0.1374 126.32), oklch(54.9% 0.1374 126.32));
+  --sui-accent-10: light-dark(oklch(50.5% 0.1291 126.32), oklch(51.4% 0.1314 126.32));
+  --sui-accent-11: light-dark(oklch(47% 0.1168 126.32), oklch(80% 0.0962 126.32));
+  --sui-accent-12: light-dark(oklch(29% 0.0618 126.32), oklch(94.5% 0.0343 126.32));
+  --sui-canvas: light-dark(oklch(99.3% 0.0055 115), oklch(15.5% 0.01 115));
+  --sui-canvas-subtle: light-dark(oklch(97.8% 0.0077 115), oklch(18.5% 0.014 115));
+  --sui-surface: light-dark(oklch(99.3% 0.0055 115), oklch(15.5% 0.01 115));
+  --sui-surface-raised: light-dark(oklch(100% 0 0), oklch(18.5% 0.014 115));
+  --sui-surface-sunken: light-dark(oklch(97.8% 0.0077 115), oklch(12.5% 0 0));
+  --sui-control: light-dark(oklch(97.8% 0.0077 115), oklch(18.5% 0.014 115));
+  --sui-control-hover: light-dark(oklch(95.8% 0.0094 115), oklch(21.5% 0.017 115));
+  --sui-control-active: light-dark(oklch(93.8% 0.0105 115), oklch(24.5% 0.019 115));
+  --sui-scrim: light-dark(oklch(22% 0.0061 115 / 0.32), oklch(0% 0 0 / 0.62));
+  --sui-fg: light-dark(oklch(22% 0.0061 115), oklch(95.5% 0.011 115));
+  --sui-fg-muted: light-dark(oklch(47% 0.0077 115), oklch(78% 0.014 115));
+  --sui-fg-subtle: light-dark(oklch(53% 0.0088 115), oklch(64% 0.016 115));
+  --sui-fg-disabled: light-dark(oklch(66% 0.0094 115), oklch(52% 0.017 115));
+  --sui-fg-inverse: light-dark(oklch(100% 0 0), oklch(15.5% 0.01 115));
+  --sui-border-subtle: light-dark(oklch(91.5% 0.011 115), oklch(27.5% 0.02 115));
+  --sui-border: light-dark(oklch(88.5% 0.011 115), oklch(31% 0.02 115));
+  --sui-border-strong: light-dark(oklch(77.5% 0.0105 115), oklch(44% 0.019 115));
+  --sui-accent: light-dark(oklch(55% 0.1374 126.32), oklch(54.9% 0.1374 126.32));
+  --sui-accent-hover: light-dark(oklch(50.5% 0.1291 126.32), oklch(51.4% 0.1314 126.32));
+  --sui-accent-fg: oklch(100% 0 0);
+  --sui-accent-subtle: light-dark(oklch(95% 0.022 126.32), oklch(25% 0.0343 126.32));
+  --sui-accent-subtle-hover: light-dark(oklch(92.5% 0.0357 126.32), oklch(29% 0.0481 126.32));
+  --sui-accent-border: light-dark(oklch(81% 0.0824 126.32), oklch(43% 0.0852 126.32));
+  --sui-accent-text: light-dark(oklch(47% 0.1168 126.32), oklch(80% 0.0962 126.32));
+  --sui-accent-control: light-dark(oklch(55% 0.1374 126.32), oklch(54.9% 0.1374 126.32));
+  --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-focus: light-dark(oklch(47% 0.1168 126.32), oklch(80% 0.0962 126.32));
+  --sui-selection: light-dark(oklch(89.5% 0.0495 126.32), oklch(33% 0.0577 126.32));
+  --sui-ai-user: light-dark(oklch(95% 0.022 126.32), oklch(25% 0.0343 126.32));
+}
+/* An influence names its fonts itself, so it has to be told, whichever stylesheet comes last. */
+.t-household-budget[data-influence] {
+  --sui-font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sui-font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-display-lg-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-display-md-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-display-sm-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-title-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-heading-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-body-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-body-sm-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-label-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-caption-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sui-base-font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sui-button-font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sui-base-title-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+}

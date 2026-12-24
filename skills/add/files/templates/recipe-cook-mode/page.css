@@ -1,0 +1,81 @@
+.t-recipe-cook-mode .kitchen { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; }
+.t-recipe-cook-mode .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.t-recipe-cook-mode .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 16px 32px; border-bottom: 1px solid var(--sui-border-subtle); }
+.t-recipe-cook-mode h1 { margin-inline-end: auto; font-size: 20px; line-height: 28px; font-weight: 600; }
+.t-recipe-cook-mode .guests, .t-recipe-cook-mode .awake { display: inline-flex; align-items: center; gap: 10px; }
+.t-recipe-cook-mode .guests button, .t-recipe-cook-mode .top .sui-segmented-item { min-width: 40px; min-height: 40px; }
+
+.t-recipe-cook-mode .top .sui-segmented-item[data-selected] { background: var(--sui-fg); color: var(--sui-canvas); }
+
+/* Three things at once: where you are, what to do, and what is on the stove. */
+.t-recipe-cook-mode .cook { display: grid; grid-template: "steps now hob" 1fr / 248px minmax(0, 1fr) 480px; }
+.t-recipe-cook-mode .steps { grid-area: steps; padding: 28px 16px; border-inline-end: 1px solid var(--sui-border-subtle); }
+.t-recipe-cook-mode .steps ol { list-style: none; display: grid; gap: 2px; }
+.t-recipe-cook-mode .steps button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 12px; border: 0; border-radius: 10px; background: none; color: var(--sui-fg); font: inherit; text-align: start; cursor: pointer; }
+.t-recipe-cook-mode .steps button:hover { background: var(--sui-control); }
+.t-recipe-cook-mode .steps button:focus-visible { outline: 2px solid var(--sui-focus); outline-offset: -2px; }
+.t-recipe-cook-mode .n { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 1.5px solid var(--sui-border-strong); border-radius: 50%; font-size: 14px; font-weight: 600; }
+.t-recipe-cook-mode .steps [data-done] { color: var(--sui-fg-muted); }
+.t-recipe-cook-mode .steps [data-done] .n { border-color: transparent; background: var(--sui-control); }
+.t-recipe-cook-mode .steps [aria-current] { background: var(--sui-accent-subtle); font-weight: 600; }
+.t-recipe-cook-mode .steps [aria-current] .n { border-color: var(--sui-fg); background: var(--sui-fg); color: var(--sui-canvas); }
+
+.t-recipe-cook-mode .now { grid-area: now; display: flex; flex-direction: column; gap: 28px; padding: clamp(28px, 4vw, 56px); }
+.t-recipe-cook-mode .place { color: var(--sui-fg-muted); }
+.t-recipe-cook-mode .now h2 { max-width: 17ch; font-family: var(--sui-font-display); font-size: clamp(32px, 3.9vw, 56px); line-height: 1.14; font-weight: 500; letter-spacing: -0.02em; text-wrap: pretty; outline: none; }
+.t-recipe-cook-mode .amounts { display: grid; border-top: 1px solid var(--sui-border-subtle); }
+.t-recipe-cook-mode .amounts li { display: grid; grid-template-columns: minmax(96px, auto) 1fr; gap: 20px; padding-block: 12px; border-bottom: 1px solid var(--sui-border-subtle); font-size: 20px; line-height: 28px; }
+.t-recipe-cook-mode .amounts li > :only-child { grid-column: 1 / -1; }
+.t-recipe-cook-mode .amounts b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.t-recipe-cook-mode .tip { max-width: 52ch; color: var(--sui-fg-muted); font-size: 16px; }
+.t-recipe-cook-mode .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+.t-recipe-cook-mode .acts > * { min-height: 64px; padding-inline: 28px; font-size: 20px; }
+
+/* The stove is black glass in light and dark. */
+.t-recipe-cook-mode .hob { grid-area: hob; color-scheme: dark; margin: 28px 28px 28px 0; align-self: start; padding: 24px; border-radius: 20px; background: #15171b; color: #f4f1ea; }
+.t-recipe-cook-mode .hob ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+.t-recipe-cook-mode .hob li { display: grid; justify-items: center; align-content: start; gap: 12px; text-align: center; }
+.t-recipe-cook-mode .burner { width: 100%; max-width: 208px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.t-recipe-cook-mode .burner:disabled { cursor: default; }
+.t-recipe-cook-mode .burner svg { display: block; width: 100%; overflow: visible; }
+.t-recipe-cook-mode .burner:focus-visible { outline: 3px solid #ffd27a; outline-offset: 4px; }
+.t-recipe-cook-mode .coil { fill: none; stroke: #353a42; stroke-width: 2; }
+.t-recipe-cook-mode .left { fill: none; stroke: #f5a524; stroke-width: 6; stroke-linecap: round; }
+.t-recipe-cook-mode [data-state="on"] .coil { stroke: #7d2f16; }
+.t-recipe-cook-mode [data-state="paused"] .left { stroke: #8a8f98; }
+.t-recipe-cook-mode [data-state="done"] .coil { stroke: #7fc58f; stroke-width: 4; }
+.t-recipe-cook-mode [data-state="due"] .coil:first-child { stroke: #f5a524; stroke-width: 3; stroke-dasharray: 3 7; stroke-linecap: round; }
+.t-recipe-cook-mode [data-state="due"] .wait { color: #ffc861; }
+.t-recipe-cook-mode [data-state="idle"] .burner g { opacity: 0.5; }
+.t-recipe-cook-mode .read-out { display: grid; justify-items: center; }
+.t-recipe-cook-mode .read-out p { font-size: 16px; line-height: 24px; }
+.t-recipe-cook-mode .read-out .time { font-size: 32px; line-height: 40px; font-weight: 600; }
+.t-recipe-cook-mode .read-out .wait { color: #b3b0a8; }
+.t-recipe-cook-mode .more { display: inline-flex; align-items: center; gap: 12px; }
+.t-recipe-cook-mode .more button { min-height: 40px; margin-top: 4px; padding: 0 16px; border: 1px solid #4a505a; border-radius: 20px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.t-recipe-cook-mode .more button:hover { background: #262a31; }
+.t-recipe-cook-mode .more button:focus-visible { outline: 3px solid #ffd27a; }
+
+.t-recipe-cook-mode .read { display: grid; gap: 48px; width: min(100% - 40px, 1080px); margin-inline: auto; padding-block: 48px 80px; }
+.t-recipe-cook-mode .read h2 { margin-bottom: 20px; font-family: var(--sui-font-display); font-size: 32px; line-height: 40px; font-weight: 500; }
+.t-recipe-cook-mode .whole { list-style: none; display: grid; gap: 20px; margin-bottom: 32px; }
+.t-recipe-cook-mode .whole h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
+.t-recipe-cook-mode .whole p { max-width: 60ch; color: var(--sui-fg-muted); }
+@media (min-width: 860px) { .t-recipe-cook-mode .read { grid-template-columns: 380px 1fr; gap: 80px; } }
+
+@media (max-width: 1239px) {
+  .t-recipe-cook-mode .cook { grid-template: "now hob" 1fr "steps steps" auto / minmax(0, 1fr) 420px; }
+  .t-recipe-cook-mode .steps { border: 0; border-top: 1px solid var(--sui-border-subtle); }
+  .t-recipe-cook-mode .steps ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+@media (max-width: 859px) {
+  .t-recipe-cook-mode .top { padding: 12px 20px; }
+  .t-recipe-cook-mode h1 { width: 100%; }
+  .t-recipe-cook-mode .guests { margin-inline-end: auto; }
+  .t-recipe-cook-mode .awake { order: 1; width: 100%; min-height: 32px; }
+  .t-recipe-cook-mode .cook { grid-template: "now" auto "hob" auto "steps" auto / minmax(0, 1fr); }
+  .t-recipe-cook-mode .now { padding: 24px 20px; gap: 20px; }
+  .t-recipe-cook-mode .acts > :not([data-variant="ghost"]) { flex: 1 1 auto; padding-inline: 16px; }
+  .t-recipe-cook-mode .acts > [data-variant="ghost"] { flex: 1 0 100%; min-height: 48px; }
+  .t-recipe-cook-mode .hob { margin: 0; align-self: auto; border-radius: 0; padding: 24px 20px; }
+}

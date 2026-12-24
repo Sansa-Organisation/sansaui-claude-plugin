@@ -1,0 +1,82 @@
+.t-household-budget { --edge: max(clamp(20px, 4vw, 56px), calc((100% - 1280px) / 2)); --table: color-mix(in oklab, var(--sui-accent) 13%, var(--sui-canvas)); --kraft: light-dark(#ead9b4, #cdb98e); --kraft-deep: light-dark(#d6c196, #b09b6f); --ink: #2d2614; font-size: 16px; }
+.t-household-budget .say { display: grid; gap: 12px; padding: clamp(28px, 5vw, 64px) var(--edge) 36px; }
+.t-household-budget h1 { max-width: 14em; font-size: clamp(40px, 6vw, 84px); font-weight: 600; line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
+.t-household-budget .sum { white-space: nowrap; color: var(--sui-accent-text); font-variant-numeric: tabular-nums; }
+.t-household-budget .say p { max-width: 62ch; font-size: 20px; line-height: 1.45; color: var(--sui-fg-muted); }
+.t-household-budget strong { font-weight: 600; color: var(--sui-fg); }
+.t-household-budget h2 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+
+/* The rest of the month, one column a day. */
+.t-household-budget .coming { display: grid; gap: 12px; padding: 0 var(--edge) 40px; }
+.t-household-budget .month { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); border-top: 1px solid var(--sui-border-strong); }
+.t-household-budget .month li { position: relative; min-height: 176px; padding: 8px 4px 0 0; }
+.t-household-budget .day { font-size: 14px; color: var(--sui-fg-muted); }
+.t-household-budget .day b { font-weight: 600; color: var(--sui-fg); }
+.t-household-budget .bill { display: grid; justify-items: start; gap: 4px; margin-top: 12px; width: calc(100% - 8px); }
+.t-household-budget .bill h3 { font-size: 16px; font-weight: 600; line-height: 1.25; }
+.t-household-budget .bill p { font-size: 14px; line-height: 1.35; color: var(--sui-fg-muted); }
+.t-household-budget .bill .sui-button { margin-top: 4px; }
+.t-household-budget .bill [data-variant="ghost"] { margin-inline-start: -12px; }
+.t-household-budget .bill[data-short] .sui-button { color: var(--sui-danger-text); }
+.t-household-budget .bill[data-done] h3 { font-weight: 400; color: var(--sui-fg-muted); }
+
+.t-household-budget .table { background: var(--table); padding: 36px var(--edge) 48px; }
+.t-household-budget .in { display: grid; }
+.t-household-budget .slip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 16px; font-size: 20px; }
+.t-household-budget .amount { width: 120px; }
+.t-household-budget .pick { width: 168px; }
+.t-household-budget .amount, .t-household-budget .pick { font-size: 16px; }
+.t-household-budget .after { margin-top: 12px; min-height: 1.55em; }
+
+.t-household-budget .envelopes { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 28px; margin-top: 12px; }
+.t-household-budget .envelopes button { position: relative; display: block; width: 100%; aspect-ratio: 300 / 236; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: start; cursor: grab; touch-action: manipulation; transition: transform 160ms; }
+.t-household-budget .envelopes button:hover { transform: translateY(-4px); }
+.t-household-budget [data-dragging] button { cursor: grabbing; }
+.t-household-budget .envelopes button:focus-visible { outline: 2px solid var(--sui-focus); outline-offset: 2px; border-radius: 8px; }
+.t-household-budget .paper { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 8px rgb(40 30 0 / 0.16)); }
+.t-household-budget .paper text { font-family: var(--sui-font-display); }
+.t-household-budget .flap { fill: var(--kraft-deep); }
+.t-household-budget .pocket { fill: var(--kraft); }
+.t-household-budget .fold { fill: none; stroke: var(--kraft-deep); stroke-width: 2; }
+.t-household-budget [data-role] .pocket { stroke: var(--sui-accent); stroke-width: 4; }
+.t-household-budget [data-role="to"] .pocket { stroke-dasharray: 9 6; }
+.t-household-budget .face { position: absolute; inset: auto 8% 6%; display: grid; line-height: 1.3; }
+.t-household-budget .hand { font: 700 26px/1.25 "Kalam", cursive; }
+.t-household-budget .left { font-variant-numeric: tabular-nums; }
+.t-household-budget .left b { font-size: 20px; font-weight: 600; }
+.t-household-budget .need { font-size: 14px; }
+.t-household-budget .need[data-short] { font-weight: 700; color: #8d1f12; }
+.t-household-budget .ghost, .t-household-budget .flying { position: absolute; left: 0; top: 0; z-index: 5; width: 120px; height: 60px; border-radius: 4px; background: #f0b377; border: 1px solid #a8692b; box-shadow: inset 0 0 0 5px #f0b377, inset 0 0 0 6px rgb(95 47 5 / 0.35), 0 12px 16px -6px rgb(40 30 0 / 0.4); pointer-events: none; }
+
+.t-household-budget .log { display: grid; gap: 12px; padding: 40px var(--edge) 32px; }
+.t-household-budget .log li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; min-height: 44px; border-bottom: 1px solid var(--sui-border-subtle); }
+.t-household-budget .when { width: 96px; color: var(--sui-fg-muted); }
+.t-household-budget .log p { max-width: 62ch; color: var(--sui-fg-muted); }
+.t-household-budget footer { padding: 0 var(--edge) 32px; font-size: 14px; color: var(--sui-fg-muted); }
+
+@media (max-width: 899px) {
+  .t-household-budget .envelopes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .t-household-budget .month { grid-template-columns: 1fr; }
+  .t-household-budget .month li { display: none; min-height: 0; padding: 12px 0; border-bottom: 1px solid var(--sui-border-subtle); }
+  .t-household-budget .month li[data-has] { display: grid; grid-template-columns: 64px 1fr; }
+  .t-household-budget .bill { width: 100%; margin: 0; grid-template-columns: 1fr auto; align-items: center; gap: 0 12px; }
+  .t-household-budget .bill p { grid-row: 2; }
+  .t-household-budget .bill .sui-button { grid-row: 1 / 3; grid-column: 2; margin: 0; }
+  .t-household-budget .bill [data-variant="ghost"] { margin-inline: 0 -12px; }
+}
+@media (max-width: 480px) {
+  .t-household-budget .say p { font-size: 16px; }
+  .t-household-budget .slip { display: grid; grid-template-columns: 92px 1fr; font-size: 16px; }
+  .t-household-budget .amount, .t-household-budget .pick { width: 100%; }
+  .t-household-budget .slip .sui-button { grid-column: 1 / -1; }
+  .t-household-budget .envelopes button { aspect-ratio: 300 / 284; }
+  .t-household-budget .paper { height: auto; }
+  .t-household-budget .face { inset: auto 2.667% 0; padding: 0 9px 9px; border-radius: 0 0 5px 5px; background: var(--kraft); line-height: 1.2; }
+  .t-household-budget .envelopes li { position: relative; }
+  .t-household-budget [data-role] .pocket { stroke: none; }
+  .t-household-budget [data-role]::after { content: ""; position: absolute; inset: -3px; border: 2px solid var(--sui-accent); border-radius: 10px; pointer-events: none; }
+  .t-household-budget [data-role="to"]::after { border-style: dashed; }
+  .t-household-budget .hand { font-size: 18px; }
+  .t-household-budget .left, .t-household-budget .need { font-size: 14px; }
+  .t-household-budget .left b { font-size: 16px; }
+}

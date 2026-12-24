@@ -1,0 +1,76 @@
+/* Recipe with cook mode: its own colors (the Saffron palette) and type, light and dark, on this page only.
+   To use your project's colors and type instead, delete this file and its import in index.tsx. */
+:where(.t-recipe-cook-mode) {
+  --sui-palette: saffron;
+  --sui-gray-0: light-dark(oklch(100% 0 0), oklch(12.5% 0 0));
+  --sui-gray-1: light-dark(oklch(99.3% 0.005 80), oklch(15.5% 0.009 80));
+  --sui-gray-2: light-dark(oklch(97.8% 0.0069 80), oklch(18.5% 0.0126 80));
+  --sui-gray-3: light-dark(oklch(95.8% 0.0084 80), oklch(21.5% 0.0153 80));
+  --sui-gray-4: light-dark(oklch(93.8% 0.0094 80), oklch(24.5% 0.0171 80));
+  --sui-gray-5: light-dark(oklch(91.5% 0.0099 80), oklch(27.5% 0.018 80));
+  --sui-gray-6: light-dark(oklch(88.5% 0.0099 80), oklch(31% 0.018 80));
+  --sui-gray-7: light-dark(oklch(84.5% 0.0099 80), oklch(36% 0.018 80));
+  --sui-gray-8: light-dark(oklch(77.5% 0.0094 80), oklch(44% 0.0171 80));
+  --sui-gray-9: light-dark(oklch(66% 0.0084 80), oklch(52% 0.0153 80));
+  --sui-gray-10: light-dark(oklch(53% 0.0079 80), oklch(64% 0.0144 80));
+  --sui-gray-11: light-dark(oklch(47% 0.0069 80), oklch(78% 0.0126 80));
+  --sui-gray-12: light-dark(oklch(22% 0.0054 80), oklch(95.5% 0.0099 80));
+  --sui-accent-1: light-dark(oklch(99% 0.0043 73.87), oklch(17% 0.0115 73.87));
+  --sui-accent-2: light-dark(oklch(97.5% 0.01 73.87), oklch(20% 0.0172 73.87));
+  --sui-accent-3: light-dark(oklch(95% 0.0229 73.87), oklch(25% 0.0358 73.87));
+  --sui-accent-4: light-dark(oklch(92.5% 0.0372 73.87), oklch(29% 0.0501 73.87));
+  --sui-accent-5: light-dark(oklch(89.5% 0.0515 73.87), oklch(33% 0.0601 73.87));
+  --sui-accent-6: light-dark(oklch(86% 0.0658 73.87), oklch(37.5% 0.0716 73.87));
+  --sui-accent-7: light-dark(oklch(81% 0.0859 73.87), oklch(43% 0.0888 73.87));
+  --sui-accent-8: light-dark(oklch(74% 0.1117 73.87), oklch(50% 0.1061 73.87));
+  --sui-accent-9: light-dark(oklch(56% 0.1188 73.87), oklch(56.5% 0.1198 73.87));
+  --sui-accent-10: light-dark(oklch(51.5% 0.1092 73.87), oklch(53% 0.1124 73.87));
+  --sui-accent-11: light-dark(oklch(47% 0.0997 73.87), oklch(80% 0.1002 73.87));
+  --sui-accent-12: light-dark(oklch(29% 0.0615 73.87), oklch(94.5% 0.0358 73.87));
+  --sui-canvas: light-dark(oklch(99.3% 0.005 80), oklch(15.5% 0.009 80));
+  --sui-canvas-subtle: light-dark(oklch(97.8% 0.0069 80), oklch(18.5% 0.0126 80));
+  --sui-surface: light-dark(oklch(99.3% 0.005 80), oklch(15.5% 0.009 80));
+  --sui-surface-raised: light-dark(oklch(100% 0 0), oklch(18.5% 0.0126 80));
+  --sui-surface-sunken: light-dark(oklch(97.8% 0.0069 80), oklch(12.5% 0 0));
+  --sui-control: light-dark(oklch(97.8% 0.0069 80), oklch(18.5% 0.0126 80));
+  --sui-control-hover: light-dark(oklch(95.8% 0.0084 80), oklch(21.5% 0.0153 80));
+  --sui-control-active: light-dark(oklch(93.8% 0.0094 80), oklch(24.5% 0.0171 80));
+  --sui-scrim: light-dark(oklch(22% 0.0054 80 / 0.32), oklch(0% 0 0 / 0.62));
+  --sui-fg: light-dark(oklch(22% 0.0054 80), oklch(95.5% 0.0099 80));
+  --sui-fg-muted: light-dark(oklch(47% 0.0069 80), oklch(78% 0.0126 80));
+  --sui-fg-subtle: light-dark(oklch(53% 0.0079 80), oklch(64% 0.0144 80));
+  --sui-fg-disabled: light-dark(oklch(66% 0.0084 80), oklch(52% 0.0153 80));
+  --sui-fg-inverse: light-dark(oklch(100% 0 0), oklch(15.5% 0.009 80));
+  --sui-border-subtle: light-dark(oklch(91.5% 0.0099 80), oklch(27.5% 0.018 80));
+  --sui-border: light-dark(oklch(88.5% 0.0099 80), oklch(31% 0.018 80));
+  --sui-border-strong: light-dark(oklch(77.5% 0.0094 80), oklch(44% 0.0171 80));
+  --sui-accent: light-dark(oklch(56% 0.1188 73.87), oklch(56.5% 0.1198 73.87));
+  --sui-accent-hover: light-dark(oklch(51.5% 0.1092 73.87), oklch(53% 0.1124 73.87));
+  --sui-accent-fg: oklch(100% 0 0);
+  --sui-accent-subtle: light-dark(oklch(95% 0.0229 73.87), oklch(25% 0.0358 73.87));
+  --sui-accent-subtle-hover: light-dark(oklch(92.5% 0.0372 73.87), oklch(29% 0.0501 73.87));
+  --sui-accent-border: light-dark(oklch(81% 0.0859 73.87), oklch(43% 0.0888 73.87));
+  --sui-accent-text: light-dark(oklch(47% 0.0997 73.87), oklch(80% 0.1002 73.87));
+  --sui-accent-control: light-dark(oklch(56% 0.1188 73.87), oklch(56.5% 0.1198 73.87));
+  --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-focus: light-dark(oklch(47% 0.0997 73.87), oklch(80% 0.1002 73.87));
+  --sui-selection: light-dark(oklch(89.5% 0.0515 73.87), oklch(33% 0.0601 73.87));
+  --sui-ai-user: light-dark(oklch(95% 0.0229 73.87), oklch(25% 0.0358 73.87));
+}
+/* An influence names its fonts itself, so it has to be told, whichever stylesheet comes last. */
+.t-recipe-cook-mode[data-influence] {
+  --sui-font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --sui-font-display: "Literata", ui-serif, Georgia, serif;
+  --sui-text-display-lg-family: "Literata", ui-serif, Georgia, serif;
+  --sui-text-display-md-family: "Literata", ui-serif, Georgia, serif;
+  --sui-text-display-sm-family: "Literata", ui-serif, Georgia, serif;
+  --sui-text-title-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-heading-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-body-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-body-sm-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-label-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-caption-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --sui-base-font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --sui-button-font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --sui-base-title-family: "Literata", ui-serif, Georgia, serif;
+}

@@ -1,0 +1,84 @@
+.t-revenue-review { --wrap: 1240px; --body: 15px; --up: var(--sui-accent); --down: var(--sui-danger); }
+.t-revenue-review .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.t-revenue-review h1, .t-revenue-review h2 { font-family: var(--sui-font-display); }
+.t-revenue-review h2 { font-size: 22px; line-height: 28px; font-weight: 600; }
+
+.t-revenue-review .bar { display: flex; align-items: center; gap: 20px; min-height: 64px; }
+.t-revenue-review .doc, .t-revenue-review .count { color: var(--sui-fg-muted); }
+.t-revenue-review .end { display: flex; align-items: center; gap: 16px; margin-inline-start: auto; }
+
+.t-revenue-review .opening { display: grid; gap: 16px 64px; padding-block: 40px 56px; }
+.t-revenue-review h1 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.1; font-weight: 400; letter-spacing: -0.02em; text-wrap: balance; }
+.t-revenue-review h1 b { font-weight: 600; font-variant-numeric: lining-nums; }
+.t-revenue-review .k-lead { font-size: 16px; }
+@media (min-width: 960px) { .t-revenue-review .opening { grid-template-columns: 1.75fr 1fr; align-items: end; } }
+
+.t-revenue-review .bridge { display: grid; gap: 20px; }
+.t-revenue-review .bridge-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+/* The chosen plan decides every number on the page, so it stands out more than the group's own style does. */
+.t-revenue-review .bridge-top [aria-pressed="true"] { background: var(--sui-fg); color: var(--sui-canvas); }
+.t-revenue-review .span { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.t-revenue-review .span button { width: 100%; padding: 0; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; transition: background 120ms; }
+.t-revenue-review .span button:hover { background: var(--sui-surface-sunken); }
+.t-revenue-review .span button[aria-pressed="true"] { background: var(--sui-control); }
+.t-revenue-review .span button:focus-visible { outline: 2px solid var(--sui-focus); outline-offset: 2px; }
+.t-revenue-review .plot { position: relative; display: block; height: 340px; }
+.t-revenue-review .span .label { display: flex; align-items: center; justify-content: center; gap: 4px; height: 44px; border-top: 1px solid var(--sui-border-strong); font-weight: 500; }
+.t-revenue-review .span .label .k-icon { color: var(--sui-success-text); }
+.t-revenue-review .amount { position: absolute; inset-inline: 0; bottom: calc(var(--top) + 6px); text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; transition: bottom 260ms ease-out; }
+.t-revenue-review .bar-fill { position: absolute; inset-inline: 16%; bottom: var(--lo); height: max(var(--size), 2px); display: flex; flex-direction: column; gap: 2px; transition: bottom 260ms ease-out, height 260ms ease-out; }
+.t-revenue-review .bar-fill > span { flex-basis: 0; min-height: 1px; background: var(--up); }
+.t-revenue-review [data-down] .bar-fill > span { background: var(--down); }
+.t-revenue-review .bar-fill:has([data-over]) > span:not([data-over]) { opacity: 0.35; }
+.t-revenue-review .total .bar-fill { background: var(--sui-gray-6); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 87.5% calc(100% - 6px), 75% calc(100% - 14px), 62.5% calc(100% - 6px), 50% calc(100% - 14px), 37.5% calc(100% - 6px), 25% calc(100% - 14px), 12.5% calc(100% - 6px), 0 calc(100% - 14px)); }
+/* From where one step ends to where the next begins. */
+.t-revenue-review .span li:not(:last-child) .plot::after { content: ""; position: absolute; bottom: calc(var(--end) - 1px); inset-inline-start: 84%; width: 32%; border-top: 1px dashed var(--sui-fg-muted); transition: bottom 260ms ease-out; pointer-events: none; }
+
+.t-revenue-review .behind { display: grid; gap: 48px 72px; padding-block: 56px; }
+@media (min-width: 960px) { .t-revenue-review .behind { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); } }
+.t-revenue-review .step-top { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--sui-fg); }
+.t-revenue-review .step-sum { font: 600 22px/28px var(--sui-font-display); color: var(--sui-accent-text); font-variant-numeric: tabular-nums lining-nums; }
+.t-revenue-review .step-sum[data-down] { color: var(--sui-danger-text); }
+.t-revenue-review .accounts li { display: grid; grid-template-columns: 20px minmax(0, 11fr) minmax(0, 18fr) 84px 76px; gap: 4px 12px; align-items: center; min-height: 48px; padding-block: 8px; border-bottom: 1px solid var(--sui-border-subtle); line-height: 20px; }
+.t-revenue-review .accounts li:hover { background: var(--sui-surface-sunken); }
+.t-revenue-review .who { font-weight: 600; }
+.t-revenue-review .what, .t-revenue-review .plan { color: var(--sui-fg-muted); }
+.t-revenue-review .much { text-align: end; font-weight: 500; font-variant-numeric: tabular-nums; }
+.t-revenue-review [data-aside] .who, .t-revenue-review [data-aside] .much { color: var(--sui-fg-muted); text-decoration: line-through; font-weight: 400; }
+.t-revenue-review .under { min-height: 48px; justify-content: space-between; }
+.t-revenue-review .none { padding-block: 32px; color: var(--sui-fg-muted); }
+.t-revenue-review .say { display: grid; gap: 16px; align-content: start; }
+
+.t-revenue-review .hundred { display: grid; gap: 40px 72px; align-items: center; padding-block: 56px; border-top: 1px solid var(--sui-border); }
+@media (min-width: 960px) { .t-revenue-review .hundred { grid-template-columns: auto minmax(0, 1fr); } }
+.t-revenue-review .squares { display: flex; gap: 20px; --cell: clamp(18px, 2.2vw, 26px); }
+.t-revenue-review .ten { display: grid; grid: repeat(10, var(--cell)) / auto-flow var(--cell); gap: 4px; }
+.t-revenue-review .hundred i[data-is] { background: var(--sui-gray-5); border-radius: 3px; }
+.t-revenue-review .hundred i[data-is="left"] { background: var(--sui-danger); }
+.t-revenue-review .hundred i[data-is="cut"] { background: repeating-linear-gradient(135deg, var(--sui-danger) 0 2px, transparent 2px 5px); box-shadow: inset 0 0 0 1px var(--sui-danger); }
+.t-revenue-review .hundred i[data-is="more"] { background: var(--sui-accent); }
+.t-revenue-review .hundred-text { display: grid; gap: 20px; max-width: 560px; }
+.t-revenue-review .hundred dl div { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--sui-border-subtle); }
+.t-revenue-review .hundred dt { display: flex; align-items: center; gap: 12px; }
+.t-revenue-review .hundred dt i { flex: none; width: 16px; height: 16px; }
+.t-revenue-review .hundred dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.t-revenue-review .foot { padding-block: 8px 40px; }
+
+/* On a phone the bridge lies on its side: each step is a row, and time runs down. */
+@media (max-width: 759px) {
+  .t-revenue-review .doc, .t-revenue-review .count { display: none; }
+  .t-revenue-review .opening { padding-block: 24px 40px; }
+  .t-revenue-review .span { grid-template-columns: 1fr; border-top: 1px solid var(--sui-border-subtle); }
+  .t-revenue-review .span button, .t-revenue-review .total { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; }
+  .t-revenue-review .span .label { grid-column: 1; grid-row: 1; justify-content: start; padding-inline-start: 4px; height: 52px; border: 0; }
+  .t-revenue-review .plot { grid-column: 2; height: 52px; }
+  .t-revenue-review .amount { z-index: 1; inset: 6px 4px auto auto; padding-inline-start: 6px; line-height: 18px; text-align: end; background: var(--sui-canvas); }
+  .t-revenue-review [aria-pressed="true"] .amount { background: var(--sui-control); }
+  .t-revenue-review .bar-fill { inset: auto auto 6px var(--lo); width: max(var(--size), 2px); height: 18px; flex-direction: row; transition: left 260ms ease-out, width 260ms ease-out; }
+  .t-revenue-review .total .bar-fill { inset-inline-start: 0; width: var(--end); clip-path: none; }
+  .t-revenue-review .span li:not(:last-child) .plot::after { inset: auto auto -28px calc(var(--end) - 1px); width: 0; height: 34px; border: 0; border-inline-start: 1px dashed var(--sui-fg-muted); }
+  .t-revenue-review .accounts li { grid-template-columns: 20px minmax(0, 1fr) auto; }
+  .t-revenue-review .what { grid-column: 2 / -1; grid-row: 2; }
+  .t-revenue-review .plan { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .t-revenue-review *, .t-revenue-review *::after { transition: none !important; } }

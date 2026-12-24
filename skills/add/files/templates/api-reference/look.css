@@ -1,0 +1,78 @@
+/* API reference: its own colors (the Indigo Ink palette) and type, light and dark, on this page only.
+   To use your project's colors and type instead, delete this file and its import in index.tsx. */
+:where(.t-api-reference) {
+  --sui-palette: indigo-ink;
+  --sui-gray-0: light-dark(oklch(100% 0 0), oklch(12.5% 0 0));
+  --sui-gray-1: light-dark(oklch(99.3% 0.0033 275), oklch(15.5% 0.015 275));
+  --sui-gray-2: light-dark(oklch(97.8% 0.0103 275), oklch(18.5% 0.021 275));
+  --sui-gray-3: light-dark(oklch(95.8% 0.014 275), oklch(21.5% 0.0255 275));
+  --sui-gray-4: light-dark(oklch(93.8% 0.0157 275), oklch(24.5% 0.0285 275));
+  --sui-gray-5: light-dark(oklch(91.5% 0.0165 275), oklch(27.5% 0.03 275));
+  --sui-gray-6: light-dark(oklch(88.5% 0.0165 275), oklch(31% 0.03 275));
+  --sui-gray-7: light-dark(oklch(84.5% 0.0165 275), oklch(36% 0.03 275));
+  --sui-gray-8: light-dark(oklch(77.5% 0.0157 275), oklch(44% 0.0285 275));
+  --sui-gray-9: light-dark(oklch(66% 0.014 275), oklch(52% 0.0255 275));
+  --sui-gray-10: light-dark(oklch(53% 0.0132 275), oklch(64% 0.024 275));
+  --sui-gray-11: light-dark(oklch(47% 0.0115 275), oklch(78% 0.021 275));
+  --sui-gray-12: light-dark(oklch(22% 0.0091 275), oklch(95.5% 0.0165 275));
+  --sui-accent-1: light-dark(oklch(99% 0.0047 276.13), oklch(17% 0.0152 276.13));
+  --sui-accent-2: light-dark(oklch(97.5% 0.0118 276.13), oklch(20% 0.0228 276.13));
+  --sui-accent-3: light-dark(oklch(95% 0.0238 276.13), oklch(25% 0.0476 276.13));
+  --sui-accent-4: light-dark(oklch(92.5% 0.0361 276.13), oklch(29% 0.0666 276.13));
+  --sui-accent-5: light-dark(oklch(89.5% 0.0512 276.13), oklch(33% 0.0799 276.13));
+  --sui-accent-6: light-dark(oklch(86% 0.0692 276.13), oklch(37.5% 0.0951 276.13));
+  --sui-accent-7: light-dark(oklch(81% 0.0958 276.13), oklch(43% 0.1179 276.13));
+  --sui-accent-8: light-dark(oklch(74% 0.1349 276.13), oklch(50% 0.1522 276.13));
+  --sui-accent-9: light-dark(oklch(44.6% 0.1902 276.13), oklch(50% 0.1902 276.13));
+  --sui-accent-10: light-dark(oklch(40.1% 0.1902 276.13), oklch(55% 0.1902 276.13));
+  --sui-accent-11: light-dark(oklch(47% 0.1617 276.13), oklch(80% 0.1013 276.13));
+  --sui-accent-12: light-dark(oklch(29% 0.0856 276.13), oklch(94.5% 0.0263 276.13));
+  --sui-canvas: light-dark(oklch(99.3% 0.0033 275), oklch(15.5% 0.015 275));
+  --sui-canvas-subtle: light-dark(oklch(97.8% 0.0103 275), oklch(18.5% 0.021 275));
+  --sui-surface: light-dark(oklch(99.3% 0.0033 275), oklch(15.5% 0.015 275));
+  --sui-surface-raised: light-dark(oklch(100% 0 0), oklch(18.5% 0.021 275));
+  --sui-surface-sunken: light-dark(oklch(97.8% 0.0103 275), oklch(12.5% 0 0));
+  --sui-control: light-dark(oklch(97.8% 0.0103 275), oklch(18.5% 0.021 275));
+  --sui-control-hover: light-dark(oklch(95.8% 0.014 275), oklch(21.5% 0.0255 275));
+  --sui-control-active: light-dark(oklch(93.8% 0.0157 275), oklch(24.5% 0.0285 275));
+  --sui-scrim: light-dark(oklch(22% 0.0091 275 / 0.32), oklch(0% 0 0 / 0.62));
+  --sui-fg: light-dark(oklch(22% 0.0091 275), oklch(95.5% 0.0165 275));
+  --sui-fg-muted: light-dark(oklch(47% 0.0115 275), oklch(78% 0.021 275));
+  --sui-fg-subtle: light-dark(oklch(53% 0.0132 275), oklch(64% 0.024 275));
+  --sui-fg-disabled: light-dark(oklch(66% 0.014 275), oklch(52% 0.0255 275));
+  --sui-fg-inverse: light-dark(oklch(100% 0 0), oklch(15.5% 0.015 275));
+  --sui-border-subtle: light-dark(oklch(91.5% 0.0165 275), oklch(27.5% 0.03 275));
+  --sui-border: light-dark(oklch(88.5% 0.0165 275), oklch(31% 0.03 275));
+  --sui-border-strong: light-dark(oklch(77.5% 0.0157 275), oklch(44% 0.0285 275));
+  --sui-accent: light-dark(oklch(44.6% 0.1902 276.13), oklch(50% 0.1902 276.13));
+  --sui-accent-hover: light-dark(oklch(40.1% 0.1902 276.13), oklch(55% 0.1902 276.13));
+  --sui-accent-fg: oklch(100% 0 0);
+  --sui-accent-subtle: light-dark(oklch(95% 0.0238 276.13), oklch(25% 0.0476 276.13));
+  --sui-accent-subtle-hover: light-dark(oklch(92.5% 0.0361 276.13), oklch(29% 0.0666 276.13));
+  --sui-accent-border: light-dark(oklch(81% 0.0958 276.13), oklch(43% 0.1179 276.13));
+  --sui-accent-text: light-dark(oklch(47% 0.1617 276.13), oklch(80% 0.1013 276.13));
+  --sui-accent-control: light-dark(oklch(44.6% 0.1902 276.13), oklch(80% 0.1013 276.13));
+  --sui-accent-control-fg: light-dark(oklch(100% 0 0), oklch(20% 0.035 276.13));
+  --sui-focus: light-dark(oklch(47% 0.1617 276.13), oklch(80% 0.1013 276.13));
+  --sui-selection: light-dark(oklch(89.5% 0.0512 276.13), oklch(33% 0.0799 276.13));
+  --sui-ai-user: light-dark(oklch(95% 0.0238 276.13), oklch(25% 0.0476 276.13));
+}
+/* An influence names its fonts itself, so it has to be told, whichever stylesheet comes last. */
+.t-api-reference[data-influence] {
+  --sui-font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --sui-font-display: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --sui-font-mono: "Spline Sans Mono", ui-monospace, Menlo, monospace;
+  --sui-text-display-lg-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-display-md-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-display-sm-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-title-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-heading-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-body-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-body-sm-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-label-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-caption-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --sui-text-code-family: "Spline Sans Mono", ui-monospace, Menlo, monospace;
+  --sui-base-font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --sui-button-font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --sui-base-title-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+}
