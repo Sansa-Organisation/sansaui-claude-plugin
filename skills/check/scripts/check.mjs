@@ -461,7 +461,7 @@ var COLOR = /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![\w-])|\b(?:rgba?|hsla
 var NAMED = /^(?:white|black|red|green|blue|gray|grey|orange|yellow|purple|pink|brown|navy|teal|silver|maroon)$/i;
 var COLOR_KEY = /^(?:color|background|backgroundColor|border(?:Top|Right|Bottom|Left|Block|Inline)?(?:Color)?|outline(?:Color)?|boxShadow|textShadow|fill|stroke|caretColor|accentColor|backgroundImage)$/;
 var SPACE_KEY = /^(?:padding|margin)(?:Top|Right|Bottom|Left|Block|Inline|BlockStart|BlockEnd|InlineStart|InlineEnd)?$|^(?:gap|rowGap|columnGap)$/;
-var TOKENS = "Use a color variable like var(--sui-fg), var(--sui-surface) or var(--sui-accent), so it follows the palette in light and dark";
+var COLOR_ADVICE = "Use a color variable like var(--sui-fg), var(--sui-surface) or var(--sui-accent), so it follows the palette in light and dark";
 var NATIVE = { button: "Button", select: "Select", textarea: "Textarea", dialog: "Dialog", table: "Table", progress: "Meter", meter: "Meter", details: "Accordion" };
 var INPUT = { checkbox: "Checkbox", radio: "RadioGroup", range: "Slider", file: "Dropzone", number: "NumberField", date: "DatePicker", time: "TimePicker", password: "PasswordField", search: "SearchField", color: "ColorPicker" };
 var PRESSED = /* @__PURE__ */ new Set(["Button", "Link", "a", "button"]);
@@ -583,7 +583,7 @@ function createCheck({ homes, also = {}, components, attributes, vars, classes }
       if (key.startsWith("--")) continue;
       const camel = key.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
       const raw = COLOR_KEY.test(camel) ? value.match(COLOR)?.[0] ?? value.split(/\s+/).find((v) => NAMED.test(v)) : void 0;
-      if (raw) add({ level: "should", line: line(m.index), message: `${key} uses ${raw}. ${TOKENS}.` });
+      if (raw) add({ level: "should", line: line(m.index), message: `${key} uses ${raw}. ${COLOR_ADVICE}.` });
       if (SPACE_KEY.test(camel)) {
         for (const [, n] of value.matchAll(/(?<![\w.-])(\d+(?:\.\d+)?)px/g)) if (Number(n) > 2 && Number(n) % 4) add({ level: "consider", line: line(m.index), message: `${key}: ${n}px is off the 4px steps. Use 4, 8, 12, 16, 24 or 32.` });
       }
@@ -737,7 +737,7 @@ function createCheck({ homes, also = {}, components, attributes, vars, classes }
         if (/^h[1-6]$/.test(local) && n.children.length === 1) titled(text(n.children[0]), line);
         for (const k of ["fill", "stroke"]) {
           const raw = text(attrs.get(k)?.value)?.match(COLOR)?.[0];
-          if (raw) add({ level: "should", line: at(k), message: `${k} uses ${raw}. ${TOKENS}.` });
+          if (raw) add({ level: "should", line: at(k), message: `${k} uses ${raw}. ${COLOR_ADVICE}.` });
         }
         return;
       }
@@ -817,7 +817,7 @@ function createCheck({ homes, also = {}, components, attributes, vars, classes }
         const key = n.key.name ?? n.key.value;
         const value = text(n.value);
         const raw = COLOR_KEY.test(key) && value !== void 0 ? value.match(COLOR)?.[0] ?? (NAMED.test(value) ? value : void 0) : void 0;
-        if (raw) add({ level: "should", line: n.loc.start.line, message: `${key} uses ${raw}. ${TOKENS}.` });
+        if (raw) add({ level: "should", line: n.loc.start.line, message: `${key} uses ${raw}. ${COLOR_ADVICE}.` });
         if (SPACE_KEY.test(key)) {
           const px = n.value.type === "NumericLiteral" ? [n.value.value] : [...(value ?? "").matchAll(/(?<![\w.-])(\d+(?:\.\d+)?)px/g)].map((m) => Number(m[1]));
           const off = px.filter((v) => v > 2 && v % 4);

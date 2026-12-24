@@ -37,7 +37,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/add.mjs" button dialog table
 
 Everything a component needs comes with it. A file the person has changed is kept, unless you add `--overwrite`; ask before using it, because their changes are lost.
 
-`list` instead of names prints every free component. The connector's `search_components` tool finds one by what it is for, and `get_component` gives its props and an example.
+`list` instead of names prints every free component. The connector's `search_components` tool finds one by what it is for. Before writing code with a component, read its props and example with `get_component`.
 
 ## Pro components
 

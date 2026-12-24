@@ -1471,6 +1471,7 @@ var registry = {
   async getItem(name) {
     const item = packed.free[name];
     if (packed.pro.includes(name)) throw new Error(`${name} is a Pro component, so its code isn't in this plugin. https://sansaui.my/docs/cli explains how people with a plan add it.`);
+    if (packed.elsewhere.includes(name)) throw new Error(`${name} is free, but isn't in this plugin. The connector's get_source tool gives its files.`);
     if (!item) throw new Error(`There is no component called "${name}". "list" shows them all.`);
     return { ...item, files: item.files.map(({ from, ...file }) => ({ ...file, content: from.map((f) => readFileSync8(new URL(`../files/${f}`, import.meta.url), "utf8")).join("") })) };
   }

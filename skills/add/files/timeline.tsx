@@ -8,7 +8,7 @@ export type TimelineTone = "accent" | "success" | "warning" | "danger" | "neutra
 
 export interface TimelineItem {
   title: ReactNode;
-  /** When it happened. A Date is shown in the reader's locale; a string is shown as given (pass dateTime with it). */
+  /** When it happened. A Date is shown in the reader's locale; a string is shown as given (then also set dateTime). */
   time: Date | string;
   /** Machine-readable time for the <time> element when `time` is a display string, e.g. "2026-12-21T09:30". */
   dateTime?: string;

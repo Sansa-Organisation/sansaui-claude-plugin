@@ -1,8 +1,7 @@
 ---
 name: check
-description: Checks files that use SansaUI components for mistakes, with line numbers. Finds props, values, imports and color variables that don't exist, raw colors, uneven spacing, and buttons, fields and images without labels. For .tsx, .jsx, .ts, .html and .css files, on request or after writing a screen with SansaUI.
+description: Checks files that use SansaUI components for mistakes, with line numbers. Finds props, values and color variables that don't exist, imports from the wrong SansaUI file, raw colors, uneven spacing, and buttons, fields and images without labels. For .tsx, .jsx, .ts, .html and .css files, on request or after writing a screen with SansaUI.
 argument-hint: <file...>
-allowed-tools: Bash(node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" *)
 ---
 
 # Check files that use SansaUI
@@ -21,7 +20,7 @@ If that folder isn't known, `scripts/check.mjs` is next to this file.
 - **Should fix**: it works, but won't follow the design language or a palette change. A raw color, a native control where a component exists.
 - **Consider**: a small thing to look at. Spacing off the 4px steps, title case, a link to "#".
 
-The connector's `get_component` tool has the props of each component, for a fix that isn't obvious from the message.
+The connector's `get_component` tool has the props of each component, for a fix that isn't obvious from the message. When a label or an image's description is missing and the code doesn't show what it should say, ask the person, or say which words you chose. Run the check again after fixing.
 
 ## Accepting a finding
 
@@ -39,4 +38,4 @@ Colors in a file with no markup, such as the colors a product comes in, are data
 
 ## What it doesn't see
 
-It reads one file at a time, and it reads code, not the finished page. It doesn't know what your other stylesheets do, and it can't judge whether a text sounds generated or a heading breaks well. It can't tell whether text is readable on its background, whether something is cut off, or whether the page looks right. Say what was checked, not that the screen is finished.
+It reads one file at a time, so it doesn't notice that a component's file is missing from the project; the `add` skill adds it. It reads code, not the finished page. It doesn't know what your other stylesheets do, and it can't judge whether a text sounds generated or a heading breaks well. It can't tell whether text is readable on its background, whether something is cut off, or whether the page looks right. Say what was checked, not that the screen is finished.

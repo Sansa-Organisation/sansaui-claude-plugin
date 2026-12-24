@@ -10,7 +10,7 @@ import { useLocale } from "./provider";
 export interface CommentData {
   id: string;
   author: { name: string; src?: string };
-  /** A Date is shown relative to now in the reader's language; a string is shown as given (pass dateTime with it). */
+  /** A Date is shown relative to now in the reader's language; a string is shown as given (then also set dateTime). */
   time: Date | string;
   dateTime?: string;
   body: ReactNode;

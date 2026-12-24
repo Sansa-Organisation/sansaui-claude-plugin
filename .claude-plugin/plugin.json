@@ -1,13 +1,14 @@
 {
   "name": "sansaui",
   "displayName": "SansaUI",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build React screens with SansaUI: look up components and their props, add the free ones to a project, and check files for props that don't exist, raw colors and missing labels. The check runs on your computer.",
   "author": {
     "name": "Sansa Group AB",
     "url": "https://sansaui.my"
   },
   "homepage": "https://sansaui.my/docs/agents",
+  "privacyPolicyUrl": "https://sansaui.my/legal/privacy",
   "license": "MIT",
   "keywords": [
     "react",
