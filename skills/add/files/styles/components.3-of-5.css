@@ -1,3 +1,20 @@
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--sui-productcard-bg);
+  border: var(--sui-productcard-border-width) solid var(--sui-productcard-border);
+  border-radius: max(var(--sui-productcard-radius), 2px);
+  box-shadow: var(--sui-productcard-shadow);
+  color: var(--sui-fg);
+  font-family: var(--sui-productcard-font-family);
+  font-size: var(--sui-productcard-text-size);
+  line-height: 1.45;
+  text-align: start;
+  transition: box-shadow var(--sui-productcard-motion);
+}
+@media (hover: hover) {
+.sui-productcard:hover {
+  box-shadow: var(--sui-productcard-shadow-hover);
   --_zoom: var(--sui-productcard-zoom);
 }
 }
@@ -7627,24 +7644,3 @@
   border-radius: var(--sui-videoplayer-button-radius);
   background-color: rgb(0 0 0 / 0.82);
   white-space: nowrap;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  transform: translateX(-50%);
-  opacity: var(--_b);
-  transition: opacity var(--sui-videoplayer-motion);
-  pointer-events: none;
-}
-.sui-videoplayer-tools {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  min-width: 0;
-  margin-inline: -6px;
-}
-.sui-videoplayer-button {
-  position: relative;
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: min(var(--sui-videoplayer-button-size), (100cqi - 2 * var(--sui-videoplayer-bar-inset) - 2 * var(--sui-videoplayer-bar-pad)) / 5);

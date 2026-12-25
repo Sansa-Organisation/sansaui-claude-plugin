@@ -40,7 +40,7 @@ export interface VideoPlayerProps {
   title: string;
   /** A picture to show before it plays. */
   poster?: string;
-  /** Default "16 / 9". */
+  /** The shape of the frame. Default "16 / 9". */
   aspectRatio?: string;
   /** "contain" shows the whole picture, "cover" fills the frame. Default "contain". */
   fit?: "contain" | "cover";

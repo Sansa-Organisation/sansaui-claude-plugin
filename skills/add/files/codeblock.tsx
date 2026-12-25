@@ -85,7 +85,8 @@ export function CodeBlock({ code, language = "text", tokens, filename, lineNumbe
         </figcaption>
       )}
       <pre className="sui-codeblock-pre" dir="ltr" tabIndex={0} aria-label={label} style={{ "--_digits": String(lines.length).length, maxHeight } as CSSProperties}>
-        <code>
+        {/* Browsers give code a font of its own (Courier on a Mac), so it has to be told to keep the block's. */}
+        <code style={{ font: "inherit" }}>
           {lines.map((line, n) => {
             const on = marked.has(n + 1);
             // A highlighted line is a <mark>, which screen readers can announce, without adding text to copy.

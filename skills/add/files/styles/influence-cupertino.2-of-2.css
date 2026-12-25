@@ -1,0 +1,93 @@
+  --sui-blockaccount-font-size: 17px;
+  --sui-blockaccount-line-height: 1.3;
+  --sui-blockaccount-desc-size: 13px;
+  --sui-blockaccount-title-size: 34px;
+  --sui-blockaccount-title-line-height: 1.2;
+  --sui-blockaccount-section-title-size: 17px;
+  --sui-blockaccount-nav-item-height: 44px;
+  --sui-blockaccount-nav-item-pad-x: 16px;
+  --sui-blockaccount-nav-item-radius: 10px;
+  --sui-blockaccount-list-pad-y: 12px;
+  --sui-bottomsheet-title-size: 17px;
+  --sui-bottomsheet-title-weight: 600;
+  --sui-sidebar-item-height: 44px;
+  --sui-sidebar-font-size: 17px;
+  --sui-sidebar-icon-size: 22px;
+  --sui-sidebar-item-radius: 10px;
+  --sui-sidebar-item-pad-x: 12px;
+  --sui-sidebar-item-gap: 12px;
+  --sui-sidebar-label-size: 13px;
+  --sui-sidebar-label-height: 36px;
+  --sui-sidebar-width: 320px;
+  --sui-blockdash-font-size: 17px;
+  --sui-blockdash-line-height: 1.3;
+  --sui-blockdash-desc-size: 13px;
+  --sui-blockdash-title-size: 34px;
+  --sui-blockdash-hero-size: 34px;
+  --sui-blockdash-card-title-size: 17px;
+  --sui-blockdash-list-pad-y: 11px;
+  --sui-blockflows-font-size: 17px;
+  --sui-blockflows-line-height: 1.3;
+  --sui-blockflows-desc-size: 13px;
+  --sui-blockflows-title-size: 34px;
+  --sui-blockflows-title-line-height: 1.2;
+  --sui-blockflows-step-title-size: 20px;
+  --sui-blockflows-item-pad-y: 12px;
+  --sui-blockflows-review-pad-y: 12px;
+  --sui-blockflows-thumb-size: 56px;
+  --sui-blockflows-thumb-radius: 10px;
+  --sui-eventcalendar-event-size: 12px;
+  --sui-eventcalendar-chip-height: 24px;
+  --sui-eventcalendar-number-size: 16px;
+  --sui-eventcalendar-day-head: 36px;
+  --sui-eventcalendar-today-size: 32px;
+  --sui-eventcalendar-weekday-size: 11px;
+  --sui-eventcalendar-weekday-case: uppercase;
+  --sui-eventcalendar-number-align: center;
+  --sui-eventcalendar-weekday-align: center;
+  --sui-eventcalendar-text-size: 15px;
+  --sui-blockscreens-font-size: 17px;
+  --sui-blockscreens-line-height: 1.3;
+  --sui-blockscreens-small-size: 13px;
+  --sui-blockscreens-title-size: 28px;
+  --sui-blockscreens-subject-size: 20px;
+  --sui-blockscreens-item-pad-y: 11px;
+  --sui-blockscreens-item-pad-x: 16px;
+  --sui-blockscreens-fact-width: 96px;
+  --sui-agentparts-text-size: 17px;
+  --sui-agentparts-note-size: 13px;
+  --sui-agentparts-row-pad-y: 10px;
+  --sui-agentparts-act-size: 30px;
+  --sui-agentparts-cite-size: 20px;
+  --sui-blockworkspace-say-size: 17px;
+  --sui-blockworkspace-mono-size: 13px;
+  --sui-blockworkspace-line-height: 20px;
+  --sui-agentwork-text-size: 17px;
+  --sui-agentwork-small-size: 13px;
+  --sui-agentwork-pad: 16px;
+  --sui-agentwork-chip-height: 32px;
+  --sui-agentwork-chip-radius: 8px;
+  --sui-agentwork-radius: 10px;
+  --sui-agentwork-said-radius: 18px;
+  --sui-blockgrowth-place-height: 48px;
+}
+}
+
+/* The look's fonts for headlines and running text: --sui-font-*, --sui-text-*-family and the type-* classes. */
+:root:where(:not(:has([data-influence]:not([data-influence="cupertino"], [data-influence="cupertino"] *)))) {
+  --sui-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sui-font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+:where(:root:has([data-influence]:not([data-influence="cupertino"], [data-influence="cupertino"] *)) [data-influence="cupertino"], [data-influence]:not([data-influence="cupertino"]) [data-influence="cupertino"]) {
+  --sui-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sui-font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sui-text-display-lg-family: var(--sui-font-display);
+  --sui-text-display-md-family: var(--sui-font-display);
+  --sui-text-display-sm-family: var(--sui-font-display);
+  --sui-text-title-family: var(--sui-font-sans);
+  --sui-text-heading-family: var(--sui-font-sans);
+  --sui-text-body-family: var(--sui-font-sans);
+  --sui-text-body-sm-family: var(--sui-font-sans);
+  --sui-text-label-family: var(--sui-font-sans);
+  --sui-text-caption-family: var(--sui-font-sans);
+}

@@ -75,6 +75,28 @@ export function CookieConsent({
     wasCustomizing.current = customizing;
   }, [customizing]);
 
+  // Toasts rest above a notice fixed to the foot of the window, where their columns meet, so neither covers the other's buttons.
+  const atFoot = !done && mode === "banner" && placement === "bottom";
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!atFoot || !el) return;
+    const page = document.documentElement;
+    const measure = () => {
+      const own = el.getBoundingClientRect();
+      const toasts = document.querySelector(".sui-toast-viewport")?.getBoundingClientRect();
+      const meet = !toasts || (toasts.left < own.right && toasts.right > own.left);
+      page.style.setProperty("--sui-foot", meet ? `${Math.ceil(window.innerHeight - own.top)}px` : "0px");
+    };
+    const watch = new ResizeObserver(measure);
+    watch.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      watch.disconnect();
+      window.removeEventListener("resize", measure);
+      page.style.removeProperty("--sui-foot");
+    };
+  }, [atFoot]);
+
   if (done) return null;
 
   const decide = (all?: boolean) => {
@@ -141,24 +163,28 @@ export function CookieConsent({
             <Button variant="ghost" onClick={() => setCustomizing(false)}>
               {backLabel}
             </Button>
-            <Button variant="secondary" onClick={() => decide(false)}>
-              {rejectLabel}
-            </Button>
-            <Button variant="secondary" onClick={() => decide()}>
-              {saveLabel}
-            </Button>
+            <div className="sui-consent-choices">
+              <Button variant="secondary" style={{ flex: "1 1 auto" }} onClick={() => decide(false)}>
+                {rejectLabel}
+              </Button>
+              <Button variant="secondary" style={{ flex: "1 1 auto" }} onClick={() => decide()}>
+                {saveLabel}
+              </Button>
+            </div>
           </>
         ) : (
           <>
             <Button ref={customizeRef} variant="ghost" onClick={() => setCustomizing(true)}>
               {customizeLabel}
             </Button>
-            <Button variant="secondary" onClick={() => decide(false)}>
-              {rejectLabel}
-            </Button>
-            <Button variant="secondary" onClick={() => decide(true)}>
-              {acceptLabel}
-            </Button>
+            <div className="sui-consent-choices">
+              <Button variant="secondary" style={{ flex: "1 1 auto" }} onClick={() => decide(false)}>
+                {rejectLabel}
+              </Button>
+              <Button variant="secondary" style={{ flex: "1 1 auto" }} onClick={() => decide(true)}>
+                {acceptLabel}
+              </Button>
+            </div>
           </>
         )}
       </div>

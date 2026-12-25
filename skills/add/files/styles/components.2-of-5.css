@@ -1,3 +1,14 @@
+  color: var(--sui-usagemeter-legend-fg);
+}
+.sui-usagemeter-legend-value {
+  color: var(--sui-usagemeter-value-fg);
+  font-variant-numeric: tabular-nums;
+}
+.sui-usagemeter-warning {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
   padding: var(--sui-usagemeter-warn-pad-y) var(--sui-usagemeter-warn-pad-x);
   border-radius: var(--sui-usagemeter-warn-radius);
   background-color: var(--_wbg);
@@ -2818,6 +2829,12 @@
   gap: 8px;
   flex: 0 1 auto;
 }
+.sui-consent-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1 1 auto;
+}
 .sui-consent-categories {
   display: flex;
   flex-direction: column;
@@ -2919,15 +2936,19 @@
 .sui-presence {
   display: inline-flex;
   align-items: center;
-  padding-inline-start: var(--sui-presence-overlap);
+  padding-inline-start: min(var(--sui-presence-overlap), calc(var(--_av, 32px) * 0.25));
   margin: 0;
   list-style: none;
 }
 .sui-presence-item {
   position: relative;
   display: inline-flex;
-  margin-inline-start: calc(-1 * var(--sui-presence-overlap));
+  margin-inline-start: calc(-1 * min(var(--sui-presence-overlap), calc(var(--_av, 32px) * 0.25)));
   border-radius: 999px;
+  --_tuck: calc(min(var(--sui-presence-overlap), calc(var(--_av, 32px) * 0.25)) + var(--sui-presence-ring));
+}
+.sui-presence-item:first-child {
+  --_tuck: 0px;
 }
 .sui-presence-item > * {
   box-shadow: 0 0 0 var(--sui-presence-ring) var(--sui-surface);
@@ -2941,6 +2962,7 @@
   min-width: var(--_av, 32px);
   height: var(--_av, 32px);
   padding: 0 4px;
+  padding-inline-start: max(4px, var(--_tuck, 0px));
   border: 0;
   border-radius: 999px;
   background-color: var(--sui-presence-more-bg);
@@ -6559,20 +6581,3 @@
   display: flex;
   flex-direction: column;
   gap: var(--sui-productcard-gap);
-  min-width: 0;
-  width: 100%;
-  height: 100%;
-  background-color: var(--sui-productcard-bg);
-  border: var(--sui-productcard-border-width) solid var(--sui-productcard-border);
-  border-radius: max(var(--sui-productcard-radius), 2px);
-  box-shadow: var(--sui-productcard-shadow);
-  color: var(--sui-fg);
-  font-family: var(--sui-productcard-font-family);
-  font-size: var(--sui-productcard-text-size);
-  line-height: 1.45;
-  text-align: start;
-  transition: box-shadow var(--sui-productcard-motion);
-}
-@media (hover: hover) {
-.sui-productcard:hover {
-  box-shadow: var(--sui-productcard-shadow-hover);
