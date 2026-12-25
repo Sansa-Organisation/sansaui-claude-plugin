@@ -1003,8 +1003,8 @@ import { readFileSync as readFileSync6 } from "node:fs";
 import { createHash } from "node:crypto";
 import { existsSync as existsSync5, mkdirSync as mkdirSync4, readdirSync, readFileSync as readFileSync5, statSync, writeFileSync as writeFileSync6 } from "node:fs";
 import { dirname as dirname4, join as join6, relative as relative3 } from "node:path";
-var CUT = /^styles\/(?:components|influences|influence-[\w-]+)\.css$/;
-var isCut = (file) => CUT.test(file.path);
+
+// ../cli/src/cut.ts
 var MARK = /^\/\* sui:([\w-]+) \*\/$/;
 var VAR = /--sui-[\w-]+/g;
 function sections(css) {
@@ -1127,6 +1127,10 @@ function neededVars(influence, used, names, kept) {
   }
   return needed;
 }
+
+// ../cli/src/styles.ts
+var CUT = /^styles\/(?:components|influences|influence-[\w-]+)\.css$/;
+var isCut = (file) => CUT.test(file.path);
 var CODE = /\.(?:[cm]?[jt]sx?|mdx?|html|vue|svelte|astro|css|scss|less)$/;
 var SKIP = /* @__PURE__ */ new Set(["node_modules", "dist", "build", "out", "coverage", "public", "vendor"]);
 var withoutStyles = (items) => items.map((i) => ({ ...i, files: i.files.filter((f) => !isCut(f)) }));

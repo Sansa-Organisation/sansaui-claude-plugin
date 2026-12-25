@@ -543,6 +543,88 @@
   box-sizing: border-box;
   pointer-events: none;
 }
+/* sui:streamalerts */
+.sui-streamalerts {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  padding: calc(var(--sui-streamalerts-margin) * var(--_u));
+  box-sizing: border-box;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: var(--sui-streamalerts-font-family);
+}
+.sui-streamalerts-body {
+  position: relative;
+  max-width: min(100%, 54 * var(--_u));
+  filter: drop-shadow(var(--sui-streamalerts-shadow));
+  --_title: max(15px, calc(var(--sui-streamalerts-title-size) * var(--_u)));
+  --_small: max(11px, calc(var(--sui-streamalerts-detail-size) * var(--_u)));
+}
+.sui-streamalerts-plate {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--sui-streamalerts-gap) * var(--_u));
+  padding: calc(var(--sui-streamalerts-pad-y) * var(--_u)) calc(var(--sui-streamalerts-pad-x) * var(--_u));
+  border-radius: calc(var(--sui-streamalerts-radius) * var(--_u));
+  background-color: var(--sui-streamalerts-bg);
+  color: var(--sui-streamalerts-fg);
+  will-change: clip-path;
+}
+.sui-streamalerts-mark {
+  flex: none;
+  width: calc(var(--sui-streamalerts-mark-size) * var(--_u));
+  height: calc(var(--sui-streamalerts-mark-size) * var(--_u));
+}
+.sui-streamalerts-dots {
+  position: absolute;
+  pointer-events: none;
+}
+.sui-streamalerts-words {
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.3 * var(--_u));
+  min-width: 0;
+}
+.sui-streamalerts-row {
+  display: block;
+  overflow: hidden;
+  font-size: var(--_small);
+  padding-block: 0.34em 0.4em;
+  margin-block: -0.34em -0.32em;
+  padding-inline: 0.2em;
+  margin-inline: -0.2em;
+}
+.sui-streamalerts-row > * {
+  display: block;
+}
+.sui-streamalerts-title {
+  font-family: var(--sui-streamalerts-title-family);
+  font-size: var(--_title);
+  font-weight: var(--sui-streamalerts-title-weight);
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.sui-streamalerts-detail {
+  color: var(--sui-streamalerts-muted-fg);
+  font-size: var(--_small);
+  font-weight: var(--sui-streamalerts-detail-weight);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.sui-streamalerts-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: calc(0.5 * var(--_u));
+  font-size: max(12px, calc(var(--sui-streamalerts-detail-size) * var(--_u)));
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
 /* sui:videoreview */
 .sui-videoreview {
   display: flex;
