@@ -715,7 +715,7 @@ function createCheck({ homes, also = {}, components, attributes, vars, classes }
       const at = (name2) => attrs.get(name2)?.loc.start.line ?? line;
       const what = kind(n);
       const href = text(attrs.get("href")?.value) ?? (links.has(local) ? text(attrs.get("to")?.value) : void 0);
-      if (href !== void 0 && nowhere(href)) add({ level: "consider", line: attrs.get("href")?.loc.start.line ?? line, message: `This link goes nowhere. ${NOWHERE}.` });
+      if (href !== void 0 && nowhere(href) && !handedOver.has(n)) add({ level: "consider", line: attrs.get("href")?.loc.start.line ?? line, message: `This link goes nowhere. ${NOWHERE}.` });
       if (PRESSED.has(what)) {
         const second = inner(n, (x) => PRESSED.has(kind(x)));
         if (second) add({ level: "must", line: second.openingElement.loc.start.line, message: `${called(kind(second))} inside ${called(what)}. ${NESTED}.`.replace(/^a/, "A") });
@@ -737,7 +737,7 @@ function createCheck({ homes, also = {}, components, attributes, vars, classes }
         if (/^h[1-6]$/.test(local) && n.children.length === 1) titled(text(n.children[0]), line);
         for (const k of ["fill", "stroke"]) {
           const raw = text(attrs.get(k)?.value)?.match(COLOR)?.[0];
-          if (raw) add({ level: "should", line: at(k), message: `${k} uses ${raw}. ${COLOR_ADVICE}.` });
+          if (raw) drawn.push({ level: "should", line: at(k), message: `${k} uses ${raw}. ${COLOR_ADVICE}.` });
         }
         return;
       }
@@ -780,6 +780,8 @@ function createCheck({ homes, also = {}, components, attributes, vars, classes }
       if (words > 25) add({ level: "consider", line: next.openingElement.loc.start.line, message: `The text under the main heading is ${words} words long. Say what the product does and for whom in one or two lines, about 15 to 20 words. An article can take more.` });
     }
     const quiet = /* @__PURE__ */ new Set();
+    const drawn = [];
+    const handedOver = /* @__PURE__ */ new Set();
     const own = /* @__PURE__ */ new Set();
     const beside = /* @__PURE__ */ new Map();
     const lineOf = (n) => (i) => n.loc.start.line + (source.slice(n.start, n.start + i).match(/\n/g)?.length ?? 0);
@@ -790,6 +792,7 @@ function createCheck({ homes, also = {}, components, attributes, vars, classes }
         shown.forEach((c, i) => c.type === "JSXElement" && shown[i + 1]?.type === "JSXElement" && beside.set(c, shown[i + 1]));
         rivals(n);
       }
+      if (n.type === "JSXAttribute" && n.name.name === "renderLink" && n.value?.expression?.type === "JSXElement") handedOver.add(n.value.expression);
       if (n.type === "JSXAttribute" && n.name.name === "render") around = [...inside, "label"];
       if (n.type === "JSXElement") {
         element(n, inside);
@@ -833,6 +836,8 @@ function createCheck({ homes, also = {}, components, attributes, vars, classes }
       each(n, (x) => visit(x, around));
     };
     visit(tree.program, []);
+    if (drawn.length > 5) add({ level: "consider", line: Math.min(...drawn.map((f) => f.line)), message: `${drawn.length} shapes in this file have fixed colors. That is fine in a picture of something real, like a product. An icon or a chart should use color variables like var(--sui-fg) or var(--sui-accent).` });
+    else drawn.forEach(add);
     if (influences.size > 1) add({ level: "should", line: [...influences.values()][1], message: `This uses ${[...influences.keys()].join(" and ")}. Keep one influence per product, set once.` });
   }
   return (code, language = languageOf(code) ?? "react") => {

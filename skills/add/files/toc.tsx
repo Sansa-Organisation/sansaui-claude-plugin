@@ -50,22 +50,26 @@ export function TableOfContents({ items, title = "On this page", scrollRoot, off
     setActive(current ?? items[0]?.id ?? null);
   }, [items, offset, scrollRoot]);
 
-  // An IntersectionObserver on the headings tells when one crosses the line; scrolling in between needs no work.
+  // The observer tells when a heading crosses the line because the page's content moved. It says nothing of a jump that
+  // carries every heading past in one go, as from the end back to the top, so scrolling looks too, once a frame.
   useEffect(() => {
     const root = scrollRoot?.current ?? null;
     const headings = items.map((i) => document.getElementById(i.id)).filter((x): x is HTMLElement => x !== null);
     const io = new IntersectionObserver(compute, { root, rootMargin: `-${offset}px 0px 0px 0px`, threshold: [0, 1] });
     for (const h of headings) io.observe(h);
-    // The end of the scroller is not a heading crossing; listen for it separately.
     const target: HTMLElement | Window = root ?? window;
+    let frame = 0;
     const onScroll = () => {
-      const sc = root ?? document.scrollingElement;
-      if (sc && sc.scrollHeight - sc.scrollTop - sc.clientHeight < 2) compute();
+      frame ||= requestAnimationFrame(() => {
+        frame = 0;
+        compute();
+      });
     };
     target.addEventListener("scroll", onScroll, { passive: true });
     compute();
     return () => {
       io.disconnect();
+      cancelAnimationFrame(frame);
       target.removeEventListener("scroll", onScroll);
     };
   }, [items, offset, scrollRoot, compute]);

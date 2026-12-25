@@ -2280,6 +2280,7 @@
   min-width: 0;
   box-sizing: border-box;
   padding-block: var(--sui-blockdash-section-pad-y);
+  padding-inline: max((100% - var(--_max, 100%)) / 2, clamp(0px, (100% - 100vw + 32px) * 999, max(var(--_gutter, clamp(16px, 4vw, var(--sui-blockdash-section-pad-x))), (100% - var(--_max, var(--sui-blockdash-section-max-width))) / 2)));
   color: var(--sui-fg);
   font-family: var(--sui-blockdash-font-family);
   font-size: var(--sui-blockdash-font-size);
@@ -7634,13 +7635,3 @@
   transition: scale var(--sui-videoplayer-motion);
   pointer-events: none;
 }
-.sui-videoplayer-bubble {
-  position: absolute;
-  bottom: 26px;
-  left: 0;
-  display: flex;
-  gap: 8px;
-  padding: 5px 10px;
-  border-radius: var(--sui-videoplayer-button-radius);
-  background-color: rgb(0 0 0 / 0.82);
-  white-space: nowrap;
