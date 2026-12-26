@@ -1,3 +1,7 @@
+  --sui-base-popup-radius: 13px;
+  --sui-base-item-radius: 0px;
+  --sui-base-item-hover-bg: color-mix(in oklch, var(--sui-fg) 10%, transparent);
+  --sui-base-item-hover-fg: var(--sui-fg);
   --sui-base-field-height-sm: 36px;
   --sui-base-field-height-md: 44px;
   --sui-base-field-height-lg: 50px;

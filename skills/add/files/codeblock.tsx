@@ -2,6 +2,7 @@
 
 import { type CSSProperties, Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { cx } from "./lib";
+import { useScrollEdges } from "./scroll-edges";
 import { CheckIcon, CopyIcon } from "./icon-set";
 import { type CodeLanguage, type CodeRule, type Token, type TokenKind, tokenize, toLines } from "./codeblock-model";
 
@@ -20,6 +21,8 @@ export interface CodeBlockProps {
   /** Lines to mark, 1-based: single lines or [from, to] ranges. */
   highlight?: (number | [number, number])[];
   copyable?: boolean;
+  /** "lg" is sized for reading, beside article text. Default "md". */
+  size?: "md" | "lg";
   className?: string;
   /** Height before the code scrolls. */
   maxHeight?: number | string;
@@ -60,7 +63,7 @@ export function useCopy() {
 const languageNames: Record<CodeLanguage, string> = { js: "JavaScript", ts: "TypeScript", json: "JSON", css: "CSS", html: "HTML", python: "Python", go: "Go", sql: "SQL", yaml: "YAML", shell: "Shell", text: "Text" };
 
 /** Code to read and copy, with a filename, line numbers, highlighted lines and simple syntax colors. */
-export function CodeBlock({ code, language = "text", tokens, filename, lineNumbers, highlight = [], copyable = true, className, maxHeight }: CodeBlockProps) {
+export function CodeBlock({ code, language = "text", tokens, filename, lineNumbers, highlight = [], copyable = true, size = "md", className, maxHeight }: CodeBlockProps) {
   const lines = useMemo(() => toLines(tokens ?? tokenize(code.replace(/\n$/, ""), language)), [code, language, tokens]);
   const marked = useMemo(() => {
     const set = new Set<number>();
@@ -75,16 +78,18 @@ export function CodeBlock({ code, language = "text", tokens, filename, lineNumbe
       <Icon />
     </button>
   );
+  const pre = useRef<HTMLPreElement>(null);
+  const more = useScrollEdges(pre);
   const label = filename ? `Code, ${filename}` : `Code${language !== "text" ? `, ${language}` : ""}`;
   return (
-    <figure className={cx("sui-codeblock", className)} aria-label={filename ?? undefined}>
+    <figure className={cx("sui-codeblock", className)} data-size={size} aria-label={filename ?? undefined}>
       {(filename || button) && (
         <figcaption className="sui-codeblock-header">
           <span className="sui-codeblock-filename">{filename ?? (Object.hasOwn(languageNames, language) ? languageNames[language as CodeLanguage] : language)}</span>
           {button}
         </figcaption>
       )}
-      <pre className="sui-codeblock-pre" dir="ltr" tabIndex={0} aria-label={label} style={{ "--_digits": String(lines.length).length, maxHeight } as CSSProperties}>
+      <pre ref={pre} className="sui-codeblock-pre" dir="ltr" tabIndex={0} aria-label={label} style={{ "--_digits": String(lines.length).length, maxHeight, "--_more-left": more.left ? 1 : 0, "--_more-right": more.right ? 1 : 0 } as CSSProperties}>
         {/* Browsers give code a font of its own (Courier on a Mac), so it has to be told to keep the block's. */}
         <code style={{ font: "inherit" }}>
           {lines.map((line, n) => {

@@ -1,3 +1,7 @@
+  --sui-showpiece-node-shadow: var(--sui-scene-node-shadow);
+  --sui-showpiece-parcel-radius: 4px;
+  --sui-showpiece-card-bg: var(--sui-scene-node-bg);
+  --sui-showpiece-card-line: var(--sui-scene-node-border);
   --sui-showpiece-card-radius: 8px;
   --sui-showpiece-picture-radius: 4px;
   --sui-showpiece-panel-bg: var(--sui-insight-panel-bg);

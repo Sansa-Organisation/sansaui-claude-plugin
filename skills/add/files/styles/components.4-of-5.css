@@ -1,3 +1,42 @@
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.15;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3), 0 6px 14px rgb(0 0 0 / 0.18);
+  transition: background-color var(--sui-prizewheel-motion);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+.sui-prizewheel-hub:hover {
+  background-color: var(--sui-prizewheel-hub-hover);
+}
+}
+.sui-prizewheel-hub:focus-visible {
+  outline: var(--sui-prizewheel-focus-width) solid var(--sui-prizewheel-focus-color);
+  outline-offset: 3px;
+}
+.sui-prizewheel-hub:is([data-disabled], :disabled) {
+  cursor: default;
+  color: var(--sui-fg-muted);
+}
+.sui-prizewheel-result {
+  margin: 0;
+  min-height: 1.4em;
+  font-weight: 600;
+  text-align: center;
+  text-wrap: balance;
+}
+.sui-prizewheel-odds {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 4px 24px;
+  width: 100%;
+  color: var(--sui-fg-muted);
+}
 .sui-prizewheel-row {
   display: flex;
   justify-content: space-between;
@@ -5492,7 +5531,7 @@
 .sui-blockservice-cmp-heads {
   position: sticky;
   z-index: 2;
-  background-color: var(--sui-canvas);
+  background-color: var(--sui-blockservice-cmp-bg);
   border-bottom: 1px solid var(--sui-border-strong);
 }
 .sui-blockservice-cmp-row {
@@ -7665,40 +7704,3 @@
   inset-block: 0;
   background-color: var(--sui-blockplanning-work-bg);
 }
-.sui-blockplanning-zone-night {
-  position: absolute;
-  inset-block: 0;
-  background-color: var(--sui-blockplanning-night-bg);
-}
-.sui-blockplanning-zone-busy {
-  position: absolute;
-  inset-block: 9px;
-  border-radius: var(--sui-blockplanning-busy-radius);
-  background-color: var(--sui-blockplanning-busy-bg);
-}
-.sui-blockplanning-zone-here {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  min-width: 0;
-  font-size: var(--sui-blockplanning-small-size);
-  line-height: 1.4;
-}
-.sui-blockplanning-zone-here[data-limited] {
-  text-align: end;
-}
-.sui-blockplanning-zone-over {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: calc(var(--_who) + 12px);
-  inset-inline-end: calc(var(--_here) + 12px);
-  pointer-events: none;
-}
-.sui-blockplanning-zone-over[data-limited] {
-  inset-inline: 0;
-}
-.sui-blockplanning-zone-band {
-  position: absolute;
-  inset-block: 0;
-  box-sizing: border-box;
-  min-width: 8px;
-  border: 2px solid var(--sui-accent);

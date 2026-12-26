@@ -873,6 +873,7 @@
   z-index: var(--sui-z-toast, 1600);
   top: var(--sui-toast-vp-top);
   bottom: var(--sui-toast-vp-bottom);
+  margin-top: var(--sui-sticky-top, 0px);
   margin-bottom: var(--sui-foot, 0px);
   inset-inline-start: var(--sui-toast-vp-left);
   inset-inline-end: var(--sui-toast-vp-right);
@@ -2202,6 +2203,8 @@
 }
 .sui-chart-toggle {
   margin: 0;
+  box-sizing: border-box;
+  min-height: 24px;
   padding: 2px 6px;
   border: 0;
   border-radius: 6px;
@@ -5768,14 +5771,16 @@
 }
 /* sui:quantity */
 .sui-quantity {
+  --_h: var(--sui-quantity-height);
   position: relative;
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
-  height: var(--sui-quantity-height);
+  width: fit-content;
+  height: var(--_h);
   padding: var(--sui-quantity-button-inset);
   border: var(--sui-quantity-border-width) solid var(--sui-quantity-border);
-  border-radius: min(var(--sui-quantity-radius), calc(var(--sui-quantity-height) / 2));
+  border-radius: min(var(--sui-quantity-radius), calc(var(--_h) / 2));
   background-color: var(--sui-quantity-bg);
   box-shadow: var(--sui-quantity-shadow);
   color: var(--sui-quantity-fg);
@@ -5833,7 +5838,7 @@
 .sui-quantity-button::after {
   content: "";
   position: absolute;
-  inset: min(0px, calc((var(--sui-quantity-height) - 2 * var(--sui-quantity-button-inset) - var(--sui-hit-min, 0px)) / 2)) min(0px, calc((var(--sui-quantity-button-width) - var(--sui-hit-min, 0px)) / 2));
+  inset: min(0px, calc((var(--_h) - 2 * var(--sui-quantity-button-inset) - var(--sui-hit-min, 0px)) / 2)) min(0px, calc((var(--sui-quantity-button-width) - var(--sui-hit-min, 0px)) / 2));
 }
 .sui-quantity-value {
   position: relative;
@@ -5909,7 +5914,10 @@
 .sui-quantity-add::after {
   content: "";
   position: absolute;
-  inset: min(0px, calc((var(--sui-quantity-height) - var(--sui-hit-min, 0px)) / 2)) 0;
+  inset: min(0px, calc((var(--_h) - var(--sui-hit-min, 0px)) / 2)) 0;
+}
+.sui-quantity[data-size="lg"] {
+  --_h: var(--sui-quantity-height-lg);
 }
 /* sui:buttongroup */
 .sui-buttongroup {
@@ -6411,9 +6419,3 @@
   background-color: var(--_c);
 }
 .sui-usagemeter-marker-key {
-  width: max(2px, var(--sui-usagemeter-marker-width));
-  height: 12px;
-  flex-shrink: 0;
-  background-color: var(--sui-usagemeter-marker-color);
-}
-.sui-usagemeter-legend-label {

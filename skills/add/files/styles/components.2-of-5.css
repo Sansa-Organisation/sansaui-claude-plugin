@@ -1,3 +1,9 @@
+  width: max(2px, var(--sui-usagemeter-marker-width));
+  height: 12px;
+  flex-shrink: 0;
+  background-color: var(--sui-usagemeter-marker-color);
+}
+.sui-usagemeter-legend-label {
   color: var(--sui-usagemeter-legend-fg);
 }
 .sui-usagemeter-legend-value {
@@ -4912,6 +4918,8 @@
 }
 /* sui:codeblock */
 .sui-codeblock {
+  --_fs: var(--sui-codeblock-font-size);
+  --_lh: var(--sui-codeblock-line-height);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -4979,20 +4987,22 @@
   padding: var(--sui-codeblock-pad-y) 0;
   overflow: auto;
   font-family: var(--sui-codeblock-font-family);
-  font-size: var(--sui-codeblock-font-size);
-  line-height: var(--sui-codeblock-line-height);
+  font-size: var(--_fs);
+  line-height: var(--_lh);
+  mask-image: linear-gradient(to right, transparent, black calc(var(--sui-codeblock-edge-fade) * var(--_more-left, 0)), black calc(100% - var(--sui-codeblock-edge-fade) * var(--_more-right, 0)), transparent);
   letter-spacing: var(--sui-codeblock-tracking);
   tab-size: 2;
   outline: none;
 }
 .sui-codeblock-pre:focus-visible {
+  mask-image: none;
   outline: var(--sui-codeblock-focus-width) solid var(--sui-codeblock-focus-color);
   outline-offset: calc(-1 * var(--sui-codeblock-focus-width));
 }
 .sui-codeblock-line {
   display: flex;
   min-width: max-content;
-  min-height: var(--sui-codeblock-line-height);
+  min-height: var(--_lh);
   padding-inline: var(--sui-codeblock-pad-x);
   background-color: transparent;
   color: inherit;
@@ -5039,6 +5049,10 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+.sui-codeblock[data-size="lg"] {
+  --_fs: var(--sui-codeblock-font-size-lg);
+  --_lh: var(--sui-codeblock-line-height-lg);
 }
 /* sui:jsonviewer */
 .sui-jsonviewer {
@@ -6512,6 +6526,7 @@
   min-width: 0;
 }
 .sui-articletext > * {
+  box-sizing: border-box;
   max-width: min(100%, var(--sui-articletext-measure));
   margin-inline: var(--_side, auto);
 }
@@ -6665,16 +6680,3 @@
   margin-block: 0;
 }
 .sui-articletext :where(code):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(kbd):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(samp):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  padding: 0.15em 0.35em;
-  border-radius: var(--sui-articletext-code-radius);
-  background-color: var(--sui-articletext-code-bg);
-  font-family: var(--sui-articletext-code-family);
-  font-size: 0.875em;
-  overflow-wrap: break-word;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-.sui-articletext :where(pre):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  margin-block: calc(var(--sui-articletext-block-gap) * var(--_fs)) 0;
-  padding: 16px 20px;
-  overflow-x: auto;

@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "./lib";
 import { CheckIcon, ChevronDownIcon, CloseIcon } from "./icon-set";
 import { useSansa } from "./provider";
@@ -37,10 +37,14 @@ export interface FilterBarProps {
   searchPlaceholder?: string;
   /** How many results the filters leave; shown and announced. */
   resultCount?: number;
+  /** At the end of the bar: a Select that sorts the list, or a button. */
+  actions?: ReactNode;
   className?: string;
 }
 
 const ANY = "__any";
+/** A row of its own when the bar is under 480 pixels, and this wide otherwise. */
+const NARROW = (otherwise: string) => `min(100%, max(${otherwise}, (480px - 100%) * 999))`;
 const hidden = { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" } as const;
 
 /** A search field and filter menus, with the active filters as removable tags and a Clear all. */
@@ -55,6 +59,7 @@ export function FilterBar({
   searchLabel = "Search",
   searchPlaceholder,
   resultCount,
+  actions,
   className,
 }: FilterBarProps) {
   const { container } = useSansa();
@@ -94,14 +99,14 @@ export function FilterBar({
     search.current?.querySelector("input")?.focus();
   };
 
-  const summary = `${active.length === 0 ? "No filters" : `${active.length} ${active.length === 1 ? "filter" : "filters"}`}${
-    resultCount === undefined ? "" : `, ${resultCount} ${resultCount === 1 ? "result" : "results"}`
-  }`;
+  const results = resultCount === undefined ? "" : `${resultCount} ${resultCount === 1 ? "result" : "results"}`;
+  // With only words to search for, it says those: "No filters" beside "Clear all" would contradict it.
+  const summary = active.length === 0 ? (results ? `${results} for “${query}”` : `Searching for “${query}”`) : `${active.length} ${active.length === 1 ? "filter" : "filters"}${results && `, ${results}`}`;
 
   return (
     <div className={cx("sui-filterbar", className)} role="group" aria-label="Filters">
       <div className="sui-filterbar-bar">
-        <div ref={search} style={{ flex: "1 1 200px", minWidth: 0, maxWidth: 360 }}>
+        <div ref={search} style={{ flex: `1 1 ${NARROW("200px")}`, minWidth: 0, maxWidth: NARROW("360px") }}>
           <SearchField aria-label={searchLabel} placeholder={searchPlaceholder ?? searchLabel} value={query} onValueChange={setQuery} />
         </div>
         {filters.map((f) => {
@@ -161,6 +166,7 @@ export function FilterBar({
             </BaseMenu.Root>
           );
         })}
+        {actions != null && <div style={{ marginInlineStart: "auto", minWidth: 0 }}>{actions}</div>}
       </div>
       {(active.length > 0 || query) && (
         <div className="sui-filterbar-active">

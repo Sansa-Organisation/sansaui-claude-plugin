@@ -1425,6 +1425,7 @@
   --sui-colorpicker-motion: var(--sui-base-motion);
   --sui-colorpicker-disabled-opacity: var(--sui-base-disabled-opacity);
   --sui-quantity-height: 28px;
+  --sui-quantity-height-lg: var(--sui-button-height-md);
   --sui-quantity-radius: 7px;
   --sui-quantity-border-width: 0px;
   --sui-quantity-border: var(--sui-border);
@@ -2510,6 +2511,9 @@
   --sui-codeblock-font-family: var(--sui-font-mono);
   --sui-codeblock-font-size: 12px;
   --sui-codeblock-line-height: 18px;
+  --sui-codeblock-font-size-lg: 15px;
+  --sui-codeblock-line-height-lg: 24px;
+  --sui-codeblock-edge-fade: 32px;
   --sui-codeblock-tracking: 0px;
   --sui-codeblock-header-height: 30px;
   --sui-codeblock-header-bg: transparent;
@@ -3989,6 +3993,7 @@
   --sui-blockservice-row-gap: var(--sui-blockscreens-row-gap);
   --sui-blockservice-stack-gap: var(--sui-blockscreens-stack-gap);
   --sui-blockservice-section-gap: var(--sui-blockscreens-section-gap);
+  --sui-blockservice-cmp-bg: var(--sui-canvas);
   --sui-blockservice-pad: var(--sui-blockscreens-pad);
   --sui-blockservice-aside-width: 280px;
   --sui-blockservice-small-size: var(--sui-blockscreens-small-size);
@@ -4301,7 +4306,3 @@
   --sui-base-item-height: 44px;
   --sui-base-item-pad-x: 16px;
   --sui-base-popup-pad: 0px;
-  --sui-base-popup-radius: 13px;
-  --sui-base-item-radius: 0px;
-  --sui-base-item-hover-bg: color-mix(in oklch, var(--sui-fg) 10%, transparent);
-  --sui-base-item-hover-fg: var(--sui-fg);

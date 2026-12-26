@@ -1,3 +1,16 @@
+  padding: 0.15em 0.35em;
+  border-radius: var(--sui-articletext-code-radius);
+  background-color: var(--sui-articletext-code-bg);
+  font-family: var(--sui-articletext-code-family);
+  font-size: 0.875em;
+  overflow-wrap: break-word;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.sui-articletext :where(pre):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
+  margin-block: calc(var(--sui-articletext-block-gap) * var(--_fs)) 0;
+  padding: 16px 20px;
+  overflow-x: auto;
   border-radius: var(--sui-articletext-media-radius);
   background-color: var(--sui-articletext-pre-bg);
   font-family: var(--sui-articletext-code-family);
@@ -25,6 +38,10 @@
   background-size: 32px 100%, 32px 100%, 8px 100%, 8px 100%;
   background-attachment: local, local, scroll, scroll;
   background-repeat: no-repeat;
+}
+.sui-articletext :where(table):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)):focus-visible, .sui-articletext :where(pre):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)):focus-visible {
+  outline: var(--sui-articletext-focus-width) solid var(--sui-articletext-focus-color);
+  outline-offset: 2px;
 }
 .sui-articletext :where(figure table):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(div table):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(section table):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(li table):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
   max-width: 100%;
@@ -7435,42 +7452,3 @@
   background-color: var(--sui-prizewheel-hub-bg);
   color: var(--sui-prizewheel-hub-fg);
   font-family: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.15;
-  cursor: pointer;
-  outline: none;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3), 0 6px 14px rgb(0 0 0 / 0.18);
-  transition: background-color var(--sui-prizewheel-motion);
-  -webkit-tap-highlight-color: transparent;
-}
-@media (hover: hover) {
-.sui-prizewheel-hub:hover {
-  background-color: var(--sui-prizewheel-hub-hover);
-}
-}
-.sui-prizewheel-hub:focus-visible {
-  outline: var(--sui-prizewheel-focus-width) solid var(--sui-prizewheel-focus-color);
-  outline-offset: 3px;
-}
-.sui-prizewheel-hub:is([data-disabled], :disabled) {
-  cursor: default;
-  color: var(--sui-fg-muted);
-}
-.sui-prizewheel-result {
-  margin: 0;
-  min-height: 1.4em;
-  font-weight: 600;
-  text-align: center;
-  text-wrap: balance;
-}
-.sui-prizewheel-odds {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
-  gap: 4px 24px;
-  width: 100%;
-  color: var(--sui-fg-muted);
-}

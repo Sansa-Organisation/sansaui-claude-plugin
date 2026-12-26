@@ -35,18 +35,18 @@ export function Field({ label, description, error, className, children, ...props
   );
 }
 
-export interface TextFieldProps extends Omit<InputProps, "ref"> {
+export interface TextFieldProps extends InputProps {
   label?: ReactNode;
   description?: ReactNode;
   error?: ReactNode;
   invalid?: boolean;
 }
 
-/** Field and Input in one. */
-export function TextField({ label, description, error, invalid, disabled, className, ...input }: TextFieldProps) {
+/** Field and Input in one. Its ref is the input, so `ref.current?.focus()` puts the cursor in it. */
+export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField({ label, description, error, invalid, disabled, className, ...input }, ref) {
   return (
     <Field label={label} description={description} error={error} invalid={invalid} disabled={disabled} className={className}>
-      <Input {...input} />
+      <Input ref={ref} {...input} />
     </Field>
   );
-}
+});

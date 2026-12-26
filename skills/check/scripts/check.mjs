@@ -419,8 +419,8 @@ function asModule(code) {
   const head = code.match(HEAD)[0];
   const body = code.slice(head.length);
   const jsx = body.search(/(?:^|\n)[ \t]*\n<(?:[A-Za-z]|>)|^\s*<(?:[A-Za-z]|>)/);
-  const inside = /^(?:export\s+)?(?:async\s+)?(?:function|const|let|class)\s+[A-Z]\w*/m;
-  if (jsx !== -1 && (!inside.test(body) || !body.slice(jsx).match(inside))) {
+  const inside2 = /^(?:export\s+)?(?:async\s+)?(?:function|const|let|class)\s+[A-Z]\w*/m;
+  if (jsx !== -1 && (!inside2.test(body) || !body.slice(jsx).match(inside2))) {
     const at = jsx + body.slice(jsx).indexOf("<");
     return `${head}${body.slice(0, at)}export default function Preview() { return <>${body.slice(at).replace(/;\s*$/, "")}</>; }`;
   }
@@ -428,6 +428,42 @@ function asModule(code) {
   const main = names.filter((m) => m[1]).at(-1) ?? names.at(-1);
   return main ? `${code.trimEnd()}
 ;export default ${main[2]};` : code;
+}
+
+// ../cli/src/clashes.ts
+var ELEMENT = /^(?:a|button|input|select|textarea|label|fieldset|legend|table|thead|tbody|tr|th|td|caption|ul|ol|li|dl|dt|dd|p|h[1-6]|code|pre|kbd|dialog|svg|img|hr|small|strong)(?::[\w-]+(?:\([^)]*\))?)*$/;
+var inside = (selector) => {
+  const [last = "", before = ""] = selector.split(/\s+/).reverse();
+  return !!before && !/^[>+~]$/.test(before) && !/[>+~]$/.test(before) && ELEMENT.test(last);
+};
+function clashes(css, within = false) {
+  const code = css.replace(/\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, (m) => m.replace(/[^\n]/g, " "));
+  const out = [];
+  const read2 = (from, to) => {
+    let start = from;
+    for (let i = from; i < to; i++) {
+      if (code[i] === ";" || code[i] === "}") start = i + 1;
+      if (code[i] !== "{") continue;
+      let depth = 1;
+      let end = i + 1;
+      for (; end < to && depth; end++) depth += code[end] === "{" ? 1 : code[end] === "}" ? -1 : 0;
+      const head = code.slice(start, i);
+      const selector = head.trim().replace(/\s+/g, " ");
+      if (/^@(?:media|supports)\b/.test(selector)) read2(i + 1, end - 1);
+      else if (selector && !selector.startsWith("@")) {
+        const line = code.slice(0, start + head.search(/\S/)).split("\n").length;
+        const parts = selector.split(",").map((s) => s.trim());
+        const body = code.slice(i + 1, end - 1);
+        if (parts.includes("*") && /(?:^|[;{\s])(?:padding|margin)[\w-]*\s*:/.test(body)) out.push({ line, selector, kind: "reset" });
+        else if (parts.includes("#root") && /(?:^|[;{\s])(?:max-)?width\s*:/.test(body)) out.push({ line, selector, kind: "page" });
+        else if (body.trim() && parts.some((s) => ELEMENT.test(s) || within && inside(s))) out.push({ line, selector, kind: "element" });
+      }
+      i = end - 1;
+      start = end;
+    }
+  };
+  read2(0, code.length);
+  return out;
 }
 
 // ../../apps/web/lib/mcp/check.ts
@@ -574,6 +610,12 @@ function createCheck({ homes, also = {}, components, attributes, vars, classes }
     }
     for (const m of text.matchAll(/(?<![\w-])-?(?:p|m|gap|space)(?:[xytrblse]|-[xy])?-\[(\d+(?:\.\d+)?)px\]/g)) if (Number(m[1]) > 2 && Number(m[1]) % 4) add({ level: "consider", line: line(m.index), message: `${m[0]} is off the 4px steps. Use 4, 8, 12, 16, 24 or 32.` });
   }
+  function beats(code, from, add) {
+    const found = clashes(code, true).filter((c) => c.kind !== "page" && !/\bsui-/.test(c.selector));
+    if (!found.length) return;
+    const names = found.slice(0, 4).map((c) => `${c.selector} (line ${from + c.line - 1})`).join(", ");
+    add({ level: "consider", line: from + found[0].line - 1, message: `${names}${found.length > 4 ? ` and ${found.length - 4} more` : ""}: ${found.length === 1 ? "this rule reaches" : "these rules reach"} the elements inside SansaUI's components too, and ${found.length === 1 ? "wins" : "win"} over their own styles. Give your element a class, write .page > p instead of .page p, or put a reset in @layer base.` });
+  }
   function css(code, line, add) {
     const moving = [...code.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)/g)].filter((m) => /\b(?:transform|translate|rotate|scale|left|right|top|bottom|offset-distance|background-position)\s*:/.test(m[2])).map((m) => m[1]);
     const uses = !/prefers-reduced-motion/.test(code) && [...code.matchAll(/(?<![\w-])animation(?:-name)?\s*:\s*([^;{}]+)/g)].find((m) => m[1].split(/[\s,]+/).some((w) => moving.includes(w)));
@@ -591,7 +633,10 @@ function createCheck({ homes, also = {}, components, attributes, vars, classes }
     }
   }
   function html(code, line, add) {
-    for (const m of code.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)) css(m[1], (i) => line(m.index + m[0].indexOf(m[1]) + i), add);
+    for (const m of code.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)) {
+      css(m[1], (i) => line(m.index + m[0].indexOf(m[1]) + i), add);
+      beats(m[1], line(m.index + m[0].indexOf(m[1])), add);
+    }
     for (const m of code.matchAll(/\sstyle="([^"]*)"/gi)) css(m[1], () => line(m.index), add);
     const shell = /<script[^>]*\stype=["']?module\b[^>]*\ssrc=/i.test(code) && !/class="[^"]*\bsui-/.test(code);
     if (/<body/i.test(code) && !shell && !/<body[^>]*class="[^"]*\bsui-app\b/i.test(code)) add({ level: "must", line: line(code.search(/<body/i)), message: 'Put class="sui-app" on <body>. The colors and fonts are set there.' });
@@ -703,7 +748,7 @@ function createCheck({ homes, also = {}, components, attributes, vars, classes }
       });
       if (main.length > 1) add({ level: "should", line: main[1].openingElement.loc.start.line, message: `${main.length} main buttons in one row: ${main.slice(0, 4).map((x) => `"${x.children.map(text).join("").trim() || text(attr(x, "aria-label")?.value) || "…"}"`).join(", ")}. Keep one, and make the rest variant="secondary" or "ghost".` });
     }
-    function element(n, inside) {
+    function element(n, inside2) {
       const line = n.openingElement.loc.start.line;
       const local = tagName(n.openingElement.name);
       const attrs = /* @__PURE__ */ new Map();
@@ -727,9 +772,9 @@ function createCheck({ homes, also = {}, components, attributes, vars, classes }
       const labelled = spread || attrs.has("aria-label") || attrs.has("aria-labelledby") || attrs.has("title");
       if (/^[a-z]/.test(local)) {
         const type = text(attrs.get("type")?.value) ?? "text";
-        if (["input", "select", "textarea"].includes(local) && !/^(?:hidden|submit|reset|button|image)$/.test(type) && !labelled && !["id", "hidden", "aria-hidden"].some((k) => attrs.has(k)) && !inside.some((t) => WRAPS_LABEL.has(ours.get(t) ?? t))) add({ level: "must", line, message: `This <${local}> has no label.${attrs.has("placeholder") ? " A placeholder is an example, and is gone as soon as someone types." : ""} Put a <label> around it.` });
+        if (["input", "select", "textarea"].includes(local) && !/^(?:hidden|submit|reset|button|image)$/.test(type) && !labelled && !["id", "hidden", "aria-hidden"].some((k) => attrs.has(k)) && !inside2.some((t) => WRAPS_LABEL.has(ours.get(t) ?? t))) add({ level: "must", line, message: `This <${local}> has no label.${attrs.has("placeholder") ? " A placeholder is an example, and is gone as soon as someone types." : ""} Put a <label> around it.` });
         const better = local === "input" ? type === "hidden" ? void 0 : INPUT[type] ?? "Input" : NATIVE[local];
-        const prose = local === "table" && inside.some((t) => (ours.get(t) ?? t) === "ArticleText");
+        const prose = local === "table" && inside2.some((t) => (ours.get(t) ?? t) === "ArticleText");
         const file = better && !prose && homes[better];
         if (file) add({ level: "should", line, message: `<${local}${local === "input" && type !== "text" ? ` type="${type}"` : ""}> won't follow the influence. Use ${better} from "@/components/sansaui/${file}".` });
         if (local === "img" && !attrs.has("alt") && !spread) add({ level: "must", line, message: 'This image has no alt text. Say what it shows, or use alt="" if it is only decoration.' });
@@ -765,9 +810,9 @@ function createCheck({ homes, also = {}, components, attributes, vars, classes }
         if (words.length === 1) titled(words[0], line);
       }
       const example = text(attrs.get("placeholder")?.value);
-      if (["TextField", "Textarea"].includes(name) && example && !labelled && !["label", "id"].some((k) => attrs.has(k)) && !inside.some((t) => WRAPS_LABEL.has(ours.get(t) ?? t))) add({ level: "must", line, message: `This ${name} has only a placeholder, which is gone as soon as someone types. Give it a label.` });
-      else if (["Input", "TextField", "Textarea"].includes(name) && example && text(attrs.get("aria-label")?.value) && !attrs.has("label") && text(attrs.get("type")?.value) !== "search" && !/\b(?:search|find|filter)/i.test(`${example} ${text(attrs.get("aria-label")?.value)}`) && !inside.some((t) => WRAPS_LABEL.has(ours.get(t) ?? t) || /^t[dr]$/.test(t))) add({ level: "consider", line, message: `Once someone types, nothing on screen says what this ${name} is for. A placeholder is an example, not a label. ${name === "Input" ? 'Wrap it in <Field label="...">' : "Give it a label"}, unless there is a label next to it.` });
-      if (name !== "Textarea" && LABELLED.has(name) && !labelled && !["label", "id"].some((k) => attrs.has(k)) && !inside.some((t) => WRAPS_LABEL.has(ours.get(t) ?? t)) && !n.children.some(said)) add({ level: "must", line, message: `This ${name} has no label. ${homes.Field && name !== "Switch" ? 'Wrap it in <Field label="...">, or give' : "Give"} it an aria-label${"aria-label" in spec.props || spec.open ? "" : " on the field around it"}.` });
+      if (["TextField", "Textarea"].includes(name) && example && !labelled && !["label", "id"].some((k) => attrs.has(k)) && !inside2.some((t) => WRAPS_LABEL.has(ours.get(t) ?? t))) add({ level: "must", line, message: `This ${name} has only a placeholder, which is gone as soon as someone types. Give it a label.` });
+      else if (["Input", "TextField", "Textarea"].includes(name) && example && text(attrs.get("aria-label")?.value) && !attrs.has("label") && text(attrs.get("type")?.value) !== "search" && !/\b(?:search|find|filter)/i.test(`${example} ${text(attrs.get("aria-label")?.value)}`) && !inside2.some((t) => WRAPS_LABEL.has(ours.get(t) ?? t) || /^t[dr]$/.test(t))) add({ level: "consider", line, message: `Once someone types, nothing on screen says what this ${name} is for. A placeholder is an example, not a label. ${name === "Input" ? 'Wrap it in <Field label="...">' : "Give it a label"}, unless there is a label next to it.` });
+      if (name !== "Textarea" && LABELLED.has(name) && !labelled && !["label", "id"].some((k) => attrs.has(k)) && !inside2.some((t) => WRAPS_LABEL.has(ours.get(t) ?? t)) && !n.children.some(said)) add({ level: "must", line, message: `This ${name} has no label. ${homes.Field && name !== "Switch" ? 'Wrap it in <Field label="...">, or give' : "Give"} it an aria-label${"aria-label" in spec.props || spec.open ? "" : " on the field around it"}.` });
       if (name === "Card" && attrs.has("href") && attrs.has("action")) add({ level: "must", line, message: "A Card with href is one link, so its action is not drawn. Leave out href and link the title or a button, or leave out the action." });
       if (name === "SansaUI") {
         const v = text(attrs.get("influence")?.value);
@@ -785,20 +830,20 @@ function createCheck({ homes, also = {}, components, attributes, vars, classes }
     const own = /* @__PURE__ */ new Set();
     const beside = /* @__PURE__ */ new Map();
     const lineOf = (n) => (i) => n.loc.start.line + (source.slice(n.start, n.start + i).match(/\n/g)?.length ?? 0);
-    const visit = (n, inside) => {
-      let around = inside;
+    const visit = (n, inside2) => {
+      let around = inside2;
       if (n.type === "JSXElement" || n.type === "JSXFragment") {
         const shown = n.children.filter((c) => c.type !== "JSXText" || c.value.trim());
         shown.forEach((c, i) => c.type === "JSXElement" && shown[i + 1]?.type === "JSXElement" && beside.set(c, shown[i + 1]));
         rivals(n);
       }
       if (n.type === "JSXAttribute" && n.name.name === "renderLink" && n.value?.expression?.type === "JSXElement") handedOver.add(n.value.expression);
-      if (n.type === "JSXAttribute" && n.name.name === "render") around = [...inside, "label"];
+      if (n.type === "JSXAttribute" && n.name.name === "render") around = [...inside2, "label"];
       if (n.type === "JSXElement") {
-        element(n, inside);
+        element(n, inside2);
         const reach = attr(n, "tabIndex")?.value, style = attr(n, "style")?.value?.expression;
         if (reach && /^["{]?-1["}]?$/.test(source.slice(reach.start, reach.end))) for (const p of style?.properties ?? []) quiet.add(p);
-        around = [...inside, tagName(n.openingElement.name)];
+        around = [...inside2, tagName(n.openingElement.name)];
       }
       if (n.type === "CallExpression") {
         const c = n.callee;
@@ -853,8 +898,10 @@ function createCheck({ homes, also = {}, components, attributes, vars, classes }
     if (language === "react") react(code, add);
     else {
       inText(code, line, add);
-      if (language === "css") css(code, line, add);
-      else html(code, line, add);
+      if (language === "css") {
+        css(code, line, add);
+        beats(code, 1, add);
+      } else html(code, line, add);
     }
     const rank = { must: 0, should: 1, consider: 2 };
     return found.sort((a, b) => rank[a.level] - rank[b.level] || a.line - b.line);

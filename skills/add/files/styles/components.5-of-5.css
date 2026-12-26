@@ -1,3 +1,40 @@
+.sui-blockplanning-zone-night {
+  position: absolute;
+  inset-block: 0;
+  background-color: var(--sui-blockplanning-night-bg);
+}
+.sui-blockplanning-zone-busy {
+  position: absolute;
+  inset-block: 9px;
+  border-radius: var(--sui-blockplanning-busy-radius);
+  background-color: var(--sui-blockplanning-busy-bg);
+}
+.sui-blockplanning-zone-here {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  font-size: var(--sui-blockplanning-small-size);
+  line-height: 1.4;
+}
+.sui-blockplanning-zone-here[data-limited] {
+  text-align: end;
+}
+.sui-blockplanning-zone-over {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--_who) + 12px);
+  inset-inline-end: calc(var(--_here) + 12px);
+  pointer-events: none;
+}
+.sui-blockplanning-zone-over[data-limited] {
+  inset-inline: 0;
+}
+.sui-blockplanning-zone-band {
+  position: absolute;
+  inset-block: 0;
+  box-sizing: border-box;
+  min-width: 8px;
+  border: 2px solid var(--sui-accent);
   border-radius: var(--sui-blockplanning-track-radius);
   background-color: color-mix(in oklch, var(--sui-accent) 14%, transparent);
   pointer-events: auto;

@@ -423,7 +423,7 @@
   --sui-slider-thumb-size: 14px;
   --sui-slider-thumb-radius: 50%;
   --sui-slider-thumb-border-width: 2px;
-  --sui-slider-track-bg: color-mix(in oklch, var(--sui-fg) 4%, transparent);
+  --sui-slider-track-bg: color-mix(in oklch, var(--sui-fg) 12%, transparent);
   --sui-slider-range-bg: color-mix(in oklch, var(--sui-accent-control) 45%, var(--sui-surface));
   --sui-slider-thumb-bg: var(--sui-surface);
   --sui-slider-thumb-border: light-dark(color-mix(in oklch, var(--sui-accent-control) 45%, var(--sui-surface)), var(--sui-accent-control));
@@ -1425,6 +1425,7 @@
   --sui-colorpicker-motion: 200ms cubic-bezier(0.645, 0.045, 0.355, 1);
   --sui-colorpicker-disabled-opacity: var(--sui-base-disabled-opacity);
   --sui-quantity-height: 32px;
+  --sui-quantity-height-lg: var(--sui-button-height-md);
   --sui-quantity-radius: 6px;
   --sui-quantity-border-width: 1px;
   --sui-quantity-border: var(--sui-border);
@@ -2510,6 +2511,9 @@
   --sui-codeblock-font-family: var(--sui-font-mono);
   --sui-codeblock-font-size: 12px;
   --sui-codeblock-line-height: 19px;
+  --sui-codeblock-font-size-lg: 15px;
+  --sui-codeblock-line-height-lg: 24px;
+  --sui-codeblock-edge-fade: 32px;
   --sui-codeblock-tracking: 0px;
   --sui-codeblock-header-height: 32px;
   --sui-codeblock-header-bg: transparent;
@@ -3989,6 +3993,7 @@
   --sui-blockservice-row-gap: var(--sui-blockscreens-row-gap);
   --sui-blockservice-stack-gap: var(--sui-blockscreens-stack-gap);
   --sui-blockservice-section-gap: var(--sui-blockscreens-section-gap);
+  --sui-blockservice-cmp-bg: var(--sui-canvas);
   --sui-blockservice-pad: var(--sui-blockscreens-pad);
   --sui-blockservice-aside-width: 300px;
   --sui-blockservice-small-size: var(--sui-blockscreens-small-size);
@@ -4226,7 +4231,3 @@
   --sui-showpiece-node-bg: var(--sui-scene-node-bg);
   --sui-showpiece-node-line: var(--sui-scene-node-border);
   --sui-showpiece-node-radius: 8px;
-  --sui-showpiece-node-shadow: var(--sui-scene-node-shadow);
-  --sui-showpiece-parcel-radius: 4px;
-  --sui-showpiece-card-bg: var(--sui-scene-node-bg);
-  --sui-showpiece-card-line: var(--sui-scene-node-border);

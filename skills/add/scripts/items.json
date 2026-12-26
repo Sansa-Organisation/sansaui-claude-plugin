@@ -43,7 +43,7 @@
 "clip-icons": {"name":"clip-icons","type":"registry:lib","registryDependencies":["icon-set","styles"],"files":[{"path":"clip-icons.tsx","type":"registry:lib","from":["clip-icons.tsx"]}]},
 "clip-model": {"name":"clip-model","type":"registry:lib","files":[{"path":"clip-model.ts","type":"registry:lib","from":["clip-model.ts"]}]},
 "codeblock-model": {"name":"codeblock-model","type":"registry:lib","files":[{"path":"codeblock-model.ts","type":"registry:lib","from":["codeblock-model.ts"]}]},
-"codeblock": {"name":"codeblock","type":"registry:ui","registryDependencies":["codeblock-model","icon-set","lib","styles"],"files":[{"path":"codeblock.tsx","type":"registry:ui","from":["codeblock.tsx"]}]},
+"codeblock": {"name":"codeblock","type":"registry:ui","registryDependencies":["codeblock-model","icon-set","lib","scroll-edges","styles"],"files":[{"path":"codeblock.tsx","type":"registry:ui","from":["codeblock.tsx"]}]},
 "color": {"name":"color","type":"registry:lib","files":[{"path":"color.ts","type":"registry:lib","from":["color.ts"]}]},
 "colorpicker": {"name":"colorpicker","type":"registry:ui","dependencies":["@base-ui/react@^1.10.0"],"registryDependencies":["color","field","lib","provider","styles"],"files":[{"path":"colorpicker.tsx","type":"registry:ui","from":["colorpicker.tsx"]}]},
 "combobox": {"name":"combobox","type":"registry:ui","dependencies":["@base-ui/react@^1.10.0"],"registryDependencies":["icon-set","lib","provider","styles"],"files":[{"path":"combobox.tsx","type":"registry:ui","from":["combobox.tsx"]}]},

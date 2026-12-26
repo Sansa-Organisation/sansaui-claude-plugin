@@ -21,6 +21,8 @@ export interface QuantityStepperProps {
   showLabel?: boolean;
   /** Default "Add". */
   addLabel?: ReactNode;
+  /** "lg" is as tall as the default Button, for beside "Add to cart". Default "md". */
+  size?: "md" | "lg";
   /** Read after each change. Default: "3 in cart", or "Guests: 3" for a plain counter. */
   announce?: (value: number) => string;
   disabled?: boolean;
@@ -43,7 +45,7 @@ function readMotion(el: HTMLElement) {
  * last is removed. With a minimum of 1 or more, as for a number of guests, there is nothing to add or remove, so it stays
  * a counter. Nothing moves under reduced motion.
  */
-export function QuantityStepper({ value, onValueChange, min = 0, defaultValue = min, max = Infinity, step = 1, label, showLabel = false, addLabel = "Add", announce = (n) => quantityWords(n, min, label), disabled, className }: QuantityStepperProps) {
+export function QuantityStepper({ value, onValueChange, min = 0, defaultValue = min, max = Infinity, step = 1, label, showLabel = false, addLabel = "Add", announce = (n) => quantityWords(n, min, label), size = "md", disabled, className }: QuantityStepperProps) {
   const [inner, setInner] = useState(defaultValue);
   const current = value ?? inner;
   const empty = atStart(current, min);
@@ -85,7 +87,7 @@ export function QuantityStepper({ value, onValueChange, min = 0, defaultValue = 
   }, [empty]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const stepper = (
-    <div ref={root} className={cx("sui-quantity", className)} role="group" aria-label={showLabel ? undefined : label} aria-labelledby={showLabel ? id : undefined} data-placeholder={empty ? "" : undefined} style={showLabel ? { alignSelf: "start", justifySelf: "start" } : undefined}>
+    <div ref={root} className={cx("sui-quantity", className)} data-size={size} role="group" aria-label={showLabel ? undefined : label} aria-labelledby={showLabel ? id : undefined} data-placeholder={empty ? "" : undefined} style={showLabel ? { alignSelf: "start", justifySelf: "start" } : undefined}>
       {empty ? (
         <button
           ref={add}

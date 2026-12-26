@@ -969,8 +969,8 @@ function targetPath(file, cwd, componentsDir) {
   const rel = normalize(file.path).replace(/^([/\\])+/, "");
   const dir = join5(cwd, componentsDir);
   const full = join5(dir, rel);
-  const inside = relative2(dir, full);
-  if (!inside || inside.startsWith("..") || isAbsolute(inside) || relative2(cwd, full).startsWith("..")) {
+  const inside2 = relative2(dir, full);
+  if (!inside2 || inside2.startsWith("..") || isAbsolute(inside2) || relative2(cwd, full).startsWith("..")) {
     throw new Error(`Refusing to write ${file.path}: it is outside the components folder.`);
   }
   return full;
@@ -1280,6 +1280,42 @@ function fontNote(project, config, bold2) {
 ${lines.map((l) => `    ${bold2(l)}`).join("\n")}`;
 }
 
+// ../cli/src/clashes.ts
+var ELEMENT = /^(?:a|button|input|select|textarea|label|fieldset|legend|table|thead|tbody|tr|th|td|caption|ul|ol|li|dl|dt|dd|p|h[1-6]|code|pre|kbd|dialog|svg|img|hr|small|strong)(?::[\w-]+(?:\([^)]*\))?)*$/;
+var inside = (selector) => {
+  const [last = "", before = ""] = selector.split(/\s+/).reverse();
+  return !!before && !/^[>+~]$/.test(before) && !/[>+~]$/.test(before) && ELEMENT.test(last);
+};
+function clashes(css, within = false) {
+  const code = css.replace(/\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, (m) => m.replace(/[^\n]/g, " "));
+  const out = [];
+  const read = (from, to) => {
+    let start = from;
+    for (let i = from; i < to; i++) {
+      if (code[i] === ";" || code[i] === "}") start = i + 1;
+      if (code[i] !== "{") continue;
+      let depth = 1;
+      let end = i + 1;
+      for (; end < to && depth; end++) depth += code[end] === "{" ? 1 : code[end] === "}" ? -1 : 0;
+      const head = code.slice(start, i);
+      const selector = head.trim().replace(/\s+/g, " ");
+      if (/^@(?:media|supports)\b/.test(selector)) read(i + 1, end - 1);
+      else if (selector && !selector.startsWith("@")) {
+        const line = code.slice(0, start + head.search(/\S/)).split("\n").length;
+        const parts = selector.split(",").map((s) => s.trim());
+        const body = code.slice(i + 1, end - 1);
+        if (parts.includes("*") && /(?:^|[;{\s])(?:padding|margin)[\w-]*\s*:/.test(body)) out.push({ line, selector, kind: "reset" });
+        else if (parts.includes("#root") && /(?:^|[;{\s])(?:max-)?width\s*:/.test(body)) out.push({ line, selector, kind: "page" });
+        else if (body.trim() && parts.some((s) => ELEMENT.test(s) || within && inside(s))) out.push({ line, selector, kind: "element" });
+      }
+      i = end - 1;
+      start = end;
+    }
+  };
+  read(0, code.length);
+  return out;
+}
+
 // ../cli/src/starter.ts
 import { createHash as createHash2 } from "node:crypto";
 var STARTERS = /* @__PURE__ */ new Set([
@@ -1317,36 +1353,6 @@ function clearedStarter(css) {
   margin: 0;
 }
 `;
-}
-var ELEMENT = /^(?:a|button|input|select|textarea|label|fieldset|legend|table|thead|tbody|tr|th|td|caption|ul|ol|li|dl|dt|dd|p|h[1-6]|code|pre|kbd|dialog|svg|img|hr|small|strong)(?::[\w-]+(?:\([^)]*\))?)*$/;
-function clashes(css) {
-  const code = css.replace(/\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, (m) => m.replace(/[^\n]/g, " "));
-  const out = [];
-  const read = (from, to) => {
-    let start = from;
-    for (let i = from; i < to; i++) {
-      if (code[i] === ";" || code[i] === "}") start = i + 1;
-      if (code[i] !== "{") continue;
-      let depth = 1;
-      let end = i + 1;
-      for (; end < to && depth; end++) depth += code[end] === "{" ? 1 : code[end] === "}" ? -1 : 0;
-      const head = code.slice(start, i);
-      const selector = head.trim().replace(/\s+/g, " ");
-      if (/^@(?:media|supports)\b/.test(selector)) read(i + 1, end - 1);
-      else if (selector && !selector.startsWith("@")) {
-        const line = code.slice(0, start + head.search(/\S/)).split("\n").length;
-        const parts = selector.split(",").map((s) => s.trim());
-        const body = code.slice(i + 1, end - 1);
-        if (parts.includes("*") && /(?:^|[;{\s])(?:padding|margin)[\w-]*\s*:/.test(body)) out.push({ line, selector, kind: "reset" });
-        else if (parts.includes("#root") && /(?:^|[;{\s])(?:max-)?width\s*:/.test(body)) out.push({ line, selector, kind: "page" });
-        else if (body.trim() && parts.some((s) => ELEMENT.test(s))) out.push({ line, selector, kind: "element" });
-      }
-      i = end - 1;
-      start = end;
-    }
-  };
-  read(0, code.length);
-  return out;
 }
 
 // ../cli/src/setup.ts
