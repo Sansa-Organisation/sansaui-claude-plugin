@@ -72,5 +72,5 @@ export function nextSpeed(speeds: number[], now: number, by: 1 | -1): number {
   return (by > 0 ? list.find((s) => s > now + 1e-6) : list.findLast((s) => s < now - 1e-6)) ?? now;
 }
 
-/** The words of a caption, without the marks a caption file may hold inside a line: times, voices, italics. */
-export const plainCue = (text: string) => text.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&(?:lrm|rlm);/g, "").replace(/&amp;/g, "&").trim();
+/** The words of a caption, without the marks a caption file may hold inside a line: times, voices, italics, and places such as {\an8}. */
+export const plainCue = (text: string) => text.replace(/<[^>]*>|\{\\[^}]*\}/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&(?:lrm|rlm);/g, "").replace(/&amp;/g, "&").trim();

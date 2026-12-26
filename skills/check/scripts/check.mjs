@@ -929,7 +929,7 @@ if (!files.length || files.includes("--help")) {
   console.log("Usage: node check.mjs <file...>\nReads .tsx, .jsx, .ts, .js, .html and .css files that use SansaUI and lists what to fix. Nothing leaves this computer.");
   process.exit(files.length ? 0 : 2);
 }
-var check = createCheck({ homes: read("homes"), ...read("checks") });
+var check = createCheck({ homes: read("homes"), vars: read("vars"), ...read("checks") });
 var failed = false;
 for (const file of files) {
   let said;

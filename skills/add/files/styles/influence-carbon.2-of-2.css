@@ -1,0 +1,10 @@
+  --sui-text-display-lg-family: var(--sui-font-display);
+  --sui-text-display-md-family: var(--sui-font-display);
+  --sui-text-display-sm-family: var(--sui-font-display);
+  --sui-text-title-family: var(--sui-font-sans);
+  --sui-text-heading-family: var(--sui-font-sans);
+  --sui-text-body-family: var(--sui-font-sans);
+  --sui-text-body-sm-family: var(--sui-font-sans);
+  --sui-text-label-family: var(--sui-font-sans);
+  --sui-text-caption-family: var(--sui-font-sans);
+}

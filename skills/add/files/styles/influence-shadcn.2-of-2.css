@@ -1,0 +1,41 @@
+  --sui-moments-panel-radius: var(--sui-card-radius);
+  --sui-moments-panel-shadow: var(--sui-card-shadow);
+  --sui-moments-well-bg: var(--sui-canvas-subtle);
+  --sui-moments-mark-radius: 4px;
+  --sui-moments-focus-width: var(--sui-base-focus-width);
+  --sui-moments-focus-offset: var(--sui-base-focus-offset);
+  --sui-moments-focus-color: var(--sui-base-focus-color);
+  --sui-moments-motion: var(--sui-base-motion);
+}
+.sui-root { font-family: var(--sui-base-font-family); color: var(--sui-fg); }
+.sui-root bdi { text-align: -webkit-match-parent; text-align: match-parent; }
+}
+
+@layer sui.platform {
+[data-platform="web"] { --sui-hit-min: 24px; --sui-row-min: 0px; }
+[data-platform="ios"] { --sui-hit-min: 44px; --sui-row-min: 44px; --sui-shortcut-display: none; --sui-touch-display: inline-flex; }
+[data-platform="android"] { --sui-hit-min: 48px; --sui-row-min: 48px; --sui-shortcut-display: none; --sui-touch-display: inline-flex; }
+[data-platform="macos"] { --sui-hit-min: 24px; --sui-row-min: 0px; }
+[data-platform="windows"] { --sui-hit-min: 24px; --sui-row-min: 0px; }
+@media (pointer: coarse) { :root:not([data-platform]) { --sui-hit-min: 44px; --sui-row-min: 44px; --sui-shortcut-display: none; --sui-touch-display: inline-flex; } }
+@media (pointer: coarse) { [data-platform="web"] { --sui-shortcut-display: none; --sui-touch-display: inline-flex; } }
+}
+
+/* The look's fonts for headlines and running text: --sui-font-*, --sui-text-*-family and the type-* classes. */
+:root:where(:not(:has([data-influence]:not([data-influence="shadcn"], [data-influence="shadcn"] *)))) {
+  --sui-font-sans: "Geist", "Geist Variable", "Inter", "Inter Variable", system-ui, sans-serif;
+  --sui-font-display: "Geist", "Geist Variable", "Inter", "Inter Variable", system-ui, sans-serif;
+}
+:where(:root:has([data-influence]:not([data-influence="shadcn"], [data-influence="shadcn"] *)) [data-influence="shadcn"], [data-influence]:not([data-influence="shadcn"]) [data-influence="shadcn"]) {
+  --sui-font-sans: "Geist", "Geist Variable", "Inter", "Inter Variable", system-ui, sans-serif;
+  --sui-font-display: "Geist", "Geist Variable", "Inter", "Inter Variable", system-ui, sans-serif;
+  --sui-text-display-lg-family: var(--sui-font-display);
+  --sui-text-display-md-family: var(--sui-font-display);
+  --sui-text-display-sm-family: var(--sui-font-display);
+  --sui-text-title-family: var(--sui-font-sans);
+  --sui-text-heading-family: var(--sui-font-sans);
+  --sui-text-body-family: var(--sui-font-sans);
+  --sui-text-body-sm-family: var(--sui-font-sans);
+  --sui-text-label-family: var(--sui-font-sans);
+  --sui-text-caption-family: var(--sui-font-sans);
+}

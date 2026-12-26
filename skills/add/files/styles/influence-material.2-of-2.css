@@ -1,0 +1,74 @@
+  --sui-showpiece-motion: var(--sui-base-motion);
+  --sui-showpiece-focus-width: var(--sui-base-focus-width);
+  --sui-showpiece-focus-color: var(--sui-base-focus-color);
+  --sui-moments-font-family: var(--sui-base-font-family);
+  --sui-moments-text-size: 14px;
+  --sui-moments-text-weight: 500;
+  --sui-moments-note-size: 12px;
+  --sui-moments-gap: 10px;
+  --sui-moments-track-height: 56px;
+  --sui-moments-track-pad: 4px;
+  --sui-moments-track-radius: 999px;
+  --sui-moments-track-bg: var(--sui-control);
+  --sui-moments-track-line: transparent;
+  --sui-moments-track-fg: var(--sui-fg);
+  --sui-moments-knob-width: 64px;
+  --sui-moments-knob-bg: var(--sui-accent-control);
+  --sui-moments-knob-fg: var(--sui-accent-control-fg);
+  --sui-moments-knob-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  --sui-moments-accent-fill: var(--sui-accent-subtle);
+  --sui-moments-accent-fg: var(--sui-accent-text);
+  --sui-moments-danger-fill: var(--sui-danger);
+  --sui-moments-danger-fg: var(--sui-danger-fg);
+  --sui-moments-done-fill: var(--sui-success);
+  --sui-moments-done-fg: var(--sui-success-fg);
+  --sui-moments-popup-bg: var(--sui-surface-raised);
+  --sui-moments-popup-line: var(--sui-base-popup-border);
+  --sui-moments-popup-line-width: var(--sui-base-popup-border-width);
+  --sui-moments-popup-radius: var(--sui-base-popup-radius);
+  --sui-moments-popup-shadow: var(--sui-base-popup-shadow);
+  --sui-moments-line: var(--sui-border-subtle);
+  --sui-moments-panel-bg: var(--sui-card-bg);
+  --sui-moments-panel-line: var(--sui-card-border);
+  --sui-moments-panel-line-width: var(--sui-card-border-width);
+  --sui-moments-panel-radius: var(--sui-card-radius);
+  --sui-moments-panel-shadow: var(--sui-card-shadow);
+  --sui-moments-well-bg: var(--sui-canvas-subtle);
+  --sui-moments-mark-radius: 4px;
+  --sui-moments-focus-width: var(--sui-base-focus-width);
+  --sui-moments-focus-offset: var(--sui-base-focus-offset);
+  --sui-moments-focus-color: var(--sui-base-focus-color);
+  --sui-moments-motion: var(--sui-base-motion);
+}
+.sui-root { font-family: var(--sui-base-font-family); color: var(--sui-fg); }
+.sui-root bdi { text-align: -webkit-match-parent; text-align: match-parent; }
+}
+
+@layer sui.platform {
+[data-platform="web"] { --sui-hit-min: 24px; --sui-row-min: 0px; }
+[data-platform="ios"] { --sui-hit-min: 44px; --sui-row-min: 44px; --sui-shortcut-display: none; --sui-touch-display: inline-flex; }
+[data-platform="android"] { --sui-hit-min: 48px; --sui-row-min: 48px; --sui-shortcut-display: none; --sui-touch-display: inline-flex; }
+[data-platform="macos"] { --sui-hit-min: 24px; --sui-row-min: 0px; }
+[data-platform="windows"] { --sui-hit-min: 24px; --sui-row-min: 0px; }
+@media (pointer: coarse) { :root:not([data-platform]) { --sui-hit-min: 44px; --sui-row-min: 44px; --sui-shortcut-display: none; --sui-touch-display: inline-flex; } }
+@media (pointer: coarse) { [data-platform="web"] { --sui-shortcut-display: none; --sui-touch-display: inline-flex; } }
+}
+
+/* The look's fonts for headlines and running text: --sui-font-*, --sui-text-*-family and the type-* classes. */
+:root:where(:not(:has([data-influence]:not([data-influence="material"], [data-influence="material"] *)))) {
+  --sui-font-sans: "Roboto Flex", "Roboto Flex Variable", Roboto, system-ui, sans-serif;
+  --sui-font-display: "Roboto Flex", "Roboto Flex Variable", Roboto, system-ui, sans-serif;
+}
+:where(:root:has([data-influence]:not([data-influence="material"], [data-influence="material"] *)) [data-influence="material"], [data-influence]:not([data-influence="material"]) [data-influence="material"]) {
+  --sui-font-sans: "Roboto Flex", "Roboto Flex Variable", Roboto, system-ui, sans-serif;
+  --sui-font-display: "Roboto Flex", "Roboto Flex Variable", Roboto, system-ui, sans-serif;
+  --sui-text-display-lg-family: var(--sui-font-display);
+  --sui-text-display-md-family: var(--sui-font-display);
+  --sui-text-display-sm-family: var(--sui-font-display);
+  --sui-text-title-family: var(--sui-font-sans);
+  --sui-text-heading-family: var(--sui-font-sans);
+  --sui-text-body-family: var(--sui-font-sans);
+  --sui-text-body-sm-family: var(--sui-font-sans);
+  --sui-text-label-family: var(--sui-font-sans);
+  --sui-text-caption-family: var(--sui-font-sans);
+}
