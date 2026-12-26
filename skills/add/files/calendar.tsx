@@ -25,6 +25,8 @@ import { readNumber } from "./motion";
 import { inlineStep } from "./direction";
 import { useDir, useLocale, useSansa } from "./provider";
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "./icon-set";
+import { dayIn, useNewDay, usePageClock } from "./page-clock";
+import { dayToDate, parseDay } from "./schedule-dates";
 
 const srOnly: CSSProperties = { position: "absolute", width: 1, height: 1, margin: -1, padding: 0, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0 };
 
@@ -82,7 +84,8 @@ export function Calendar(props: CalendarProps) {
   const { month: monthProp, defaultMonth, onMonthChange, months: count = 1, min, max, isDateDisabled, locale: ownLocale, weekStart: weekStartProp, today: todayProp, className } = props;
   const locale = useLocale(ownLocale);
   const range = props.mode === "range";
-  const today = useMemo(() => startOfDay(todayProp ?? new Date()), [todayProp]);
+  const { now, zone, mark } = usePageClock(undefined, 60_000), day = dayIn(now, zone);
+  const today = useMemo(() => (todayProp ? startOfDay(todayProp) : dayToDate(parseDay(day)!)), [todayProp, day]);
 
   const [ownValue, setOwnValue] = useState<Date | DateRange | null>(() => props.defaultValue ?? (range ? emptyRange : null));
   const value = props.value !== undefined ? props.value : ownValue;
@@ -97,6 +100,12 @@ export function Calendar(props: CalendarProps) {
   const [focus, setFocus] = useState<Date>(() => clampDay(startOfDay(anchor ?? defaultMonth ?? monthProp ?? today), min, max));
   const [ownMonth, setOwnMonth] = useState<Date>(() => startOfMonth(defaultMonth ?? monthProp ?? focus));
   const month = startOfMonth(monthProp ?? ownMonth);
+  useNewDay(day, (before) => {
+    if (todayProp) return;
+    const was = dayToDate(parseDay(before)!);
+    setFocus((d) => (sameDay(d, was) && !anchor ? clampDay(today, min, max) : d));
+    if (!anchor && !defaultMonth) setOwnMonth((m) => (sameMonth(m, was) ? startOfMonth(clampDay(today, min, max)) : m));
+  });
   const setMonth = (m: Date) => {
     const next = startOfMonth(m);
     if (monthProp === undefined) setOwnMonth(next);
@@ -387,6 +396,7 @@ export function Calendar(props: CalendarProps) {
 
   return (
     <div
+      {...mark}
       ref={grid}
       className={cx("sui-calendar", className)}
       role="group"

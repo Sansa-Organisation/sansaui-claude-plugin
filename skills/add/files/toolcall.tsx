@@ -2,12 +2,12 @@
 
 import { Collapsible } from "@base-ui/react/collapsible";
 import { type CSSProperties, type ReactNode, type RefObject, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { useNow } from "./agentparts-shared";
 import { cx } from "./lib";
 import { useMediaQuery } from "./media-query";
 import { formatDuration } from "./duration";
 import { ChevronDownIcon } from "./icon-set";
 import { JsonViewer } from "./jsonviewer";
+import { usePageClock } from "./page-clock";
 import { type StepState, StepStatus, stepStateLabel } from "./stepstatus";
 
 export { formatDuration };
@@ -94,7 +94,7 @@ export function ToolCall({ name, status, summary, args, result, resultView, erro
     return () => ro.disconnect();
   }, [root]);
   const counting = status === "running" && startedAt !== undefined && durationMs == null;
-  const now = useNow(counting);
+  const { now, mark } = usePageClock(undefined, 1000, counting);
   const ms = durationMs ?? (counting ? Math.max(0, Math.floor((now - Date.parse(startedAt)) / 1000) * 1000) : null);
   // The first second of a running call would read "0 ms".
   const time = ms != null && !(counting && ms < 1000) ? formatDuration(ms) : null;
@@ -104,6 +104,7 @@ export function ToolCall({ name, status, summary, args, result, resultView, erro
   const hasResult = resultView != null || result !== undefined;
   return (
     <Collapsible.Root
+      {...mark}
       ref={setRoot}
       className={cx("sui-toolcall", className)}
       defaultOpen={defaultOpen}
@@ -128,14 +129,14 @@ export function ToolCall({ name, status, summary, args, result, resultView, erro
             </span>
           )}
           {(word || time) && (
-            <span className="sui-toolcall-duration" style={folded ? { order: 2, ...under } : undefined} suppressHydrationWarning>
+            <span className="sui-toolcall-duration" style={folded ? { order: 2, ...under } : undefined}>
               {word && (
                 <span aria-hidden="true" style={{ color: stateColor[status] }}>
                   {word}
                 </span>
               )}
               {time && (
-                <span aria-hidden="true" suppressHydrationWarning>
+                <span aria-hidden="true">
                   {word ? " " : ""}
                   <bdi>{time.short}</bdi>
                 </span>

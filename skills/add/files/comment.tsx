@@ -5,6 +5,7 @@ import { Avatar } from "./avatar";
 import { Button } from "./button";
 import { Textarea } from "./textarea";
 import { defaultLocale } from "./locale";
+import { type PageClock, usePageClock } from "./page-clock";
 import { useLocale } from "./provider";
 
 export interface CommentData {
@@ -84,13 +85,13 @@ function Composer({ label, onSend, onCancel, autoFocus, placeholder }: { label: 
   );
 }
 
-function Comment({ c, parentId, thread }: { c: CommentData; parentId: string; thread: Pick<CommentThreadProps, "onReply" | "formatTime"> & { open: string | null; setOpen: (id: string | null) => void } }) {
+function Comment({ c, parentId, thread }: { c: CommentData; parentId: string; thread: Pick<CommentThreadProps, "onReply" | "formatTime"> & Pick<PageClock, "now" | "zone"> & { open: string | null; setOpen: (id: string | null) => void } }) {
   const locale = useLocale();
   const authorId = useId();
   const replyRef = useRef<HTMLButtonElement>(null);
   const date = c.time instanceof Date ? c.time : null;
   const iso = date ? date.toISOString() : (c.dateTime ?? (c.time as string));
-  const shown = date ? (thread.formatTime ? thread.formatTime(date) : relativeTime(date, Date.now(), locale)) : (c.time as string);
+  const shown = date ? (thread.formatTime ? thread.formatTime(date) : relativeTime(date, thread.now, locale)) : (c.time as string);
   const replying = thread.open === c.id;
   const close = () => {
     thread.setOpen(null);
@@ -107,7 +108,7 @@ function Comment({ c, parentId, thread }: { c: CommentData; parentId: string; th
             <span id={authorId} className="sui-comment-author">
               {c.author.name}
             </span>
-            <time className="sui-comment-time" dateTime={iso} title={date ? date.toLocaleString(locale) : undefined}>
+            <time className="sui-comment-time" dateTime={iso} title={date ? date.toLocaleString(locale, { timeZone: thread.zone }) : undefined}>
               <bdi>{shown}</bdi>
             </time>
           </div>
@@ -142,9 +143,10 @@ const flatten = (list: CommentData[] = []): CommentData[] => list.flatMap((r) =>
 /** A discussion: comments, replies one level in, and a box to add to it. */
 export function CommentThread({ comments, onReply, me, formatTime, placeholder = "Add a comment", className, "aria-label": ariaLabel = "Comments", ...props }: CommentThreadProps) {
   const [open, setOpen] = useState<string | null>(null);
-  const thread = { onReply, formatTime, open, setOpen };
+  const { now, zone, mark } = usePageClock(undefined, 60_000);
+  const thread = { onReply, formatTime, now, zone, open, setOpen };
   return (
-    <section aria-label={ariaLabel} className={className} {...props}>
+    <section {...mark} aria-label={ariaLabel} className={className} {...props}>
       <ol className="sui-comment">
         {comments.map((c) => {
           const replies = flatten(c.replies);

@@ -1,9 +1,10 @@
 "use client";
 
-import { type ButtonHTMLAttributes, forwardRef, useEffect, useLayoutEffect, useState } from "react";
+import { type ButtonHTMLAttributes, forwardRef, useLayoutEffect, useState } from "react";
 import { cx } from "./lib";
 import { useSansa } from "./provider";
 import { ExternalIcon as External, unturned } from "./icon-set";
+import { usePageClock } from "./page-clock";
 
 /* What the agent pieces share: one quiet button, a clock that only runs while it is needed, and a few icons. */
 
@@ -20,17 +21,8 @@ export const Act = forwardRef<HTMLButtonElement, ActProps>(function Act({ on, cl
   return <button ref={ref} type="button" className={cx("sui-agentparts-act", className)} data-selected={on ? "" : undefined} {...props} />;
 });
 
-/** The time now, in milliseconds since 1970, ticking only while `running`. */
-export function useNow(running: boolean, everyMs = 1000): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!running) return;
-    setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), everyMs);
-    return () => clearInterval(t);
-  }, [running, everyMs]);
-  return now;
-}
+/** For copies of the agent pieces from before page-clock.ts, which still import it from here. New code uses `usePageClock`. */
+export const useNow = (running: boolean, everyMs = 1000): number => usePageClock(undefined, everyMs, running).now;
 
 
 /** Lengths the influence sets, read as numbers from an element's computed style, again when the influence changes. */

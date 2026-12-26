@@ -2,6 +2,7 @@
 
 import { type CSSProperties, Fragment, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "./lib";
+import { usePageClock } from "./page-clock";
 
 export interface CountdownProps {
   /** The target time. */
@@ -41,12 +42,12 @@ function spoken(t: ReturnType<typeof split>) {
 export function Countdown({ to, title, endLabel = "Ended", onEnd, showDays, units = english, className }: CountdownProps) {
   const target = typeof to === "number" ? to : to.getTime();
   const titleId = useId();
-  const [now, setNow] = useState(() => Date.now());
+  const { now, mark, move } = usePageClock();
   const [announced, setAnnounced] = useState("");
   const lastSpoken = useRef(0);
   const ended = useRef(false);
   const t = split(target - now);
-  const days = showDays ?? split(target - Date.now()).days > 0;
+  const days = showDays ?? split(target - now).days > 0;
 
   useEffect(() => {
     ended.current = false;
@@ -55,13 +56,13 @@ export function Countdown({ to, title, endLabel = "Ended", onEnd, showDays, unit
     let timer: ReturnType<typeof setTimeout>;
     const tick = () => {
       const n = Date.now();
-      setNow(n);
+      move();
       const r = (target - n) % 1000;
       if (n < target) timer = setTimeout(tick, (r === 0 ? 1000 : r) + 5);
     };
     tick();
     return () => clearTimeout(timer);
-  }, [target]);
+  }, [target, move]);
 
   useEffect(() => {
     if (t.total === 0) {
@@ -83,7 +84,7 @@ export function Countdown({ to, title, endLabel = "Ended", onEnd, showDays, unit
 
   const list: [number, string][] = [...(days ? ([[t.days, units.days]] as [number, string][]) : []), [t.hours, units.hours], [t.minutes, units.minutes], [t.seconds, units.seconds]];
   return (
-    <div className={cx("sui-countdown", className)} role="group" aria-labelledby={title != null ? titleId : undefined}>
+    <div {...mark} className={cx("sui-countdown", className)} role="group" aria-labelledby={title != null ? titleId : undefined}>
       {title != null && (
         <p className="sui-countdown-title" id={titleId}>
           {title}

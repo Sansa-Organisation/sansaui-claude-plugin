@@ -147,17 +147,20 @@ function format(locale: string, options: Intl.DateTimeFormatOptions): Intl.DateT
   return f;
 }
 
+/** Servers and browsers put different spaces around the dash of a span and before "PM", and then a page made on the server doesn't match. */
+export const plainSpaces = (text: string): string => text.replace(/[\u2009\u202f]/g, " ");
+
 export const writeDay = (day: number, locale: string, options: Intl.DateTimeFormatOptions): string => format(locale, options).format(day * DAY);
 /** "December 21 – 27, 2026": the parts two days share are written once. */
 export const writeDays = (from: number, to: number, locale: string, options: Intl.DateTimeFormatOptions): string =>
-  from === to ? writeDay(from, locale, options) : format(locale, options).formatRange(from * DAY, to * DAY);
+  from === to ? writeDay(from, locale, options) : plainSpaces(format(locale, options).formatRange(from * DAY, to * DAY));
 
 const clockOptions = (hour12: boolean): Intl.DateTimeFormatOptions => ({ hour: hour12 ? "numeric" : "2-digit", minute: "2-digit", hourCycle: hour12 ? "h12" : "h23" });
-export const writeTime = (wall: number, locale: string, hour12: boolean): string => format(locale, clockOptions(hour12)).format(wall * MINUTE);
+export const writeTime = (wall: number, locale: string, hour12: boolean): string => plainSpaces(format(locale, clockOptions(hour12)).format(wall * MINUTE));
 /** "9:00 – 10:30 AM", or "09:00 – 10:30". Over midnight both ends are written in full. */
 export function writeTimes(start: number, end: number, locale: string, hour12: boolean): string {
   if (dayOfWall(start) !== dayOfWall(end) || end <= start) return `${writeTime(start, locale, hour12)} – ${writeTime(end, locale, hour12)}`;
-  return format(locale, clockOptions(hour12)).formatRange(start * MINUTE, end * MINUTE);
+  return plainSpaces(format(locale, clockOptions(hour12)).formatRange(start * MINUTE, end * MINUTE));
 }
 /** As short as it can be read: "9 AM", "9:30 AM", "09:00". */
 export const writeShortTime = (wall: number, locale: string, hour12: boolean): string =>

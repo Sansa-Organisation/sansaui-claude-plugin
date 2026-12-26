@@ -2,6 +2,7 @@
 
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cx } from "./lib";
+import { usePageClock } from "./page-clock";
 import { useLocale } from "./provider";
 
 export type TimelineTone = "accent" | "success" | "warning" | "danger" | "neutral";
@@ -38,14 +39,15 @@ const tone: Record<TimelineTone, [string, string?] | undefined> = {
   neutral: ["var(--sui-timeline-neutral)"],
 };
 
-const timeIn = (locale: string) => (d: Date) => d.toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" });
+const timeIn = (locale: string, timeZone: string) => (d: Date) => d.toLocaleString(locale, { dateStyle: "medium", timeStyle: "short", timeZone });
 
 /** Events in time order down a line. */
 export function Timeline({ items, density = "detailed", size = "md", formatTime: ownTime, className, ...props }: TimelineProps) {
   const locale = useLocale();
-  const formatTime = ownTime ?? timeIn(locale);
+  const { zone, mark } = usePageClock();
+  const formatTime = ownTime ?? timeIn(locale, zone);
   return (
-    <ol className={cx("sui-timeline", className)} data-density={density} data-size={size} {...props}>
+    <ol {...mark} className={cx("sui-timeline", className)} data-density={density} data-size={size} {...props}>
       {items.map((item, i) => {
         const t = item.tone ? tone[item.tone] : undefined;
         const style = { ...(item.icon ? { "--_m": "var(--_b)" } : {}), ...(t ? { "--_t": t[0] } : {}), ...(t?.[1] ? { "--_tb": t[0], "--_tf": t[1] } : {}) } as CSSProperties;

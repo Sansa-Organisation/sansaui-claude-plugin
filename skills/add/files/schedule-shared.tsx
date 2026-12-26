@@ -13,6 +13,7 @@ import { Select } from "./select";
 import { Switch } from "./switch";
 import { TimePicker } from "./timepicker";
 import { ChevronLeftIcon as ChevronLeft, ChevronRightIcon as ChevronRight, unturned } from "./icon-set";
+import { type PageClock, usePageClock } from "./page-clock";
 
 /* What the month and week calendars and the project timeline share: dragging with a mouse or a finger, popovers
    placed by hand, the events an app passes in, and the form an event is edited in. */
@@ -44,17 +45,14 @@ export const sourceColors = (sources: EventCalendarSource[]) => {
 
 /* ------------------------------------------------------------ time ----------------------------------------------- */
 
-/** The time on the calendar's clock: the one given, or the real one, checked twice a minute. */
-export function useNow(given: string | undefined, zone: string): number {
-  const [live, setLive] = useState(() => Date.now());
-  useEffect(() => {
-    if (given) return;
-    const t = setInterval(() => setLive(Date.now()), 30_000);
-    return () => clearInterval(t);
-  }, [given]);
-  return (given && (readTime(given, zone) ?? readTime(`${given}T09:00`, zone))?.wall) || toWall(live, zone);
+/** The time on the calendar's clock, in minutes: the one given, or the real one, checked twice a minute. Its zone is the calendar's, or the reader's. */
+export function useWallClock(given: string | undefined, timeZone?: string): { now: number; zone: string; mark: PageClock["mark"] } {
+  const { now, zone: own, mark } = usePageClock(undefined, 30_000, !given), zone = timeZone ?? own;
+  return { now: (given && (readTime(given, zone) ?? readTime(`${given}T09:00`, zone))?.wall) || toWall(now, zone), zone, mark };
 }
 
+/** For copies of the calendars from before `useWallClock`, which still import these from here. */
+export const useNow = (given: string | undefined, zone: string): number => useWallClock(given, zone).now;
 export const useZone = (zone?: string) => useMemo(() => zone ?? localZone(), [zone]);
 
 /* ------------------------------------------------------------ events --------------------------------------------- */

@@ -4,11 +4,11 @@ import { type CSSProperties, type HTMLAttributes, type KeyboardEvent, type React
 import { Avatar } from "./avatar";
 import { cx } from "./lib";
 import { Button } from "./button";
+import { dayIn, usePageClock } from "./page-clock";
+import { parseDay } from "./schedule-dates";
 import { Textarea } from "./textarea";
 import { useLocale } from "./provider";
 
-/** The day as people read it, for machines. toISOString would give the day before to everyone east of London. */
-const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 export interface ChatAuthor {
   id: string;
@@ -39,25 +39,23 @@ export interface ChatThreadProps extends Omit<HTMLAttributes<HTMLDivElement>, "c
 
 const srOnly: CSSProperties = { position: "absolute", width: 1, height: 1, margin: -1, padding: 0, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0 };
 
-const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-
 /** "Today", "Yesterday", or the date. */
-function dayLabel(d: Date, locale: string): string {
-  const today = new Date();
-  const diff = Math.round((new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime() - new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()) / 864e5);
+function dayLabel(d: Date, locale: string, now: number, timeZone: string): string {
+  const day = dayIn(d, timeZone), today = dayIn(now, timeZone);
+  const diff = parseDay(today)! - parseDay(day)!;
   if (diff === 0 || diff === 1) return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(-diff, "day").replace(/^./, (c) => c.toUpperCase());
-  return d.toLocaleDateString(locale, { weekday: "long", month: "long", day: "numeric", ...(d.getFullYear() !== today.getFullYear() ? { year: "numeric" } : {}) });
+  return d.toLocaleDateString(locale, { weekday: "long", month: "long", day: "numeric", timeZone, ...(day.slice(0, 4) !== today.slice(0, 4) ? { year: "numeric" } : {}) });
 }
 
-const timeIn = (locale: string) => (d: Date) => d.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" });
+const timeIn = (locale: string, timeZone: string) => (d: Date) => d.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", timeZone });
 
 type Block = { kind: "day"; date: Date } | { kind: "group"; author: ChatAuthor; messages: ChatMessage[] };
 
-function blocks(messages: ChatMessage[], within: number): Block[] {
+function blocks(messages: ChatMessage[], within: number, zone: string): Block[] {
   const out: Block[] = [];
   let last: ChatMessage | undefined;
   for (const m of messages) {
-    if (!last || dayKey(last.time) !== dayKey(m.time)) out.push({ kind: "day", date: m.time });
+    if (!last || dayIn(last.time, zone) !== dayIn(m.time, zone)) out.push({ kind: "day", date: m.time });
     const prev = out[out.length - 1];
     if (prev?.kind === "group" && prev.author.id === m.author.id && m.time.getTime() - last!.time.getTime() <= within) prev.messages.push(m);
     else out.push({ kind: "group", author: m.author, messages: [m] });
@@ -139,10 +137,11 @@ export function ChatThread({
   ...props
 }: ChatThreadProps) {
   const locale = useLocale();
-  const formatTime = ownTime ?? timeIn(locale);
+  const { now, zone, mark } = usePageClock(undefined, 60_000);
+  const formatTime = ownTime ?? timeIn(locale, zone);
   const logRef = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
-  const list = blocks(messages, groupWithin);
+  const list = blocks(messages, groupWithin, zone);
 
   // Stay at the newest message unless the person has scrolled up to read.
   useLayoutEffect(() => {
@@ -151,7 +150,7 @@ export function ChatThread({
   }, [messages.length, typing.length]);
 
   return (
-    <div className={cx("sui-chat", className)} {...props}>
+    <div {...mark} className={cx("sui-chat", className)} {...props}>
       <div
         ref={logRef}
         className="sui-chat-log"
@@ -165,8 +164,8 @@ export function ChatThread({
       >
         {list.map((b) =>
           b.kind === "day" ? (
-            <div key={`d-${dayKey(b.date)}`} className="sui-chat-day">
-              <time dateTime={isoDay(b.date)}>{dayLabel(b.date, locale)}</time>
+            <div key={`d-${dayIn(b.date, zone)}`} className="sui-chat-day">
+              <time dateTime={dayIn(b.date, zone)}>{dayLabel(b.date, locale, now, zone)}</time>
             </div>
           ) : (
             <div key={`g-${b.messages[0]!.id}`} className={cx("sui-chat-group", b.author.id === me && "sui-chat-group-mine")}>

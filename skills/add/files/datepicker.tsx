@@ -8,6 +8,8 @@ import { Calendar } from "./calendar";
 import { addDays, compareDays, type DateRange, datePlaceholder, formatNumericDate, parseDate, sameDay, startOfDay } from "./dates";
 import { useLocale, useSansa } from "./provider";
 import { CalendarIcon, CloseIcon } from "./icon-set";
+import { dayIn, usePageClock } from "./page-clock";
+import { dayToDate, parseDay } from "./schedule-dates";
 
 /** Whether a media query matches, kept in sync. Server renders assume it doesn't. */
 function useMedia(query: string) {
@@ -239,7 +241,8 @@ export function DateRangePicker({ value: valueProp, defaultValue = { start: null
     if (valueProp === undefined) setOwn(r);
     onValueChange?.(r);
   };
-  const today = startOfDay(todayProp ?? new Date());
+  const { now, zone, mark } = usePageClock(undefined, 60_000);
+  const today = todayProp ? startOfDay(todayProp) : dayToDate(parseDay(dayIn(now, zone))!);
   const allowed = (d: Date) => !((min && compareDays(d, min) < 0) || (max && compareDays(d, max) > 0) || isDateDisabled?.(d));
 
   const fmt = (d: Date | null) => (d ? formatNumericDate(d, locale) : "");
@@ -305,6 +308,7 @@ export function DateRangePicker({ value: valueProp, defaultValue = { start: null
   return (
     <BasePopover.Root open={picker.open} onOpenChange={(o) => picker.setOpen(o)}>
       <div
+        {...mark}
         ref={picker.root}
         role="group"
         aria-label={label}
