@@ -2787,6 +2787,223 @@
   --_ic: var(--sui-warning-text);
   --_bd: var(--sui-warning-border);
 }
+/* sui:pagesection */
+.sui-pagesection {
+  position: relative;
+  box-sizing: border-box;
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  color: var(--sui-fg);
+  font-family: var(--sui-pagesection-font-family);
+  font-size: var(--sui-pagesection-text-size);
+  line-height: 1.6;
+  text-align: start;
+  --sui-card-font-size: var(--sui-pagesection-card-text-size);
+  --sui-card-desc-size: var(--sui-pagesection-card-text-size);
+  --sui-card-title-size: var(--sui-pagesection-card-title-size);
+}
+.sui-pagesection-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(32px, 5cqi, var(--sui-pagesection-gap));
+  box-sizing: content-box;
+  max-width: var(--sui-pagesection-max-width);
+  margin-inline: auto;
+  padding-inline: clamp(0px, (100% - 100vw + 32px) * 999, var(--_gutter, clamp(16px, 4vw, var(--sui-pagesection-pad-x))));
+  padding-block: clamp(calc(var(--sui-pagesection-pad-y) * 0.58), 8cqi, var(--sui-pagesection-pad-y));
+}
+.sui-pagesection-inner > * {
+  min-width: 0;
+  flex: 1 1 100%;
+}
+.sui-pagesection-head {
+  flex: var(--_head, 1 1 100%);
+}
+.sui-pagesection-title {
+  margin: 0;
+  max-width: 20ch;
+  font-family: var(--sui-pagesection-title-family);
+  font-size: var(--_title, clamp(var(--sui-pagesection-title-min), 4.2cqi, var(--sui-pagesection-title-size)));
+  font-weight: var(--sui-pagesection-title-weight);
+  line-height: var(--sui-pagesection-title-line-height);
+  letter-spacing: var(--sui-pagesection-title-tracking);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.sui-pagesection-lead {
+  margin: var(--sui-pagesection-title-gap) 0 0;
+  max-width: var(--sui-pagesection-lead-width);
+  color: var(--sui-pagesection-lead-fg);
+  font-size: clamp(17px, 0.86 * var(--sui-pagesection-lead-size) + 0.24cqi, var(--sui-pagesection-lead-size));
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.sui-pagesection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: var(--sui-pagesection-actions-gap);
+}
+.sui-pagesection-note {
+  margin: 16px 0 0;
+  max-width: var(--sui-pagesection-lead-width);
+  color: var(--sui-pagesection-lead-fg);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.sui-pagesection-media {
+  flex: var(--_media, 1 1 100%);
+  margin: 0;
+}
+.sui-pagesection-scene {
+  margin: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.sui-pagesection-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sui-pagesection-feature-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sui-pagesection-feature {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: space-between;
+  gap: 24px;
+  box-sizing: border-box;
+  flex: 3 1 min(100%, 300px);
+  min-width: 0;
+  padding: var(--sui-pagesection-feature-pad);
+  overflow: hidden;
+  border-radius: var(--sui-pagesection-radius);
+  background-color: var(--sui-pagesection-feature-bg);
+  box-shadow: inset 0 0 0 1px var(--sui-pagesection-feature-line);
+  font-size: var(--sui-pagesection-card-text-size);
+}
+.sui-pagesection-feature-text {
+  flex: 1 1 220px;
+  min-width: 0;
+  color: var(--sui-pagesection-lead-fg);
+}
+.sui-pagesection-feature-text > * {
+  margin-block: 0;
+}
+.sui-pagesection-feature-title {
+  margin: 0 0 8px;
+  color: var(--sui-fg);
+  font-size: var(--sui-pagesection-card-title-size);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.sui-pagesection-feature-media {
+  flex: 1 1 260px;
+  min-width: 0;
+  margin: 0;
+}
+.sui-pagesection-media > :is(img, picture, video, svg), .sui-pagesection-scene > :is(img, picture, video, svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sui-pagesection-scene > :is(img, picture, video, svg) {
+  height: clamp(280px, 36cqi, 720px);
+  object-fit: cover;
+  object-position: 100% 100%;
+}
+.sui-pagesection-media > :is(img, picture, video, svg) {
+  border-radius: var(--sui-pagesection-radius);
+}
+.sui-pagesection[data-layout="beside"] > .sui-pagesection-inner {
+  --_head: 5 1 min(100%, 380px);
+  --_media: 6 1 min(100%, 420px);
+}
+.sui-pagesection[data-media="start"] > .sui-pagesection-inner {
+  flex-direction: row-reverse;
+}
+.sui-pagesection[data-opening] {
+  --_title: clamp(calc(var(--sui-pagesection-title-min) + 4px), 6.2cqi, var(--sui-pagesection-opening-size));
+}
+.sui-pagesection:is([data-tone], :has(> .sui-pagesection-scene)) > .sui-pagesection-inner {
+  padding-inline: var(--_gutter, clamp(16px, 4vw, var(--sui-pagesection-pad-x)));
+}
+.sui-pagesection[data-opening] > .sui-pagesection-scene {
+  margin-top: calc(-1 * clamp(0px, (100cqi - 860px) * 999, min(25cqi, 480px)));
+}
+.sui-pagesection[data-opening]:has(> .sui-pagesection-scene) > .sui-pagesection-inner {
+  position: relative;
+  z-index: 1;
+  --_head: 0 1 max(56%, min(100%, 480px));
+}
+.sui-pagesection[data-opening][data-layout="beside"] {
+  --_title: clamp(calc(var(--sui-pagesection-title-min) + 4px), 5cqi, calc(var(--sui-pagesection-opening-size) * 0.88));
+}
+.sui-pagesection-feature:nth-child(4n + 1), .sui-pagesection-feature:nth-child(4n) {
+  flex: 5 1 min(100%, 610px);
+}
+.sui-pagesection-feature[data-tone="soft"] {
+  background-color: var(--sui-pagesection-soft-bg);
+  box-shadow: none;
+}
+.sui-pagesection-feature[data-tone="band"] {
+  color-scheme: dark;
+  background-color: var(--sui-pagesection-band-bg);
+  color: var(--sui-band-fg);
+  --sui-fg: var(--sui-band-fg);
+  --sui-fg-muted: var(--sui-band-fg-muted);
+  --sui-pagesection-lead-fg: var(--sui-band-fg-muted);
+  --sui-pagesection-feature-bg: color-mix(in oklab, var(--sui-band), white 8%);
+  --sui-card-bg: color-mix(in oklab, var(--sui-band), white 8%);
+  --sui-table-bg: color-mix(in oklab, var(--sui-band), white 8%);
+  --sui-input-bg: color-mix(in oklab, var(--sui-band), white 8%);
+  --sui-textarea-bg: color-mix(in oklab, var(--sui-band), white 8%);
+  --sui-select-bg: color-mix(in oklab, var(--sui-band), white 8%);
+  --sui-card-hover-bg: color-mix(in oklab, var(--sui-band), white 12%);
+  --sui-pagesection-feature-line: rgb(255 255 255 / 0.12);
+  --sui-card-border: rgb(255 255 255 / 0.12);
+  --sui-table-border: rgb(255 255 255 / 0.12);
+  --sui-segmented-track-bg: color-mix(in oklab, var(--sui-band), black 28%);
+  --sui-segmented-selected-bg: var(--sui-pagesection-band-selected);
+  --sui-button-secondary-bg: var(--sui-pagesection-band-button);
+  --sui-badge-neutral-bg: rgb(255 255 255 / 0.12);
+  box-shadow: none;
+}
+.sui-pagesection-feature-media > :is(img, picture, video, svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sui-pagesection[data-tone="soft"] {
+  background-color: var(--sui-pagesection-soft-bg);
+}
+.sui-pagesection[data-tone="band"] {
+  color-scheme: dark;
+  background-color: var(--sui-pagesection-band-bg);
+  color: var(--sui-band-fg);
+  --sui-fg: var(--sui-band-fg);
+  --sui-fg-muted: var(--sui-band-fg-muted);
+  --sui-pagesection-lead-fg: var(--sui-band-fg-muted);
+  --sui-pagesection-feature-bg: color-mix(in oklab, var(--sui-band), white 8%);
+  --sui-card-bg: color-mix(in oklab, var(--sui-band), white 8%);
+  --sui-table-bg: color-mix(in oklab, var(--sui-band), white 8%);
+  --sui-input-bg: color-mix(in oklab, var(--sui-band), white 8%);
+  --sui-textarea-bg: color-mix(in oklab, var(--sui-band), white 8%);
+  --sui-select-bg: color-mix(in oklab, var(--sui-band), white 8%);
+  --sui-card-hover-bg: color-mix(in oklab, var(--sui-band), white 12%);
+  --sui-pagesection-feature-line: rgb(255 255 255 / 0.12);
+  --sui-card-border: rgb(255 255 255 / 0.12);
+  --sui-table-border: rgb(255 255 255 / 0.12);
+  --sui-segmented-track-bg: color-mix(in oklab, var(--sui-band), black 28%);
+  --sui-segmented-selected-bg: var(--sui-pagesection-band-selected);
+  --sui-button-secondary-bg: var(--sui-pagesection-band-button);
+  --sui-badge-neutral-bg: rgb(255 255 255 / 0.12);
+}
 /* sui:consent */
 .sui-consent {
   box-sizing: border-box;
@@ -6461,123 +6678,3 @@
   margin-block: calc(var(--sui-articletext-block-gap) * var(--_fs)) 0;
   padding: 16px 20px;
   overflow-x: auto;
-  border-radius: var(--sui-articletext-media-radius);
-  background-color: var(--sui-articletext-pre-bg);
-  font-family: var(--sui-articletext-code-family);
-  font-size: 14px;
-  line-height: 1.6;
-  tab-size: 2;
-}
-.sui-articletext :where(pre code):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  padding: 0;
-  background-color: transparent;
-  font-size: inherit;
-  overflow-wrap: normal;
-}
-.sui-articletext :where(table):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  display: block;
-  width: fit-content;
-  margin-block: calc(var(--sui-articletext-block-gap) * var(--_fs)) 0;
-  overflow-x: auto;
-  border-collapse: collapse;
-  font-size: max(14px, 0.85em);
-  line-height: 1.5;
-  font-variant-numeric: tabular-nums;
-  background-image: linear-gradient(to right, var(--sui-canvas) 30%, transparent), linear-gradient(to left, var(--sui-canvas) 30%, transparent), linear-gradient(to right, var(--sui-border), transparent), linear-gradient(to left, var(--sui-border), transparent);
-  background-position: left, right, left, right;
-  background-size: 32px 100%, 32px 100%, 8px 100%, 8px 100%;
-  background-attachment: local, local, scroll, scroll;
-  background-repeat: no-repeat;
-}
-.sui-articletext :where(figure table):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(div table):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(section table):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(li table):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  max-width: 100%;
-}
-.sui-articletext :where(th):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(td):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  padding-block: 10px;
-  padding-inline: 0 16px;
-  border-bottom: var(--sui-articletext-line) solid var(--sui-articletext-line-color);
-  text-align: start;
-  vertical-align: top;
-  min-width: 6em;
-}
-.sui-articletext :where(th:last-child):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(td:last-child):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  padding-inline-end: 0;
-}
-.sui-articletext :where(th[align=right]):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(td[align=right]):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  text-align: end;
-}
-.sui-articletext :where(th[align=center]):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(td[align=center]):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  text-align: center;
-}
-.sui-articletext :where(th):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  font-weight: 600;
-}
-.sui-articletext :where(caption):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  padding-block-end: 8px;
-  color: var(--sui-fg-muted);
-  font-size: var(--sui-articletext-caption-size);
-  text-align: start;
-}
-.sui-articletext :where(hr):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  height: 0;
-  margin-block: calc(var(--sui-articletext-heading-above) * var(--_fs)) 0;
-  border: 0;
-  border-top: var(--sui-articletext-line) solid var(--sui-articletext-line-color);
-}
-.sui-articletext :where(mark):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  padding: 0 0.15em;
-  border-radius: 2px;
-  background-color: var(--sui-warning-subtle);
-  color: inherit;
-}
-.sui-articletext :where(small):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  font-size: var(--sui-articletext-caption-size);
-}
-.sui-articletext :where(sup):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(sub):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  font-size: 0.72em;
-  line-height: 0;
-}
-.sui-articletext :where(abbr[title]):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  text-decoration: underline dotted;
-  text-underline-offset: 0.18em;
-}
-.sui-articletext :where(section[data-footnotes]):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(.footnotes):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  margin-block-start: calc(var(--sui-articletext-heading-above) * var(--_fs));
-  padding-top: 16px;
-  border-top: var(--sui-articletext-line) solid var(--sui-articletext-line-color);
-  color: var(--sui-fg-muted);
-  font-size: var(--sui-articletext-caption-size);
-}
-.sui-articletext :where(h2 + *):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(h3 + *):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(h4 + *):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(h5 + *):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(h6 + *):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  margin-block-start: calc(0.65 * var(--_fs));
-}
-.sui-articletext :where(h2 + h3):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(h3 + h4):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  margin-block-start: calc(1.1 * var(--_fs));
-}
-.sui-articletext > :is([class*="sui-"], [data-plain], div) {
-  margin-block-start: calc(var(--sui-articletext-block-gap) * var(--_fs));
-}
-.sui-articletext > :first-child, .sui-articletext :where(blockquote, li, figure, td, th, section) > :first-child {
-  margin-block-start: 0;
-}
-.sui-articletext-title a, .sui-articletext-name a {
-  color: inherit;
-}
-.sui-articletext-cover > :is(img, picture, video), .sui-articletext-cover > picture > img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--sui-articletext-media-radius);
-}
-.sui-articletext-header[data-align="center"] {
-  text-align: center;
-  justify-items: center;
-  margin-inline: auto;
-}
-/* sui:productcard */
-.sui-productcard {
-  box-sizing: border-box;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sui-productcard-gap);

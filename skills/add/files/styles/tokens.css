@@ -124,10 +124,13 @@
   --sui-accent-text: light-dark(oklch(47% 0.085 53), oklch(80% 0.07 53));
   --sui-accent-control: light-dark(oklch(52% 0.1 53), oklch(56% 0.1 53));
   --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-band: oklch(30% 0.062 53);
+  --sui-band-fg: oklch(97% 0.01 53);
+  --sui-band-fg-muted: oklch(84% 0.03 53);
   --sui-focus: light-dark(oklch(47% 0.085 53), oklch(80% 0.07 53));
   --sui-selection: light-dark(oklch(89.5% 0.036 53), oklch(33% 0.042 53));
   --sui-ai-user: light-dark(oklch(95% 0.016 53), oklch(25% 0.025 53));
-  --sui-font-sans: "Switzer", "Switzer-Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sui-font-sans: "Switzer", "Switzer-Variable", "Geist", "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --sui-font-display: "Newsreader", "Newsreader Variable", "Iowan Old Style", ui-serif, Georgia, "Times New Roman", serif;
   --sui-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --sui-text-display-lg-size: 3.75rem;
@@ -279,6 +282,9 @@
   --sui-accent-text: light-dark(oklch(47% 0.17 278), oklch(80% 0.1018 278));
   --sui-accent-control: light-dark(oklch(52% 0.2 278), oklch(54% 0.2 278));
   --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-band: oklch(30% 0.105 278);
+  --sui-band-fg: oklch(97% 0.012 278);
+  --sui-band-fg-muted: oklch(84% 0.04 278);
   --sui-focus: light-dark(oklch(47% 0.17 278), oklch(80% 0.1018 278));
   --sui-selection: light-dark(oklch(89.5% 0.0514 278), oklch(33% 0.084 278));
   --sui-ai-user: light-dark(oklch(95% 0.024 278), oklch(25% 0.05 278));
@@ -434,6 +440,9 @@
   --sui-accent-text: light-dark(oklch(47% 0.0102 270), oklch(80% 0.0084 270));
   --sui-accent-control: light-dark(oklch(24% 0.012 270), oklch(55% 0.012 270));
   --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-band: oklch(30% 0.0074 270);
+  --sui-band-fg: oklch(97% 0.0012 270);
+  --sui-band-fg-muted: oklch(84% 0.0036 270);
   --sui-focus: light-dark(oklch(47% 0.0102 270), oklch(80% 0.0084 270));
   --sui-selection: light-dark(oklch(89.5% 0.0043 270), oklch(33% 0.005 270));
   --sui-ai-user: light-dark(oklch(95% 0.0019 270), oklch(25% 0.003 270));
@@ -559,6 +568,9 @@
   --sui-accent-text: light-dark(oklch(47% 0.17 278), oklch(80% 0.1018 278));
   --sui-accent-control: light-dark(oklch(52% 0.2 278), oklch(54% 0.2 278));
   --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-band: oklch(30% 0.105 278);
+  --sui-band-fg: oklch(97% 0.012 278);
+  --sui-band-fg-muted: oklch(84% 0.04 278);
   --sui-focus: light-dark(oklch(47% 0.17 278), oklch(80% 0.1018 278));
   --sui-selection: light-dark(oklch(89.5% 0.0514 278), oklch(33% 0.084 278));
   --sui-ai-user: light-dark(oklch(95% 0.024 278), oklch(25% 0.05 278));
@@ -587,6 +599,9 @@
   --sui-accent-text: light-dark(oklch(47% 0.1406 252), oklch(80% 0.1038 252));
   --sui-accent-control: light-dark(oklch(53% 0.1586 252), oklch(55% 0.1646 252));
   --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-band: oklch(30% 0.0898 252);
+  --sui-band-fg: oklch(97% 0.012 252);
+  --sui-band-fg-muted: oklch(84% 0.04 252);
   --sui-focus: light-dark(oklch(47% 0.1406 252), oklch(80% 0.1038 252));
   --sui-selection: light-dark(oklch(89.5% 0.0525 252), oklch(33% 0.0798 252));
   --sui-ai-user: light-dark(oklch(95% 0.0245 252), oklch(25% 0.0475 252));
@@ -615,6 +630,9 @@
   --sui-accent-text: light-dark(oklch(47% 0.0817 188), oklch(80% 0.084 188));
   --sui-accent-control: light-dark(oklch(50% 0.087 188), oklch(52% 0.0904 188));
   --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-band: oklch(30% 0.0522 188);
+  --sui-band-fg: light-dark(oklch(97% 0.0087 188), oklch(97% 0.009 188));
+  --sui-band-fg-muted: light-dark(oklch(84% 0.0261 188), oklch(84% 0.0271 188));
   --sui-focus: light-dark(oklch(47% 0.0817 188), oklch(80% 0.084 188));
   --sui-selection: light-dark(oklch(89.5% 0.0432 188), oklch(33% 0.0504 188));
   --sui-ai-user: light-dark(oklch(95% 0.0192 188), oklch(25% 0.03 188));
@@ -643,6 +661,9 @@
   --sui-accent-text: light-dark(oklch(47% 0.1275 150), oklch(80% 0.105 150));
   --sui-accent-control: light-dark(oklch(50% 0.1377 150), oklch(52% 0.1432 150));
   --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-band: oklch(30% 0.0827 150);
+  --sui-band-fg: oklch(97% 0.012 150);
+  --sui-band-fg-muted: oklch(84% 0.04 150);
   --sui-focus: light-dark(oklch(47% 0.1275 150), oklch(80% 0.105 150));
   --sui-selection: light-dark(oklch(89.5% 0.054 150), oklch(33% 0.063 150));
   --sui-ai-user: light-dark(oklch(95% 0.024 150), oklch(25% 0.0375 150));
@@ -671,6 +692,9 @@
   --sui-accent-text: light-dark(oklch(47% 0.0992 75), oklch(80% 0.112 75));
   --sui-accent-control: oklch(56% 0.1181 75);
   --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-band: oklch(30% 0.0633 75);
+  --sui-band-fg: oklch(97% 0.0118 75);
+  --sui-band-fg-muted: oklch(84% 0.0354 75);
   --sui-focus: light-dark(oklch(47% 0.0992 75), oklch(80% 0.112 75));
   --sui-selection: light-dark(oklch(89.5% 0.0576 75), oklch(33% 0.0672 75));
   --sui-ai-user: light-dark(oklch(95% 0.0256 75), oklch(25% 0.04 75));
@@ -699,6 +723,9 @@
   --sui-accent-text: light-dark(oklch(47% 0.1418 42), oklch(80% 0.1201 42));
   --sui-accent-control: light-dark(oklch(54% 0.163 42), oklch(55% 0.166 42));
   --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-band: oklch(30% 0.0906 42);
+  --sui-band-fg: oklch(97% 0.012 42);
+  --sui-band-fg-muted: oklch(84% 0.04 42);
   --sui-focus: light-dark(oklch(47% 0.1418 42), oklch(80% 0.1201 42));
   --sui-selection: light-dark(oklch(89.5% 0.0579 42), oklch(33% 0.0798 42));
   --sui-ai-user: light-dark(oklch(95% 0.0263 42), oklch(25% 0.0475 42));
@@ -727,6 +754,9 @@
   --sui-accent-text: light-dark(oklch(47% 0.085 53), oklch(80% 0.07 53));
   --sui-accent-control: light-dark(oklch(52% 0.1 53), oklch(56% 0.1 53));
   --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-band: oklch(30% 0.062 53);
+  --sui-band-fg: oklch(97% 0.01 53);
+  --sui-band-fg-muted: oklch(84% 0.03 53);
   --sui-focus: light-dark(oklch(47% 0.085 53), oklch(80% 0.07 53));
   --sui-selection: light-dark(oklch(89.5% 0.036 53), oklch(33% 0.042 53));
   --sui-ai-user: light-dark(oklch(95% 0.016 53), oklch(25% 0.025 53));
@@ -755,6 +785,9 @@
   --sui-accent-text: light-dark(oklch(47% 0.17 10), oklch(80% 0.1176 10));
   --sui-accent-control: light-dark(oklch(53% 0.2 10), oklch(55% 0.2 10));
   --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-band: oklch(30% 0.105 10);
+  --sui-band-fg: oklch(97% 0.012 10);
+  --sui-band-fg-muted: oklch(84% 0.04 10);
   --sui-focus: light-dark(oklch(47% 0.17 10), oklch(80% 0.1176 10));
   --sui-selection: light-dark(oklch(89.5% 0.0561 10), oklch(33% 0.084 10));
   --sui-ai-user: light-dark(oklch(95% 0.0254 10), oklch(25% 0.05 10));
@@ -783,6 +816,9 @@
   --sui-accent-text: light-dark(oklch(47% 0.1445 322), oklch(80% 0.119 322));
   --sui-accent-control: light-dark(oklch(50% 0.17 322), oklch(80% 0.119 322));
   --sui-accent-control-fg: light-dark(oklch(100% 0 0), oklch(20% 0.035 322));
+  --sui-band: oklch(30% 0.105 322);
+  --sui-band-fg: oklch(97% 0.012 322);
+  --sui-band-fg-muted: oklch(84% 0.04 322);
   --sui-focus: light-dark(oklch(47% 0.1445 322), oklch(80% 0.119 322));
   --sui-selection: light-dark(oklch(89.5% 0.0612 322), oklch(33% 0.0714 322));
   --sui-ai-user: light-dark(oklch(95% 0.0272 322), oklch(25% 0.0425 322));
@@ -811,6 +847,9 @@
   --sui-accent-text: light-dark(oklch(47% 0.0102 270), oklch(80% 0.0084 270));
   --sui-accent-control: light-dark(oklch(24% 0.012 270), oklch(55% 0.012 270));
   --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-band: oklch(30% 0.0074 270);
+  --sui-band-fg: oklch(97% 0.0012 270);
+  --sui-band-fg-muted: oklch(84% 0.0036 270);
   --sui-focus: light-dark(oklch(47% 0.0102 270), oklch(80% 0.0084 270));
   --sui-selection: light-dark(oklch(89.5% 0.0043 270), oklch(33% 0.005 270));
   --sui-ai-user: light-dark(oklch(95% 0.0019 270), oklch(25% 0.003 270));
@@ -818,7 +857,7 @@
 
 /* Another influence sets the fonts to its own. Sansa inside one takes these back. */
 :where([data-influence]:not([data-influence="sansa"]) [data-influence="sansa"]) {
-  --sui-font-sans: "Switzer", "Switzer-Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sui-font-sans: "Switzer", "Switzer-Variable", "Geist", "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --sui-font-display: "Newsreader", "Newsreader Variable", "Iowan Old Style", ui-serif, Georgia, "Times New Roman", serif;
   --sui-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --sui-text-display-lg-family: var(--sui-font-display);

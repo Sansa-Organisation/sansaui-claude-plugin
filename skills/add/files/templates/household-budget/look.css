@@ -53,6 +53,9 @@
   --sui-accent-text: light-dark(oklch(47% 0.1168 126.32), oklch(80% 0.0962 126.32));
   --sui-accent-control: light-dark(oklch(55% 0.1374 126.32), oklch(54.9% 0.1374 126.32));
   --sui-accent-control-fg: oklch(100% 0 0);
+  --sui-band: oklch(30% 0.0767 126.32);
+  --sui-band-fg: oklch(97% 0.012 126.32);
+  --sui-band-fg-muted: oklch(84% 0.04 126.32);
   --sui-focus: light-dark(oklch(47% 0.1168 126.32), oklch(80% 0.0962 126.32));
   --sui-selection: light-dark(oklch(89.5% 0.0495 126.32), oklch(33% 0.0577 126.32));
   --sui-ai-user: light-dark(oklch(95% 0.022 126.32), oklch(25% 0.0343 126.32));

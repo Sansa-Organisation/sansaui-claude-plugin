@@ -269,7 +269,8 @@ var grove = {
     dark: { bg: 1, bgSubtle: 2, surface: 1, surfaceRaised: 2, surfaceSunken: 0, control: 2, controlHover: 3, controlActive: 4 }
   },
   fonts: {
-    sans: `"Switzer", "Switzer-Variable", ${systemSans}`,
+    // Geist stands in where Switzer's host is blocked, as it is for a page made in a chat.
+    sans: `"Switzer", "Switzer-Variable", "Geist", "Geist Variable", ${systemSans}`,
     display: `"Newsreader", "Newsreader Variable", "Iowan Old Style", ${systemSerif}`,
     mono: `"IBM Plex Mono", ${systemMono}`
   },
@@ -535,6 +536,7 @@ var personalityTokens = [
   { name: "border-strong", group: "border", scope: "personality", description: "Edges that must stand out: hovered inputs, selected cards, unchecked checkboxes.", resolve: (c) => step(c.gray, 8) }
 ];
 var referenceSurface = { light: oklch(0.958, 0, 0), dark: oklch(0.24, 0, 0) };
+var bandFill = (accent) => toGamut(oklch(0.3, Math.min(accent.c * 0.62, 0.105), accent.h));
 var accentTokens = [
   { name: "accent", group: "accent", scope: "accent", description: "Solid brand fill: the primary button, the one most important action on a view.", resolve: (c) => step(c.scale, 9) },
   { name: "accent-hover", group: "accent", scope: "accent", description: "Hover state of `accent` fills.", resolve: (c) => step(c.scale, 10) },
@@ -560,6 +562,9 @@ var accentTokens = [
       return onSolid(fill, fill);
     }
   },
+  { name: "band", group: "accent", scope: "accent", description: "A deep fill for a full-width section of a website, the same in light and dark. Text on it is `band-fg`.", resolve: (c) => bandFill(step(c.scale, 9)) },
+  { name: "band-fg", group: "accent", scope: "accent", description: "Text and icons on `band`. Clears 7:1.", resolve: (c) => toGamut(oklch(0.97, Math.min(step(c.scale, 9).c * 0.1, 0.012), step(c.scale, 9).h)) },
+  { name: "band-fg-muted", group: "accent", scope: "accent", description: "Secondary text on `band`. Clears 4.5:1.", resolve: (c) => toGamut(oklch(0.84, Math.min(step(c.scale, 9).c * 0.3, 0.04), step(c.scale, 9).h)) },
   { name: "focus", group: "accent", scope: "accent", description: "Keyboard focus outline. Clears 3:1 on every surface. Use with `outline`, never only a color change.", resolve: (c) => step(c.scale, 11) },
   { name: "selection", group: "accent", scope: "accent", description: "Text selection highlight (`::selection`).", resolve: (c) => step(c.scale, 5) },
   { name: "ai-user", group: "ai", scope: "accent", description: "Background of the person's own messages in a conversation.", resolve: (c) => step(c.scale, 3) }
@@ -612,6 +617,8 @@ var contrastRules = [
   { fg: "fg-subtle", on: ["canvas", "canvas-subtle", "surface", "surface-raised", "surface-sunken", "control"], min: 4.5 },
   { fg: "fg-inverse", on: ["fg"], min: 7 },
   { fg: "accent-fg", on: ["accent", "accent-hover"], min: 4.5 },
+  { fg: "band-fg", on: ["band"], min: 7 },
+  { fg: "band-fg-muted", on: ["band"], min: 4.5 },
   { fg: "accent-text", on: ["canvas", "canvas-subtle", "surface", "surface-raised", "accent-subtle"], min: 4.5 },
   { fg: "accent-control", on: ["canvas", "canvas-subtle", "surface", "surface-raised", "control"], min: 3 },
   { fg: "accent-control-fg", on: ["accent-control"], min: 3 },

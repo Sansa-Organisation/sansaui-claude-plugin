@@ -44,6 +44,9 @@
   --color-accent-text: var(--sui-accent-text);
   --color-accent-control: var(--sui-accent-control);
   --color-accent-control-fg: var(--sui-accent-control-fg);
+  --color-band: var(--sui-band);
+  --color-band-fg: var(--sui-band-fg);
+  --color-band-fg-muted: var(--sui-band-fg-muted);
   --color-focus: var(--sui-focus);
   --color-selection: var(--sui-selection);
   --color-ai-user: var(--sui-ai-user);
