@@ -1,3 +1,5 @@
+  --sui-moments-panel-line: var(--sui-card-border);
+  --sui-moments-panel-line-width: var(--sui-card-border-width);
   --sui-moments-panel-radius: var(--sui-card-radius);
   --sui-moments-panel-shadow: var(--sui-card-shadow);
   --sui-moments-well-bg: var(--sui-canvas-subtle);

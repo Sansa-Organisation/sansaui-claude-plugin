@@ -9,6 +9,15 @@ const listen = (on: () => void) => {
 /** The address of a page: to("pricing") is "#/pricing", to("post", "retries") is "#/post/retries". */
 export const to = (view: string, item?: string) => `#/${view}${item ? `/${item}` : ""}`;
 
+/** A name out of an address, where the browser writes "é" as "%C3%A9". */
+const plain = (part: string | undefined) => {
+  try {
+    return part && decodeURIComponent(part);
+  } catch {
+    return part;
+  }
+};
+
 /**
  * Several pages in one template, kept in the address after the #, so links, Back and reload all work without a router.
  * The first name is the home page. A plain "#features" link belongs to the home page and scrolls to that section.
@@ -16,7 +25,7 @@ export const to = (view: string, item?: string) => `#/${view}${item ? `/${item}`
  */
 export function useView<const V extends readonly string[]>(views: V): { view: V[number]; item?: string } {
   const hash = useSyncExternalStore(listen, () => window.location.hash, () => "");
-  const [, name, item] = /^#\/([\w-]+)(?:\/([\w-]+))?$/.exec(hash) ?? [];
+  const [, name, item] = (/^#\/([^/]+)(?:\/([^/]+))?$/.exec(hash) ?? []).map(plain);
   const view: V[number] = name && views.includes(name) ? name : views[0]!;
   useEffect(() => {
     if (!hash || hash === "#main") return;

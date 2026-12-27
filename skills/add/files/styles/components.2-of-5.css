@@ -1,3 +1,17 @@
+.sui-usagemeter-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.sui-usagemeter-swatch {
+  width: var(--sui-usagemeter-swatch-size);
+  height: var(--sui-usagemeter-swatch-size);
+  flex-shrink: 0;
+  border-radius: var(--sui-usagemeter-swatch-radius);
+  background-color: var(--_c);
+}
+.sui-usagemeter-marker-key {
   width: max(2px, var(--sui-usagemeter-marker-width));
   height: 12px;
   flex-shrink: 0;
@@ -2808,6 +2822,13 @@
   --sui-card-font-size: var(--sui-pagesection-card-text-size);
   --sui-card-desc-size: var(--sui-pagesection-card-text-size);
   --sui-card-title-size: var(--sui-pagesection-card-title-size);
+  --sui-button-font-size-lg: 16px;
+  --sui-checkbox-font-size: 16px;
+  --sui-radio-font-size: 16px;
+  --sui-field-label-size: 14px;
+  --sui-field-hint-size: 14px;
+  --sui-timeline-body-size: var(--sui-pagesection-card-text-size);
+  --sui-timeline-time-size: 14px;
 }
 .sui-pagesection-inner {
   display: flex;
@@ -2857,7 +2878,7 @@
   margin: 16px 0 0;
   max-width: var(--sui-pagesection-lead-width);
   color: var(--sui-pagesection-lead-fg);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
 }
 .sui-pagesection-media {
@@ -2957,6 +2978,9 @@
   background-color: var(--sui-pagesection-soft-bg);
   box-shadow: none;
 }
+.sui-pagesection[data-tone="soft"] .sui-pagesection-feature[data-tone="soft"] {
+  background-color: var(--sui-pagesection-soft-feature-bg);
+}
 .sui-pagesection-feature[data-tone="band"] {
   color-scheme: dark;
   background-color: var(--sui-pagesection-band-bg);
@@ -2978,6 +3002,9 @@
   --sui-segmented-selected-bg: var(--sui-pagesection-band-selected);
   --sui-button-secondary-bg: var(--sui-pagesection-band-button);
   --sui-badge-neutral-bg: rgb(255 255 255 / 0.12);
+  --sui-slider-track-bg: rgb(255 255 255 / 0.3);
+  --sui-checkbox-border: rgb(255 255 255 / 0.56);
+  --sui-radio-border: rgb(255 255 255 / 0.56);
   box-shadow: none;
 }
 .sui-pagesection-feature-media > :is(img, picture, video, svg) {
@@ -3009,6 +3036,82 @@
   --sui-segmented-selected-bg: var(--sui-pagesection-band-selected);
   --sui-button-secondary-bg: var(--sui-pagesection-band-button);
   --sui-badge-neutral-bg: rgb(255 255 255 / 0.12);
+  --sui-slider-track-bg: rgb(255 255 255 / 0.3);
+  --sui-checkbox-border: rgb(255 255 255 / 0.56);
+  --sui-radio-border: rgb(255 255 255 / 0.56);
+}
+.sui-pagesection[data-tone="accent"] {
+  color-scheme: dark;
+  background-color: var(--sui-accent);
+  color: var(--sui-accent-fg);
+  --sui-fg: var(--sui-accent-fg);
+  --sui-fg-muted: var(--sui-accent-fg);
+  --sui-pagesection-lead-fg: var(--sui-accent-fg);
+  --sui-pagesection-feature-bg: color-mix(in oklab, var(--sui-accent), black 24%);
+  --sui-card-bg: color-mix(in oklab, var(--sui-accent), black 24%);
+  --sui-table-bg: color-mix(in oklab, var(--sui-accent), black 24%);
+  --sui-input-bg: color-mix(in oklab, var(--sui-accent), black 24%);
+  --sui-card-hover-bg: color-mix(in oklab, var(--sui-accent), black 32%);
+  --sui-pagesection-feature-line: rgb(255 255 255 / 0.2);
+  --sui-card-border: rgb(255 255 255 / 0.2);
+  --sui-table-border: rgb(255 255 255 / 0.2);
+  --sui-segmented-track-bg: color-mix(in oklab, var(--sui-accent), black 36%);
+  --sui-badge-neutral-bg: rgb(0 0 0 / 0.24);
+  --sui-button-primary-bg: var(--sui-accent-fg);
+  --sui-segmented-selected-bg: var(--sui-accent-fg);
+  --sui-slider-range-bg: var(--sui-accent-fg);
+  --sui-checkbox-checked-bg: var(--sui-accent-fg);
+  --sui-radio-checked-bg: var(--sui-accent-fg);
+  --sui-switch-track-on: var(--sui-accent-fg);
+  --sui-switch-track-on-hover: var(--sui-accent-fg);
+  --sui-button-primary-bg-hover: color-mix(in oklab, var(--sui-accent-fg), var(--sui-accent) 12%);
+  --sui-button-primary-bg-press: color-mix(in oklab, var(--sui-accent-fg), var(--sui-accent) 12%);
+  --sui-checkbox-checked-bg-hover: color-mix(in oklab, var(--sui-accent-fg), var(--sui-accent) 12%);
+  --sui-button-primary-fg: color-mix(in oklab, var(--sui-accent), black 24%);
+  --sui-button-primary-fg-hover: color-mix(in oklab, var(--sui-accent), black 24%);
+  --sui-button-primary-fg-press: color-mix(in oklab, var(--sui-accent), black 24%);
+  --sui-segmented-selected-fg: color-mix(in oklab, var(--sui-accent), black 24%);
+  --sui-checkbox-check-color: color-mix(in oklab, var(--sui-accent), black 24%);
+  --sui-radio-dot-color: color-mix(in oklab, var(--sui-accent), black 24%);
+  --sui-switch-thumb-on-color: color-mix(in oklab, var(--sui-accent), black 24%);
+  --sui-button-secondary-bg: color-mix(in oklab, var(--sui-accent), black 24%);
+  --sui-button-secondary-bg-hover: color-mix(in oklab, var(--sui-accent), black 24%);
+  --sui-button-secondary-bg-press: color-mix(in oklab, var(--sui-accent), black 24%);
+  --sui-button-secondary-fg: var(--sui-accent-fg);
+  --sui-button-secondary-fg-hover: var(--sui-accent-fg);
+  --sui-button-secondary-fg-press: var(--sui-accent-fg);
+  --sui-button-ghost-fg: var(--sui-accent-fg);
+  --sui-button-ghost-fg-hover: var(--sui-accent-fg);
+  --sui-button-ghost-fg-press: var(--sui-accent-fg);
+  --sui-button-ghost-bg-hover: rgb(0 0 0 / 0.2);
+  --sui-button-ghost-bg-press: rgb(0 0 0 / 0.2);
+  --sui-slider-track-bg: rgb(255 255 255 / 0.36);
+  --sui-checkbox-border: rgb(255 255 255 / 0.8);
+  --sui-radio-border: rgb(255 255 255 / 0.8);
+  --sui-checkbox-border-hover: rgb(255 255 255 / 0.8);
+  --sui-radio-border-hover: rgb(255 255 255 / 0.8);
+  --sui-link-inline-decoration: underline;
+  --sui-link-standalone-decoration: underline;
+  --sui-segmented-item-fg: var(--sui-accent-fg);
+  --sui-segmented-hover-fg: var(--sui-accent-fg);
+  --sui-link-color: var(--sui-accent-fg);
+  --sui-link-color-hover: var(--sui-accent-fg);
+  --sui-link-color-press: var(--sui-accent-fg);
+  --sui-link-color-visited: var(--sui-accent-fg);
+  --sui-input-border-focus: var(--sui-accent-fg);
+  --sui-field-label-fg: var(--sui-accent-fg);
+  --sui-field-hint-fg: var(--sui-accent-fg);
+  --sui-field-invalid: var(--sui-accent-fg);
+  --sui-checkbox-label-fg: var(--sui-accent-fg);
+  --sui-radio-label-fg: var(--sui-accent-fg);
+  --sui-button-focus-color: var(--sui-accent-fg);
+  --sui-link-focus-color: var(--sui-accent-fg);
+  --sui-segmented-focus-color: var(--sui-accent-fg);
+  --sui-slider-focus-color: var(--sui-accent-fg);
+  --sui-checkbox-focus-color: var(--sui-accent-fg);
+  --sui-radio-focus-color: var(--sui-accent-fg);
+  --sui-switch-focus-color: var(--sui-accent-fg);
+  --sui-table-focus-color: var(--sui-accent-fg);
 }
 /* sui:consent */
 .sui-consent {
@@ -6139,6 +6242,7 @@
   font-family: var(--sui-sitefooter-brand-family);
   font-size: var(--sui-sitefooter-brand-size);
   font-weight: var(--sui-sitefooter-brand-weight);
+  font-synthesis-weight: none;
   line-height: 1.3;
 }
 .sui-sitefooter-text {
@@ -6614,69 +6718,3 @@
 }
 .sui-articletext :where(li:has(> input[type=checkbox])):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
   list-style: none;
-  margin-inline-start: -1.5em;
-}
-.sui-articletext :where(li > input[type=checkbox]):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  margin: 0;
-  margin-inline-end: 0.6em;
-  width: 1em;
-  height: 1em;
-  vertical-align: -0.12em;
-  accent-color: var(--sui-accent);
-}
-.sui-articletext :where(dt):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  font-weight: 600;
-  margin-block: 1em 0;
-}
-.sui-articletext :where(dd):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  margin: 0.2em 0 0;
-  color: var(--sui-fg-muted);
-}
-.sui-articletext :where(blockquote):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  margin-block: calc(var(--sui-articletext-block-gap) * var(--_fs)) 0;
-  padding-inline-start: var(--sui-articletext-quote-pad);
-  border-inline-start: var(--sui-articletext-quote-line) solid var(--sui-articletext-quote-line-color);
-  color: var(--sui-articletext-quote-fg);
-  font-family: var(--sui-articletext-quote-family);
-  font-size: calc(var(--sui-articletext-quote-size) * 1em);
-  font-style: var(--sui-articletext-quote-style);
-  font-weight: var(--sui-articletext-quote-weight);
-  line-height: 1.4;
-}
-.sui-articletext :where(blockquote > p):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  margin-block: 0.6em 0;
-}
-.sui-articletext :where(blockquote > footer):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(blockquote > cite):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(blockquote + figcaption):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  display: block;
-  margin-block-start: 12px;
-  color: var(--sui-fg-muted);
-  font-family: var(--sui-articletext-font-family);
-  font-size: max(var(--sui-articletext-caption-size), 14px);
-  font-style: normal;
-  font-weight: 400;
-}
-.sui-articletext :where(figure):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  margin-block: calc(var(--sui-articletext-block-gap) * var(--_fs)) 0;
-}
-.sui-articletext :where(img):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(video):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(svg):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(iframe):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  max-width: 100%;
-}
-.sui-articletext :where(img):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(video):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  height: auto;
-  border-radius: var(--sui-articletext-media-radius);
-}
-.sui-articletext :where(figure > img):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(figure > video):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(figure > picture):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(figure > picture > img):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(figure > a > img):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  display: block;
-  width: 100%;
-}
-.sui-articletext :where(figcaption):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  margin-block-start: 12px;
-  color: var(--sui-fg-muted);
-  font-size: var(--sui-articletext-caption-size);
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-.sui-articletext :where(figure > blockquote):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {
-  margin-block: 0;
-}
-.sui-articletext :where(code):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(kbd):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)), .sui-articletext :where(samp):not(:where([class*="sui-"], [data-plain], .sui-articletext [class*="sui-"] *, .sui-articletext [data-plain] *)) {

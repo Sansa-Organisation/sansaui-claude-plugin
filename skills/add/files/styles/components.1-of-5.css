@@ -76,6 +76,9 @@
   padding-inline: 0px;
   justify-content: center;
 }
+.sui-button[data-variant="ghost"]:not(.sui-button-square) {
+  padding-inline-end: var(--_px);
+}
 .sui-button:is([data-variant="primary"], :not([data-variant])) {
   --_bg: var(--sui-button-primary-bg);
   --_bgh: var(--sui-button-primary-bg-hover);
@@ -429,6 +432,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sui-checkbox-label-gap);
+  min-height: var(--sui-row-min, 0px);
   font-family: var(--sui-checkbox-font-family);
   font-size: var(--sui-checkbox-font-size);
   color: var(--sui-checkbox-label-fg);
@@ -1071,6 +1075,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sui-radio-label-gap);
+  min-height: var(--sui-row-min, 0px);
   font-family: var(--sui-radio-font-family);
   font-size: var(--sui-radio-font-size);
   color: var(--sui-radio-label-fg);
@@ -3695,6 +3700,7 @@
   max-width: 100%;
   min-width: 0;
   width: var(--sui-segmented-width);
+  height: fit-content;
   padding: var(--sui-segmented-track-pad);
   border: var(--sui-segmented-track-border-width) solid var(--sui-segmented-track-border);
   border-radius: min(var(--sui-segmented-track-radius), calc(var(--sui-segmented-height) / 2 + var(--sui-segmented-track-pad) + var(--sui-segmented-track-border-width)));
@@ -5044,6 +5050,11 @@
   box-shadow: inset 0 0 0 1px var(--sui-pagination-current-border), var(--sui-pagination-current-shadow);
   cursor: default;
 }
+.sui-pagination-page::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((var(--sui-pagination-size) - var(--sui-hit-min, 0px)) / 2)) 0;
+}
 .sui-pagination-page[data-active]::after {
   content: "";
   position: absolute;
@@ -5631,7 +5642,7 @@
 }
 .sui-ruler-label {
   position: absolute;
-  top: calc(var(--sui-ruler-major-height) + 4px);
+  top: calc(max(var(--sui-ruler-major-height), var(--sui-ruler-needle-height)) + 4px);
   transform: translateX(calc(var(--sui-dir, 1) * -50%));
   font-size: var(--sui-ruler-label-size);
   line-height: 1;
@@ -6405,17 +6416,3 @@
   padding: 0;
   list-style: none;
 }
-.sui-usagemeter-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-}
-.sui-usagemeter-swatch {
-  width: var(--sui-usagemeter-swatch-size);
-  height: var(--sui-usagemeter-swatch-size);
-  flex-shrink: 0;
-  border-radius: var(--sui-usagemeter-swatch-radius);
-  background-color: var(--_c);
-}
-.sui-usagemeter-marker-key {

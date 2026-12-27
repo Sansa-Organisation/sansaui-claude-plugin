@@ -1,3 +1,4 @@
+  --sui-font-display: "IBM Plex Sans", "IBM Plex Sans Variable", system-ui, -apple-system, sans-serif;
   --sui-text-display-lg-family: var(--sui-font-display);
   --sui-text-display-md-family: var(--sui-font-display);
   --sui-text-display-sm-family: var(--sui-font-display);

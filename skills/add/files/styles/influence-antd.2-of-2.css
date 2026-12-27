@@ -1,3 +1,6 @@
+  --sui-explorer-pill-radius: 8px;
+  --sui-explorer-pill-open-radius: 8px;
+  --sui-explorer-pill-line: var(--sui-border-strong);
   --sui-explorer-pill-shadow: var(--sui-base-popup-shadow);
   --sui-explorer-font-family: var(--sui-base-font-family);
   --sui-explorer-motion: var(--sui-chart-hover-motion);

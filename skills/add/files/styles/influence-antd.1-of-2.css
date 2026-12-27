@@ -424,9 +424,9 @@
   --sui-slider-thumb-radius: 50%;
   --sui-slider-thumb-border-width: 2px;
   --sui-slider-track-bg: color-mix(in oklch, var(--sui-fg) 12%, transparent);
-  --sui-slider-range-bg: color-mix(in oklch, var(--sui-accent-control) 45%, var(--sui-surface));
+  --sui-slider-range-bg: color-mix(in oklab, var(--sui-accent-control) 45%, var(--sui-surface));
   --sui-slider-thumb-bg: var(--sui-surface);
-  --sui-slider-thumb-border: light-dark(color-mix(in oklch, var(--sui-accent-control) 45%, var(--sui-surface)), var(--sui-accent-control));
+  --sui-slider-thumb-border: light-dark(color-mix(in oklab, var(--sui-accent-control) 45%, var(--sui-surface)), var(--sui-accent-control));
   --sui-slider-thumb-shadow: 0 0 #0000;
   --sui-slider-halo: 0px;
   --sui-slider-halo-color: transparent;
@@ -1383,7 +1383,7 @@
   --sui-ruler-label-size: 12px;
   --sui-ruler-label-fg: var(--sui-fg-muted);
   --sui-ruler-needle-width: 2px;
-  --sui-ruler-needle-height: 36px;
+  --sui-ruler-needle-height: 30px;
   --sui-ruler-needle-radius: 1px;
   --sui-ruler-needle-color: var(--sui-accent-control);
   --sui-ruler-fade: 48px;
@@ -2031,6 +2031,7 @@
   --sui-pagesection-band-bg: var(--sui-band);
   --sui-pagesection-band-button: color-mix(in oklab, var(--sui-band), white 14%);
   --sui-pagesection-band-selected: color-mix(in oklab, var(--sui-band), white 20%);
+  --sui-pagesection-soft-feature-bg: color-mix(in oklab, var(--sui-accent) 12%, var(--sui-accent-subtle));
   --sui-pagesection-feature-bg: var(--sui-surface-raised);
   --sui-pagesection-feature-line: var(--sui-border-subtle);
   --sui-consent-width: 960px;
@@ -2280,7 +2281,7 @@
   --sui-imagecompare-handle-border: var(--sui-slider-thumb-border);
   --sui-imagecompare-handle-border-width: 2px;
   --sui-imagecompare-handle-shadow: var(--sui-slider-thumb-shadow);
-  --sui-imagecompare-grip-fg: color-mix(in oklch, var(--sui-accent-control) 45%, var(--sui-fg));
+  --sui-imagecompare-grip-fg: color-mix(in oklab, var(--sui-accent-control) 45%, var(--sui-fg));
   --sui-imagecompare-label-bg: color-mix(in oklch, var(--sui-surface) 85%, transparent);
   --sui-imagecompare-label-fg: var(--sui-fg);
   --sui-imagecompare-label-radius: 4px;
@@ -4185,7 +4186,7 @@
   --sui-blockplanning-bar-bg: var(--sui-data-1);
   --sui-blockplanning-late-bg: var(--sui-danger);
   --sui-blockplanning-track-radius: 6px;
-  --sui-blockplanning-work-bg: color-mix(in oklch, var(--sui-success) 26%, var(--sui-surface));
+  --sui-blockplanning-work-bg: color-mix(in oklab, var(--sui-success) 26%, var(--sui-surface));
   --sui-blockplanning-night-bg: color-mix(in oklch, var(--sui-fg) 24%, var(--sui-surface));
   --sui-blockplanning-busy-bg: var(--sui-fg-muted);
   --sui-blockplanning-busy-radius: 2px;
@@ -4232,6 +4233,3 @@
   --sui-explorer-dial-hand: 2px;
   --sui-explorer-dial-knob: 23px;
   --sui-explorer-pill-height: 48px;
-  --sui-explorer-pill-radius: 8px;
-  --sui-explorer-pill-open-radius: 8px;
-  --sui-explorer-pill-line: var(--sui-border-strong);

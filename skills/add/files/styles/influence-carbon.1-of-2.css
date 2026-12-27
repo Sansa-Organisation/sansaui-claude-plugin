@@ -1383,7 +1383,7 @@
   --sui-ruler-label-size: 12px;
   --sui-ruler-label-fg: var(--sui-fg-muted);
   --sui-ruler-needle-width: 2px;
-  --sui-ruler-needle-height: 36px;
+  --sui-ruler-needle-height: 30px;
   --sui-ruler-needle-radius: 0px;
   --sui-ruler-needle-color: var(--sui-fg);
   --sui-ruler-fade: 48px;
@@ -2031,6 +2031,7 @@
   --sui-pagesection-band-bg: var(--sui-band);
   --sui-pagesection-band-button: color-mix(in oklch, var(--sui-fg), var(--sui-canvas) 14%);
   --sui-pagesection-band-selected: var(--sui-fg);
+  --sui-pagesection-soft-feature-bg: color-mix(in oklab, var(--sui-accent) 12%, var(--sui-accent-subtle));
   --sui-pagesection-feature-bg: var(--sui-control);
   --sui-pagesection-feature-line: transparent;
   --sui-consent-width: 960px;
@@ -4185,7 +4186,7 @@
   --sui-blockplanning-bar-bg: var(--sui-data-1);
   --sui-blockplanning-late-bg: var(--sui-danger);
   --sui-blockplanning-track-radius: 0px;
-  --sui-blockplanning-work-bg: color-mix(in oklch, var(--sui-success) 26%, var(--sui-surface));
+  --sui-blockplanning-work-bg: color-mix(in oklab, var(--sui-success) 26%, var(--sui-surface));
   --sui-blockplanning-night-bg: color-mix(in oklch, var(--sui-fg) 24%, var(--sui-surface));
   --sui-blockplanning-busy-bg: var(--sui-fg-muted);
   --sui-blockplanning-busy-radius: 0px;
@@ -4397,4 +4398,3 @@
 }
 :where(:root:has([data-influence]:not([data-influence="carbon"], [data-influence="carbon"] *)) [data-influence="carbon"], [data-influence]:not([data-influence="carbon"]) [data-influence="carbon"]) {
   --sui-font-sans: "IBM Plex Sans", "IBM Plex Sans Variable", system-ui, -apple-system, sans-serif;
-  --sui-font-display: "IBM Plex Sans", "IBM Plex Sans Variable", system-ui, -apple-system, sans-serif;

@@ -14,8 +14,8 @@ export interface PageSectionProps {
   note?: ReactNode;
   /** Makes this the first screen of the page: a larger title, and an h1. */
   opening?: boolean;
-  /** "plain" has the page's own color, "soft" a tint of the accent, and "band" the palette's deep color with light text. Default "plain". */
-  tone?: "plain" | "soft" | "band";
+  /** "plain" has the page's own color, "soft" a tint of the accent, "band" the palette's deep color with light text, and "accent" the accent itself with light text. Default "plain". */
+  tone?: "plain" | "soft" | "band" | "accent";
   /** A picture, a chart or a working piece of the product. */
   media?: ReactNode;
   /** Whether the media stands under the text or next to it. Default "beside" with media, else "below". */

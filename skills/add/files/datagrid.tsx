@@ -95,7 +95,9 @@ export function DataGrid<T>({
     if (!sort || !col) return source;
     return sortRows(source, col.sortValue ?? ((r: T) => (r as Record<string, unknown>)[col.key]), sort.direction);
   }, [source, columns, sort]);
-  const [widths, setWidths] = useState<Record<string, number>>(() => Object.fromEntries(columns.map((c) => [c.key, c.width ?? 160])));
+  // Only what someone dragged is kept: a column that comes later, or gets another width, has the one it asks for.
+  const [dragged, setDragged] = useState<Record<string, number>>({});
+  const widths = Object.fromEntries(columns.map((c) => [c.key, dragged[c.key] ?? c.width ?? 160]));
   const [active, setActive] = useState<Pos>({ r: 0, c: 0 });
   const [editing, setEditing] = useState<{ r: number; c: number; text: string } | null>(null);
   const [dragging, setDragging] = useState<string | null>(null);
@@ -232,7 +234,7 @@ export function DataGrid<T>({
   const resize = (key: string, width: number) => {
     const col = columns.find((c) => c.key === key)!;
     const w = Math.round(Math.max(col.minWidth ?? 64, Math.min(800, width)));
-    setWidths((all) => ({ ...all, [key]: w }));
+    setDragged((all) => ({ ...all, [key]: w }));
     return w;
   };
   const drag = useRef<{ key: string; x0: number; w0: number; rtl: boolean } | null>(null);

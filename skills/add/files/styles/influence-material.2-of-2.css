@@ -1,3 +1,5 @@
+  --sui-showpiece-damping: var(--sui-playful-damping);
+  --sui-showpiece-font-family: var(--sui-base-font-family);
   --sui-showpiece-motion: var(--sui-base-motion);
   --sui-showpiece-focus-width: var(--sui-base-focus-width);
   --sui-showpiece-focus-color: var(--sui-base-focus-color);

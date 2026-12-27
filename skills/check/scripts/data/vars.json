@@ -2793,6 +2793,7 @@
 "--sui-pagesection-pad-y",
 "--sui-pagesection-radius",
 "--sui-pagesection-soft-bg",
+"--sui-pagesection-soft-feature-bg",
 "--sui-pagesection-text-size",
 "--sui-pagesection-title-family",
 "--sui-pagesection-title-gap",

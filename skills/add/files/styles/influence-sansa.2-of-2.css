@@ -1,3 +1,5 @@
+  --sui-moments-track-bg: var(--sui-control);
+  --sui-moments-track-line: transparent;
   --sui-moments-track-fg: var(--sui-fg);
   --sui-moments-knob-width: 60px;
   --sui-moments-knob-bg: var(--sui-surface);

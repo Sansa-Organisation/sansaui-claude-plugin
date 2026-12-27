@@ -1,3 +1,4 @@
+  --sui-showpiece-row-selected-bg: var(--sui-scene-row-selected-bg);
   --sui-showpiece-line-color: var(--sui-border-strong);
   --sui-showpiece-line-width: 1px;
   --sui-showpiece-span-row-height: 32px;
@@ -220,7 +221,7 @@
   --sui-ruler-minor-height: 14px;
   --sui-ruler-major-height: 28px;
   --sui-ruler-label-size: 12px;
-  --sui-ruler-needle-height: 40px;
+  --sui-ruler-needle-height: 34px;
   --sui-ruler-value-size: 34px;
   --sui-ruler-value-weight: 700;
   --sui-ruler-unit-size: 17px;
