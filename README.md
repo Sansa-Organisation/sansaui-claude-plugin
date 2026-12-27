@@ -6,7 +6,7 @@ SansaUI is a library of React and CSS interface components in eight design langu
 
 | Part | What it does |
 | --- | --- |
-| **Connector** (`https://sansaui.my/mcp`) | Looks up components, props, examples, palettes and docs. It receives search words, component names and color choices. It has no way to take a file. |
+| **Connector** (`https://sansaui.my/mcp`) | Looks up components, props, examples, palettes and docs. It receives search words, the names of components and icons, and choices of look, such as colors, style and size. It has no way to take a file. |
 | **`add` skill** | Copies SansaUI's free component files from this plugin into your React project. |
 | **`check` skill** | Reads files you name and lists mistakes: props that don't exist, raw colors, missing labels, uneven spacing. |
 
