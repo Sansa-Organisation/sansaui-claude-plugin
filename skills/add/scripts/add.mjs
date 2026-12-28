@@ -2,8 +2,8 @@
 // Source: https://sansaui.my. MIT license.
 
 // src/add.ts
-import { readFileSync as readFileSync8 } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync as existsSync7, readFileSync as readFileSync8 } from "node:fs";
+import { join as join8, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
 // ../cli/src/config.ts
@@ -19,7 +19,7 @@ function readConfig(cwd) {
   return { style: "css", ...raw };
 }
 function writeConfig(cwd, config) {
-  const ordered = { $schema: "https://sansaui.my/schema/sansaui.json", influence: config.influence, ...config.palette ? { palette: config.palette } : {}, style: config.style, componentsDir: config.componentsDir };
+  const ordered = { $schema: "https://sansaui.my/schema/sansaui.json", influence: config.influence, ...config.palette ? { palette: config.palette } : {}, ...config.fonts && Object.keys(config.fonts).length ? { fonts: config.fonts } : {}, style: config.style, componentsDir: config.componentsDir };
   if (config.css) ordered.css = config.css;
   if (config.allStyles) ordered.allStyles = true;
   if (config.registry) ordered.registry = config.registry;
@@ -40,6 +40,7 @@ function entryCss(config, allInfluences = false) {
     config.style === "tailwind" ? `@import "./tailwind.css";` : `@import "./tokens.css";`,
     allInfluences ? `@import "./influences.css";` : `@import "./influence-${config.influence}.css";`,
     ...config.palette ? [`@import "./palette.css";`] : [],
+    ...config.fonts ? [`@import "./fonts.css";`] : [],
     `@import "./components.css";`
   ];
   return lines.join("\n") + "\n";
@@ -1259,15 +1260,16 @@ function lacking(full, now, vars) {
 // ../cli/src/fonts.ts
 var FONTS = {
   sansa: [
-    { name: "Switzer", stylesheet: "https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap" },
-    { name: "Newsreader", package: "@fontsource-variable/newsreader" }
+    { name: "Switzer", job: "text", stylesheet: "https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap" },
+    { name: "Newsreader", job: "headline", package: "@fontsource-variable/newsreader" }
   ],
   material: [{ name: "Roboto Flex", package: "@fontsource-variable/roboto-flex" }],
   carbon: [{ name: "IBM Plex Sans", package: "@fontsource-variable/ibm-plex-sans" }],
   shadcn: [{ name: "Geist", package: "@fontsource-variable/geist" }]
 };
 function fontNote(project, config, bold2) {
-  const wanted = FONTS[config.influence] ?? [];
+  const chosen = config.fonts ?? {};
+  const wanted = (FONTS[config.influence] ?? []).filter((f) => f.job ? !chosen[f.job] : !(chosen.text && chosen.headline));
   if (!wanted.length) return null;
   const own = [...projectFiles(project.cwd)].filter((path) => !path.startsWith(`${project.cwd}/${config.componentsDir}/`)).map((path) => readFileSync6(path, "utf8")).join("\n");
   const missing = wanted.filter((f) => !(f.package && project.installed.has(f.package)) && !new RegExp(f.name.replace(/ /g, "[ _+-]?"), "i").test(own));
@@ -1529,7 +1531,8 @@ async function setup(cwd) {
   const found = flags.css ?? existing?.css ?? project.globalCss;
   const newCss = style === "tailwind" && !found;
   const css = found ?? (newCss ? project.srcDir ? "src/index.css" : "index.css" : void 0);
-  const config = { influence, ...palette ? { palette } : {}, style, componentsDir, ...css ? { css } : {}, ...existing?.registry ? { registry: existing.registry } : {} };
+  const own = existing?.fonts && existsSync7(join8(cwd, componentsDir, "styles/fonts.css")) ? { fonts: existing.fonts } : {};
+  const config = { influence, ...palette ? { palette } : {}, ...own, style, componentsDir, ...css ? { css } : {}, ...existing?.allStyles ? { allStyles: true } : {}, ...existing?.registry ? { registry: existing.registry } : {} };
   if (existing && usesAllInfluences(cwd, existing)) throw new Error("This project has all eight influences installed, to switch at runtime. This plugin carries one at a time: https://sansaui.my/docs/cli changes that setup.");
   const { items, todo, fonts } = await applySetup(registry, project, config, { overwrite: flags.overwrite, newCss });
   packages(project, collectDependencies(items));
