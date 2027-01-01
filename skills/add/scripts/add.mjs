@@ -19,7 +19,7 @@ function readConfig(cwd) {
   return { style: "css", ...raw };
 }
 function writeConfig(cwd, config) {
-  const ordered = { $schema: "https://sansaui.my/schema/sansaui.json", influence: config.influence, ...config.palette ? { palette: config.palette } : {}, ...config.fonts && Object.keys(config.fonts).length ? { fonts: config.fonts } : {}, style: config.style, componentsDir: config.componentsDir };
+  const ordered = { $schema: "https://sansaui.my/schema/sansaui.json", ...config.platform ? { platform: config.platform } : {}, influence: config.influence, ...config.palette ? { palette: config.palette } : {}, ...config.fonts && Object.keys(config.fonts).length ? { fonts: config.fonts } : {}, ...config.platform ? {} : { style: config.style }, componentsDir: config.componentsDir };
   if (config.css) ordered.css = config.css;
   if (config.allStyles) ordered.allStyles = true;
   if (config.registry) ordered.registry = config.registry;
@@ -99,9 +99,130 @@ ${source.slice(charset.length)}`);
   return true;
 }
 
+// ../cli/src/project.ts
+import { existsSync as existsSync3, readFileSync as readFileSync3, writeFileSync as writeFileSync3 } from "node:fs";
+import { join as join3 } from "node:path";
+var VITE_TARGET = 'build: { cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5"] }';
+var NEXT_TARGET = '"browserslist": ["chrome 123", "edge 123", "firefox 120", "safari 17.5"]';
+var VITE_CONFIG = ["vite.config.ts", "vite.config.mts", "vite.config.js", "vite.config.mjs"];
+function readPackageJson(cwd) {
+  const path = join3(cwd, "package.json");
+  if (!existsSync3(path)) return null;
+  return JSON.parse(readFileSync3(path, "utf8"));
+}
+var GLOBAL_CSS = [
+  "app/globals.css",
+  "src/app/globals.css",
+  "styles/globals.css",
+  "src/styles/globals.css",
+  "app/app.css",
+  "src/index.css",
+  "src/styles.css",
+  "src/global.css",
+  "src/styles/global.css",
+  "app/root.css",
+  "src/App.css",
+  "index.css"
+];
+function detectPackageManager(cwd, pkg, userAgent = process.env.npm_config_user_agent ?? "") {
+  return statedPackageManager(cwd, pkg) ?? ["pnpm", "yarn", "bun"].find((pm) => userAgent.startsWith(pm)) ?? "npm";
+}
+function statedPackageManager(cwd, pkg) {
+  const field = pkg?.packageManager?.split("@")[0];
+  if (field === "pnpm" || field === "yarn" || field === "bun" || field === "npm") return field;
+  for (let dir = cwd, i = 0; i < 4; i++, dir = join3(dir, "..")) {
+    if (existsSync3(join3(dir, "pnpm-lock.yaml"))) return "pnpm";
+    if (existsSync3(join3(dir, "bun.lockb")) || existsSync3(join3(dir, "bun.lock"))) return "bun";
+    if (existsSync3(join3(dir, "yarn.lock"))) return "yarn";
+    if (existsSync3(join3(dir, "package-lock.json"))) return "npm";
+  }
+}
+var POSTCSS_CONFIG = ["postcss.config.mjs", "postcss.config.js", "postcss.config.cjs", "postcss.config.ts", "postcss.config.mts", ".postcssrc", ".postcssrc.json", ".postcssrc.js", ".postcssrc.cjs", ".postcssrc.mjs", ".postcssrc.yml", ".postcssrc.yaml"];
+var TAILWIND_PACKAGES = ["tailwindcss@^4", "@tailwindcss/postcss@^4"];
+function postcssConfig(cwd) {
+  const file = POSTCSS_CONFIG.find((f) => existsSync3(join3(cwd, f)));
+  return file ?? (readPackageJson(cwd) && "postcss" in readPackageJson(cwd) ? "package.json" : null);
+}
+function missingBuildTarget(cwd, framework, pkg) {
+  if (framework === "next") {
+    const set = pkg.browserslist !== void 0 || [".browserslistrc", "browserslist"].some((f) => existsSync3(join3(cwd, f)));
+    return set ? null : { file: "package.json", line: NEXT_TARGET };
+  }
+  const file = VITE_CONFIG.find((f) => existsSync3(join3(cwd, f)));
+  return file && !readFileSync3(join3(cwd, file), "utf8").includes("cssTarget") ? { file, line: VITE_TARGET } : null;
+}
+function writeBuildTarget(cwd, target) {
+  const path = join3(cwd, target.file);
+  const source = readFileSync3(path, "utf8");
+  if (target.file === "package.json") {
+    const indent = source.match(/^([ \t]+)"/m)?.[1] ?? "  ";
+    const pkg = JSON.parse(source);
+    writeFileSync3(path, JSON.stringify({ ...pkg, ...JSON.parse(`{${target.line}}`) }, null, indent) + "\n");
+    return true;
+  }
+  const m = source.match(/export default defineConfig\(\{\s*\n([ \t]*)plugins: \[[^\]\n]*\],?[ \t]*\n\}\);?\s*$/);
+  if (!m) return false;
+  const quote = /from '/.test(source) ? target.line.replaceAll('"', "'") : target.line;
+  writeFileSync3(path, source.replace(/(plugins: \[[^\]\n]*\]),?[ \t]*\n(\}\);?\s*)$/, `$1,
+${m[1]}${quote},
+$2`));
+  return true;
+}
+function detectProject(cwd) {
+  const pkg = readPackageJson(cwd);
+  if (!pkg) throw new Error(`No package.json in ${cwd}. Name the project's folder with --project.`);
+  const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+  const has = (name) => name in deps;
+  const any = (...files) => files.some((f) => existsSync3(join3(cwd, f)));
+  let framework = "unknown";
+  if (has("next")) framework = "next";
+  else if (has("@tanstack/react-start")) framework = "tanstack-start";
+  else if (has("@react-router/dev") || has("@remix-run/react")) framework = "react-router";
+  else if (has("astro")) framework = "astro";
+  else if (has("gatsby")) framework = "gatsby";
+  else if (has("vite") || any("vite.config.ts", "vite.config.js", "vite.config.mjs")) framework = "vite";
+  let tailwind = false;
+  const tw = deps.tailwindcss ?? deps["@tailwindcss/vite"] ?? deps["@tailwindcss/postcss"];
+  if (tw) {
+    const major = Number(tw.replace(/^[^\d]*/, "").split(".")[0]);
+    tailwind = has("@tailwindcss/vite") || has("@tailwindcss/postcss") || major >= 4 || tw === "latest" ? "v4" : "v3";
+  }
+  const globalCss = GLOBAL_CSS.find((f) => existsSync3(join3(cwd, f))) ?? null;
+  return {
+    cwd,
+    framework,
+    typescript: any("tsconfig.json") || has("typescript"),
+    tailwind,
+    packageManager: detectPackageManager(cwd, pkg),
+    packageManagerGuessed: !statedPackageManager(cwd, pkg),
+    srcDir: existsSync3(join3(cwd, "src")),
+    globalCss,
+    buildTarget: missingBuildTarget(cwd, framework, pkg),
+    hasReact: has("react"),
+    installed: new Set(Object.keys(deps)),
+    aliasAt: ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"].some((f) => existsSync3(join3(cwd, f)) && readFileSync3(join3(cwd, f), "utf8").includes('"@/*"'))
+  };
+}
+function defaultComponentsDir(project) {
+  return project.srcDir ? "src/components/sansaui" : "components/sansaui";
+}
+function installCommand(pm, packages2, dev = false) {
+  const verb = pm === "npm" ? "install" : "add";
+  const flag = dev ? pm === "npm" ? "--save-dev" : "-D" : [];
+  return [pm, [verb, ...[].concat(flag), ...packages2]];
+}
+
+// ../cli/src/native/app.ts
+function isPhone(cwd) {
+  const config = readConfig(cwd);
+  if (config) return config.platform === "native";
+  const pkg = readPackageJson(cwd), deps = { ...pkg?.dependencies, ...pkg?.devDependencies };
+  return "expo" in deps || "react-native" in deps && !("next" in deps) && !("vite" in deps);
+}
+
 // ../cli/src/palette.ts
-import { mkdirSync as mkdirSync2, writeFileSync as writeFileSync3 } from "node:fs";
-import { dirname as dirname2, join as join3 } from "node:path";
+import { mkdirSync as mkdirSync2, writeFileSync as writeFileSync4 } from "node:fs";
+import { dirname as dirname2, join as join4 } from "node:path";
 
 // ../tokens/src/color.ts
 var oklch = (l, c, h, alpha) => alpha === void 0 ? { l, c, h } : { l, c, h, alpha };
@@ -798,9 +919,9 @@ function paletteFor(choice) {
   return generatePalette(normalHex(choice.brand), { name: choice.name, tint: choice.tint });
 }
 function writePalette(cwd, config, palette) {
-  const path = join3(cwd, config.componentsDir, PALETTE_FILE);
+  const path = join4(cwd, config.componentsDir, PALETTE_FILE);
   mkdirSync2(dirname2(path), { recursive: true });
-  writeFileSync3(path, `/* Written by SansaUI's setup. Run it again to change palettes; edits here are replaced. */
+  writeFileSync4(path, `/* Written by SansaUI's setup. Run it again to change palettes; edits here are replaced. */
 ${paletteCss(palette)}`);
   return path;
 }
@@ -815,119 +936,6 @@ var green = paint(32);
 var yellow = paint(33);
 var say = (line = "") => process.stdout.write(`${line}
 `);
-
-// ../cli/src/project.ts
-import { existsSync as existsSync3, readFileSync as readFileSync3, writeFileSync as writeFileSync4 } from "node:fs";
-import { join as join4 } from "node:path";
-var VITE_TARGET = 'build: { cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5"] }';
-var NEXT_TARGET = '"browserslist": ["chrome 123", "edge 123", "firefox 120", "safari 17.5"]';
-var VITE_CONFIG = ["vite.config.ts", "vite.config.mts", "vite.config.js", "vite.config.mjs"];
-function readPackageJson(cwd) {
-  const path = join4(cwd, "package.json");
-  if (!existsSync3(path)) return null;
-  return JSON.parse(readFileSync3(path, "utf8"));
-}
-var GLOBAL_CSS = [
-  "app/globals.css",
-  "src/app/globals.css",
-  "styles/globals.css",
-  "src/styles/globals.css",
-  "app/app.css",
-  "src/index.css",
-  "src/styles.css",
-  "src/global.css",
-  "src/styles/global.css",
-  "app/root.css",
-  "src/App.css",
-  "index.css"
-];
-function detectPackageManager(cwd, pkg, userAgent = process.env.npm_config_user_agent ?? "") {
-  return statedPackageManager(cwd, pkg) ?? ["pnpm", "yarn", "bun"].find((pm) => userAgent.startsWith(pm)) ?? "npm";
-}
-function statedPackageManager(cwd, pkg) {
-  const field = pkg?.packageManager?.split("@")[0];
-  if (field === "pnpm" || field === "yarn" || field === "bun" || field === "npm") return field;
-  for (let dir = cwd, i = 0; i < 4; i++, dir = join4(dir, "..")) {
-    if (existsSync3(join4(dir, "pnpm-lock.yaml"))) return "pnpm";
-    if (existsSync3(join4(dir, "bun.lockb")) || existsSync3(join4(dir, "bun.lock"))) return "bun";
-    if (existsSync3(join4(dir, "yarn.lock"))) return "yarn";
-    if (existsSync3(join4(dir, "package-lock.json"))) return "npm";
-  }
-}
-var POSTCSS_CONFIG = ["postcss.config.mjs", "postcss.config.js", "postcss.config.cjs", "postcss.config.ts", "postcss.config.mts", ".postcssrc", ".postcssrc.json", ".postcssrc.js", ".postcssrc.cjs", ".postcssrc.mjs", ".postcssrc.yml", ".postcssrc.yaml"];
-var TAILWIND_PACKAGES = ["tailwindcss@^4", "@tailwindcss/postcss@^4"];
-function postcssConfig(cwd) {
-  const file = POSTCSS_CONFIG.find((f) => existsSync3(join4(cwd, f)));
-  return file ?? (readPackageJson(cwd) && "postcss" in readPackageJson(cwd) ? "package.json" : null);
-}
-function missingBuildTarget(cwd, framework, pkg) {
-  if (framework === "next") {
-    const set = pkg.browserslist !== void 0 || [".browserslistrc", "browserslist"].some((f) => existsSync3(join4(cwd, f)));
-    return set ? null : { file: "package.json", line: NEXT_TARGET };
-  }
-  const file = VITE_CONFIG.find((f) => existsSync3(join4(cwd, f)));
-  return file && !readFileSync3(join4(cwd, file), "utf8").includes("cssTarget") ? { file, line: VITE_TARGET } : null;
-}
-function writeBuildTarget(cwd, target) {
-  const path = join4(cwd, target.file);
-  const source = readFileSync3(path, "utf8");
-  if (target.file === "package.json") {
-    const indent = source.match(/^([ \t]+)"/m)?.[1] ?? "  ";
-    const pkg = JSON.parse(source);
-    writeFileSync4(path, JSON.stringify({ ...pkg, ...JSON.parse(`{${target.line}}`) }, null, indent) + "\n");
-    return true;
-  }
-  const m = source.match(/export default defineConfig\(\{\s*\n([ \t]*)plugins: \[[^\]\n]*\],?[ \t]*\n\}\);?\s*$/);
-  if (!m) return false;
-  const quote = /from '/.test(source) ? target.line.replaceAll('"', "'") : target.line;
-  writeFileSync4(path, source.replace(/(plugins: \[[^\]\n]*\]),?[ \t]*\n(\}\);?\s*)$/, `$1,
-${m[1]}${quote},
-$2`));
-  return true;
-}
-function detectProject(cwd) {
-  const pkg = readPackageJson(cwd);
-  if (!pkg) throw new Error(`No package.json in ${cwd}. Name the project's folder with --project.`);
-  const deps = { ...pkg.dependencies, ...pkg.devDependencies };
-  const has = (name) => name in deps;
-  const any = (...files) => files.some((f) => existsSync3(join4(cwd, f)));
-  let framework = "unknown";
-  if (has("next")) framework = "next";
-  else if (has("@tanstack/react-start")) framework = "tanstack-start";
-  else if (has("@react-router/dev") || has("@remix-run/react")) framework = "react-router";
-  else if (has("astro")) framework = "astro";
-  else if (has("gatsby")) framework = "gatsby";
-  else if (has("vite") || any("vite.config.ts", "vite.config.js", "vite.config.mjs")) framework = "vite";
-  let tailwind = false;
-  const tw = deps.tailwindcss ?? deps["@tailwindcss/vite"] ?? deps["@tailwindcss/postcss"];
-  if (tw) {
-    const major = Number(tw.replace(/^[^\d]*/, "").split(".")[0]);
-    tailwind = has("@tailwindcss/vite") || has("@tailwindcss/postcss") || major >= 4 || tw === "latest" ? "v4" : "v3";
-  }
-  const globalCss = GLOBAL_CSS.find((f) => existsSync3(join4(cwd, f))) ?? null;
-  return {
-    cwd,
-    framework,
-    typescript: any("tsconfig.json") || has("typescript"),
-    tailwind,
-    packageManager: detectPackageManager(cwd, pkg),
-    packageManagerGuessed: !statedPackageManager(cwd, pkg),
-    srcDir: existsSync3(join4(cwd, "src")),
-    globalCss,
-    buildTarget: missingBuildTarget(cwd, framework, pkg),
-    hasReact: has("react"),
-    installed: new Set(Object.keys(deps)),
-    aliasAt: ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"].some((f) => existsSync3(join4(cwd, f)) && readFileSync3(join4(cwd, f), "utf8").includes('"@/*"'))
-  };
-}
-function defaultComponentsDir(project) {
-  return project.srcDir ? "src/components/sansaui" : "components/sansaui";
-}
-function installCommand(pm, packages2, dev = false) {
-  const verb = pm === "npm" ? "install" : "add";
-  const flag = dev ? pm === "npm" ? "--save-dev" : "-D" : [];
-  return [pm, [verb, ...[].concat(flag), ...packages2]];
-}
 
 // ../cli/src/registry.ts
 function dependencyName(dep) {
@@ -1452,6 +1460,9 @@ ${shown.join("\n")}`;
 
 // src/add.ts
 var packed = JSON.parse(readFileSync8(new URL("./items.json", import.meta.url), "utf8"));
+function webOnly(cwd) {
+  if (isPhone(cwd)) throw new Error("This is a React Native app, and this plugin carries the components for the web. How to add the phone components: https://sansaui.my/docs/phone-apps");
+}
 var HELP = `Usage:
   node add.mjs setup [choices]     set SansaUI up in a React project
   node add.mjs <name...>           add free components and everything they need
@@ -1515,6 +1526,7 @@ Packages this needs, not installed yet:
     ${cmd} ${args.join(" ")}`);
 }
 async function setup(cwd) {
+  webOnly(cwd);
   const project = detectProject(cwd);
   const existing = readConfig(cwd);
   if (!project.hasReact) throw new Error("There is no React in this folder's package.json. --project names another folder. Pages without React can use the CSS-only version: https://sansaui.my/docs/css");
@@ -1549,6 +1561,7 @@ Wrap the app once:
     <SansaUI influence="${influence}" platform="auto"><App /></SansaUI>`);
 }
 async function add(cwd, names) {
+  webOnly(cwd);
   const config = readConfig(cwd);
   if (!config) throw new Error(`SansaUI isn't set up in this folder: there is no sansaui.json. Run "setup" first, or name the project with --project.`);
   const project = detectProject(cwd);
